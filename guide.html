@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<script src="supabase-client.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>引导释放 · Freed Releasing</title>
+<!-- guide v2 (2026-11-28) — 大球引导释放：呼吸 + 按住吐泡泡 + 状态机（AI 先用本地模拟） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#4aaed8}
+canvas{position:fixed;inset:0;display:block}
+
+#hero-bubble{
+  position:fixed;z-index:9;left:50%;top:42%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 28% 12%,
+    rgba(255,255,255,0.82) 0%,rgba(255,255,255,0.30) 8%,rgba(255,255,255,0.04) 22%,
+    rgba(140,210,255,0.08) 55%,rgba(100,180,240,0.12) 85%,rgba(100,180,240,0) 100%);
+  border:1px solid rgba(255,255,255,0.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.45),0 6px 40px rgba(80,160,220,0.20);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  will-change:transform,box-shadow;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;
+}
+
+/* 引导句：大球上方，一次一句 */
+#caption{position:fixed;left:0;right:0;z-index:10;
+  top:calc(env(safe-area-inset-top,0px) + 96px);
+  text-align:center;padding:0 30px;min-height:5.4em;
+  font-family:'Noto Serif SC',serif;font-size:1.08rem;letter-spacing:.08em;line-height:1.9;
+  color:rgba(245,253,255,0.97);text-shadow:0 1px 10px rgba(0,60,120,0.45);
+  opacity:0;transition:opacity .7s ease;pointer-events:none}
+#caption.show{opacity:1}
+#caption .reflect{display:block;font-size:.88rem;color:rgba(225,245,255,0.85);margin-bottom:4px}
+
+/* 用户说的话：大球下方短暂淡出 */
+#echo{position:fixed;left:0;right:0;z-index:10;top:calc(42% + 21vmin);
+  text-align:center;padding:0 40px;font-family:'Noto Sans SC',sans-serif;font-size:.85rem;
+  letter-spacing:.04em;line-height:1.6;color:rgba(230,248,255,0.9);text-shadow:0 1px 6px rgba(0,50,100,.5);
+  opacity:0;transition:opacity .5s ease, transform 2.4s ease;pointer-events:none}
+#echo.show{opacity:1}
+#echo.fly{opacity:0;transform:translateY(-30px);transition:opacity 2.2s ease, transform 2.4s ease}
+
+#status{position:fixed;left:0;right:0;z-index:10;top:calc(42% + 21vmin);
+  text-align:center;font-family:'Noto Sans SC',sans-serif;font-size:.82rem;letter-spacing:.06em;
+  color:rgba(220,245,255,0.88);text-shadow:0 1px 4px rgba(0,40,80,.5);pointer-events:none;transition:opacity .5s}
+
+/* 右上角菜单 */
+#menuBtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 30px);right:16px;width:44px;height:44px;padding:0;font-size:20px;line-height:44px;text-align:center}
+#menu{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 82px);right:16px;padding:12px 14px;border-radius:18px;
+  background:rgba(20,80,140,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,40,90,.3);
+  display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#menu[hidden]{display:none}
+.menu-row{display:flex;gap:8px;align-items:center;font-family:'Noto Sans SC',sans-serif;font-size:12px;color:rgba(230,248,255,.9)}
+
+/* 底部：快捷泡泡 + 输入框 */
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 16px);
+  display:flex;flex-direction:column;align-items:center;gap:12px}
+#chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;max-width:520px;min-height:38px}
+#chips.emo{display:grid;grid-template-columns:repeat(3,auto);gap:8px}
+.chip{font-family:'Noto Serif SC',serif;font-size:14px;letter-spacing:.04em;
+  color:rgba(240,252,255,0.97);text-shadow:0 1px 3px rgba(0,60,120,0.5);
+  padding:9px 17px;border-radius:999px;border:none;cursor:pointer;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,0.45) 0%,rgba(220,235,250,0.22) 30%,rgba(80,140,200,0.22) 100%);
+  box-shadow:inset 0 0 12px rgba(180,220,255,0.45),0 3px 12px rgba(20,80,140,0.30);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  animation:chipIn .5s ease both}
+.chip:active{transform:scale(.95)}
+.chip.on{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,0.7) 0%,rgba(120,200,255,0.55) 45%,rgba(40,120,200,0.6) 100%)}
+@keyframes chipIn{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+.inrow{display:flex;gap:8px;align-items:flex-end;width:min(92vw,520px);
+  background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.45);
+  border-radius:22px;padding:5px 5px 5px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.inrow.hidden{display:none}
+#input{flex:1;min-width:0;border:none;outline:none;background:transparent;resize:none;
+  font-family:'Noto Sans SC',sans-serif;font-size:.95rem;line-height:1.6;color:#fff;max-height:96px;padding:6px 0}
+#input::placeholder{color:rgba(235,250,255,0.7)}
+#send{flex:none;width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,0.85);color:#1a6aa8;font-size:1rem}
+#send:disabled{opacity:.4}
+
+/* 结束时的总结卡 */
+#card{position:fixed;left:50%;transform:translateX(-50%);z-index:25;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 90px);width:min(90vw,480px);max-height:46vh;overflow-y:auto;
+  background:rgba(255,255,255,0.86);border-radius:20px;padding:18px;
+  font-family:'Noto Serif SC',serif;font-size:.92rem;line-height:1.9;color:#0e2840;white-space:pre-wrap;
+  box-shadow:0 8px 32px rgba(0,60,120,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#card[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hero-bubble"></div>
+<p id="caption"></p>
+<p id="echo"></p>
+<p id="status"></p>
+<button id="menuBtn" class="chip" aria-label="菜单" aria-expanded="false">⋯</button>
+<div id="menu" hidden>
+  <div class="menu-row">音效 <button class="chip on" id="bSfx">开</button></div>
+  <button class="chip" id="bEnd">结束这次释放</button>
+</div>
+<div id="card" hidden></div>
+<div id="panel">
+  <div id="chips"></div>
+  <div class="inrow hidden" id="inrow">
+    <textarea id="input" rows="1" maxlength="300" placeholder="写下你此刻的念头或感受…"></textarea>
+    <button id="send" aria-label="发送">↑</button>
+  </div>
+</div>
+
+<script src="paywall-web.js"></script>
+<script>
+/* ═══════ 大球引擎（来自 freed-orb-voice：海洋背景、呼吸、按住吐泡泡）═══════ */
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+
+function drawBg(){const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#c2ecf8');bg.addColorStop(.25,'#8ed4ee');bg.addColorStop(.55,'#4aaed8');
+  bg.addColorStop(.8,'#1a7ab5');bg.addColorStop(1,'#0d4870');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H)}
+function drawRays(t){ctx.save();
+  const rays=[{x:.25,width:.12,drift:.015},{x:.45,width:.08,drift:-.010},{x:.62,width:.14,drift:.012},{x:.80,width:.07,drift:-.008},{x:.15,width:.06,drift:.018}];
+  rays.forEach((r,i)=>{const cx=(r.x+Math.sin(t*.3+i)*r.drift)*W,hw=r.width*W*.5;
+    const g=ctx.createLinearGradient(0,0,0,H*.75);
+    g.addColorStop(0,`rgba(180,240,255,${.055+Math.sin(t*.4+i)*.015})`);g.addColorStop(.6,'rgba(170,235,255,0.035)');g.addColorStop(1,'rgba(180,240,255,0)');
+    ctx.beginPath();ctx.moveTo(cx-hw*.2,0);ctx.lineTo(cx+hw*.2,0);ctx.lineTo(cx+hw,H*.75);ctx.lineTo(cx-hw,H*.75);ctx.closePath();ctx.fillStyle=g;ctx.fill()});
+  ctx.restore()}
+function drawCaustics(t){ctx.save();ctx.globalAlpha=.06;
+  for(let i=0;i<8;i++){const x=(.1+i*.12+Math.sin(t*.5+i)*.04)*W,y=H*.88+Math.sin(t*.6+i*1.3)*12,r=20+Math.sin(t*.4+i)*8;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(180,240,255,0.8)');g.addColorStop(1,'rgba(180,240,255,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}ctx.restore()}
+
+const EMOTION_COLORS=[{r:144,g:96,b:208},{r:48,g:80,b:176},{r:80,g:110,b:160},{r:192,g:96,b:16},{r:192,g:32,b:32},{r:176,g:128,b:0},{r:16,g:160,b:144},{r:16,g:160,b:80},{r:74,g:176,b:224}];
+
+/* 说话时的起伏（之后换成真实语音的音量分析） */
+let actx=null,speakUntil=0;
+function ensureCtx(){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(_){}}
+function readAudio(){
+  const now=performance.now();
+  if(now<speakUntil){const s=Math.abs(Math.sin(now/95))*.55+Math.abs(Math.sin(now/233))*.25;return{rms:.15+s,cen:.35}}
+  return{rms:0,cen:.3}}
+
+let level=0,pitch=.3,avg=0,lastOnset=0;
+let breathMode=null,pressing=false,press=0,spawnAcc=0,inflate=1,holdMsg='',resumeBreath=false,bScale=1;
+const puffs=[],ripples=[];
+const statusEl=document.getElementById('status');
+
+/* 呼吸：吸 4 秒放大，停 1.5 秒，呼 5 秒缩回 */
+const IN=4000,HOLD=1500,OUT=5000,CYCLE=IN+HOLD+OUT;
+let breathRounds=3,breathDone=null,breathTxt='';
+function breathState(now){
+  const e=now-breathMode.t0;
+  if(e<0)return{v:0,txt:'跟着大球，慢慢呼吸'};
+  if(e>=breathRounds*CYCLE)return{v:0,done:true};
+  const c=e%CYCLE,ease=x=>.5-.5*Math.cos(Math.PI*x);
+  if(c<IN)return{v:ease(c/IN),txt:'慢慢吸气……'};
+  if(c<IN+HOLD)return{v:1,txt:'停一下……'};
+  return{v:1-ease((c-IN-HOLD)/OUT),txt:'慢慢呼气……'}}
+function setStatus(t){if(statusEl.textContent!==t)statusEl.textContent=t}
+
+window.ORB={
+  breathe(rounds,onDone){breathRounds=rounds;breathDone=onDone;breathMode={t0:performance.now()+1500};breathTxt=''},
+  stopBreath(){breathMode=null;resumeBreath=false;setStatus('')},
+  breathing(){return !!breathMode||resumeBreath},
+  speak(ms){speakUntil=performance.now()+ms}
+};
+
+/* 冒泡音效 */
+let sfx=true;
+function blip(r){
+  if(!sfx||!actx||actx.state!=='running')return;
+  const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+  const f0=300+(25-r)*30+Math.random()*100;
+  o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*2.4,t+.07);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.12);
+  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.14)}
+document.getElementById('bSfx').onclick=function(){sfx=!sfx;this.classList.toggle('on',sfx);this.textContent=sfx?'开':'关'};
+
+const menuBtn=document.getElementById('menuBtn'),menuEl=document.getElementById('menu');
+menuBtn.onclick=e=>{e.stopPropagation();const open=menuEl.hidden;menuEl.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open))};
+document.addEventListener('pointerdown',e=>{if(!menuEl.hidden&&!menuEl.contains(e.target)&&e.target!==menuBtn){menuEl.hidden=true;menuBtn.setAttribute('aria-expanded','false')}});
+
+/* 按住大球：吐出小泡泡，代表压力往外释放 */
+const heroEl=document.getElementById('hero-bubble');
+heroEl.addEventListener('pointerdown',e=>{pressing=true;ensureCtx();
+  inflate*=bScale;bScale=1;
+  // 呼吸中按住：先暂停呼吸，松手恢复后再接着呼吸
+  if(breathMode){breathMode.pausedAt=performance.now();resumeBreath=true;const bm=breathMode;breathMode=null;resumeBreath=bm}
+  try{heroEl.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>heroEl.addEventListener(n,()=>{pressing=false}));
+heroEl.addEventListener('contextmenu',e=>e.preventDefault());
+
+let t=0,last=performance.now();
+let px=0,py=0,pvx=0,pvy=0,swayPhase=0;
+const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function draw(now){
+  requestAnimationFrame(draw);
+  const dt=Math.min(50,now-last)/1000;last=now;t+=.012;
+  const {rms,cen}=readAudio();
+  const target=Math.min(1,rms);
+  level+=(target>level?.35:.06)*(target-level);
+  pitch+=.05*(cen-pitch);avg+=.02*(level-avg);
+
+  drawBg();drawRays(t);drawCaustics(t);
+
+  const heroR=Math.min(W,H)*.18,d=heroR*2;
+  heroEl.style.width=d+'px';heroEl.style.height=d+'px';
+
+  const move=smooth(.45,.85,level)*.6;
+  const idleY=Math.sin(now/1000*Math.PI*2/3.8)*-8;
+  const idleX=Math.sin(now/1000*Math.PI*2/7.3)*5;
+  swayPhase+=dt*(1.0+pitch*3)*(.25+move*1.5);
+  const tY=idleY-move*heroR*.5;
+  const tX=idleX+move*heroR*.5*Math.sin(swayPhase);
+  if(pressing){pvx=0;pvy=0}
+  else{pvx+=((tX-px)*5.5-pvx*1.8)*dt;pvy+=((tY-py)*5.5-pvy*1.8)*dt;px+=pvx*dt;py+=pvy*dt}
+  px=Math.max(-W*.2,Math.min(W*.2,px));py=Math.max(-H*.1,Math.min(H*.1,py));
+
+  let bv=null;
+  if(breathMode){const b=breathState(now);
+    if(b.done){breathMode=null;setStatus('');const f=breathDone;breathDone=null;if(f)f()}
+    else{bv=b.v;if(!holdMsg)setStatus(b.txt)}}
+  press+=((pressing?1:0)-press)*Math.min(1,dt*4);
+  const MIN=.28;
+  if(pressing)inflate=Math.max(MIN,inflate-(1.45-MIN)*dt/30);else{const dd=1-inflate,st=dt/4;inflate+=Math.abs(dd)<st?dd:Math.sign(dd)*st}
+  let msg='';
+  if(pressing&&inflate<MIN+.1)msg='可以松手了';
+  else if(!pressing&&inflate<.97&&holdMsg)msg='它在慢慢恢复……';
+  if(msg!==holdMsg){holdMsg=msg;setStatus(msg)}
+  // 松手后恢复好了：呼吸从中断处接着做（整轮重来）
+  if(!pressing&&resumeBreath&&Math.abs(inflate-1)<.005&&bScale<1.02){
+    const bm=resumeBreath;resumeBreath=false;
+    const done=Math.floor((bm.pausedAt-bm.t0)/CYCLE);
+    breathMode={t0:now+500-Math.max(0,done)*CYCLE}}
+  if(bv!==null)bScale=1+bv*.45;else bScale+=(1-bScale)*Math.min(1,dt*.35);
+  const s=bScale*(1+level*.08)*inflate;
+  const sq=move*.035*Math.sin(now/1000*(5+pitch*10));
+  heroEl.style.transform=`translate(calc(-50% + ${px}px),calc(-50% + ${py}px)) scale(${s*(1+sq)},${s*(1-sq)})`;
+  heroEl.style.boxShadow=
+    `inset 0 0 ${heroR*.3}px rgba(255,255,255,${.4+level*.2}),`+
+    `inset ${-heroR*.07}px ${-heroR*.12}px ${heroR*.24}px rgba(215,242,255,.32),`+
+    `inset 0 1px 0 rgba(255,255,255,.45),`+
+    `0 0 ${heroR*.16}px rgba(255,255,255,${.38+level*.25}),`+
+    `0 0 ${heroR*.45}px rgba(225,246,255,${.16+level*.2})`;
+
+  if(level>.18&&level>avg*1.5&&now-lastOnset>260){lastOnset=now;ripples.push({r:0,a:.45*Math.min(1,level*1.4)})}
+
+  const cx=W*.5+px,cy=H*.42+py,R=heroR*s;
+
+  if(pressing&&inflate>MIN+.02){spawnAcc+=dt*8;
+    while(spawnAcc>=1){spawnAcc--;
+      const a=-Math.PI/2+(Math.random()-.5)*.3,sp=150+Math.random()*90,r=13+Math.random()*12;
+      puffs.push({x:cx+(Math.random()-.5)*R*.6,y:cy-R*.95,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r,life:0,max:2.2+Math.random()*1.8,ph:Math.random()*6.28,c:EMOTION_COLORS[Math.floor(Math.random()*EMOTION_COLORS.length)]});blip(r)}}
+  else spawnAcc=0;
+  for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.life+=dt;
+    if(p.life>p.max||p.y<-20){puffs.splice(i,1);continue}
+    p.vx*=Math.pow(.2,dt);p.vy=p.vy*Math.pow(.6,dt)-120*dt;
+    p.x+=(p.vx+Math.sin(p.life*3+p.ph)*4)*dt;p.y+=p.vy*dt;
+    const k=p.life/p.max,al=(k<.1?k/.1:1-Math.max(0,(k-.6)/.4))*.85,rr=p.r*(1+k*.4);
+    const a=al*.2,{r:cr,g:cg,b:cb}=p.c,x=p.x,y=p.y;
+    const glow=ctx.createRadialGradient(x,y,rr*.4,x,y,rr*2.2);glow.addColorStop(0,`rgba(${cr},${cg},${cb},${a*.65})`);glow.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
+    ctx.beginPath();ctx.arc(x,y,rr*2.2,0,Math.PI*2);ctx.fillStyle=glow;ctx.fill();
+    const sh=ctx.createRadialGradient(x-rr*.32,y-rr*.32,rr*.01,x,y,rr);
+    sh.addColorStop(0,`rgba(255,255,255,${a*.7})`);sh.addColorStop(.12,`rgba(255,255,255,${a*.15})`);
+    sh.addColorStop(.55,`rgba(${cr},${cg},${cb},${a*.48})`);sh.addColorStop(.82,`rgba(${cr},${cg},${cb},${a*.62})`);sh.addColorStop(1,`rgba(${cr},${cg},${cb},${a*.75})`);
+    ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);ctx.fillStyle=sh;ctx.fill();
+    ctx.strokeStyle=`rgba(${cr},${cg},${cb},${a*.9})`;ctx.lineWidth=Math.max(.5,rr*.06);ctx.stroke();
+    const sp=ctx.createRadialGradient(x-rr*.35,y-rr*.35,0,x-rr*.3,y-rr*.3,rr*.32);sp.addColorStop(0,`rgba(255,255,255,${Math.min(1,a*1.6)})`);sp.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);ctx.fillStyle=sp;ctx.fill()}
+
+  for(let i=ripples.length-1;i>=0;i--){const p=ripples[i];p.r+=dt*heroR*.9;p.a-=dt*.6;
+    if(p.a<=0){ripples.splice(i,1);continue}
+    ctx.beginPath();ctx.arc(cx,cy,R+p.r,0,Math.PI*2);ctx.strokeStyle=`rgba(235,245,255,${p.a})`;ctx.lineWidth=1.5;ctx.stroke()}
+}
+requestAnimationFrame(draw);
+</script>
+<script>
+(function () {
+  'use strict';
+  /* ═════════════════════════════════════════════
+     1. 引导句（对应《回应对照表》，改措辞只改这里）
+     数组 = 多种说法，轮换使用。{X} = 用户说出的想要。
+     ═════════════════════════════════════════════ */
+  var L = {
+    breathStart:  '我们先做几次深呼吸。<br>大球变大时吸气，变小时呼气。',
+    breathSOS:    '不用做对什么，<br>只要跟着大球呼吸就好。',
+    askTopic:     '你现在想释放什么目标或情境？',
+    topicUnknown: '最近有什么事，一想起来心里就不舒服？',
+    topicMany:    '你想先从哪一个开始？',
+    goalExpect:   '关于这个目标，你心里其实预料会是什么结果？',
+    goalHave:     '现在想象你已经拥有它了。<br>把注意力放到胸腹部。',
+    situationFocus: '想着这件事，把注意力放到胸腹部。',
+    askWant:      ['观察你的胸腹部，现在升起了一种什么想要？', '这背后，是一种什么想要？'],
+    wantSeen:     ['你已经看到了，这是想要{X}。', '嗯，这也是想要{X}。'],
+    traceEmotion: ['这个感觉背后，是一种什么想要？'],
+    traceThought: ['这个念头背后，是一种什么想要？'],
+    dontKnow1:    '你想搞清楚吗？',
+    dontKnow2:    '这是什么想要呢？',
+    meta:         '这个想弄明白的念头，是什么想要？',
+    noFeeling:    '没感觉也很正常。留意一下胸口或肚子，是紧的、闷的，还是松的？',
+    welcome:      ['你能欢迎这种想要{X}吗？', '能欢迎它在这儿吗？'],
+    q1:           ['你能允许这种想要{X}离开吗？', '能放下它吗？', '能松开手吗？', '能让它走吗？'],
+    q2:           ['你愿意让它走吗？', '愿意放下它吗？', '愿意让它离开吗？'],
+    q3:           ['什么时候？', '现在可以吗？', '那就现在？'],
+    qMerged:      ['能放下吗？愿意吗？现在？'],
+    qDone:        ['好。', '好，放下。'],
+    little:       '好，放下一点点。',
+    littleMore:   '还能再多放一点吗？',
+    cantQ1:       '那能允许它在这儿吗？',
+    cantAllow:    '能允许这份害怕在这儿吗？',
+    unwilling:    '你是想继续抓着它，还是想自由？',
+    later:        '没关系。',
+    askNow:       ['现在心里怎么样？', '现在还有什么？'],
+    calmAgain:    '再想着{T}，现在还有什么？',
+    calmChoice:   '你想继续释放别的，还是先到这里？',
+    wait:         '好，我在这儿等你。',
+    useful:       '有用，每一次放下都算数。',
+    endAsk:       '好。你现在的状态更接近哪一种？',
+    endSummary:   '要我帮你总结一下这次的灵感和心得吗？',
+    endBye:       '好，随时回来。'
+  };
+  var EMOTIONS = ['万念俱灰','悲苦','恐惧','贪求','愤怒','自尊自傲','无畏','接纳','平和'];
+  var GENTLE_ROUNDS = 4;   // 前几轮温和细一点，之后三问合成一句（待测试）
+
+  /* AI 接口：留空 = 本地模拟。接上 freed-guide Worker 后填地址 */
+  var GUIDE_API = '';
+
+  /* ═════════════════════════════════════════════
+     2. 状态
+     ═════════════════════════════════════════════ */
+  var S = {
+    stage: 'breath',      // breath | topic | goalExpect | want | dk | q | loop | end | summary | done
+    mode: null,           // 'goal' | 'situation'
+    topic: '',
+    goalPhase: null,      // 'expect' | 'having'
+    want: '',
+    q: 0,                 // 三问进行到第几问 1/2/3
+    cantStage: 0,         // 第一问说不能之后的层级
+    rounds: 0,            // 完成的放下轮数
+    calmCount: 0,
+    wantCounts: {},
+    lastGuide: '',
+    log: [],              // 用户原话（总结用）
+    emotion: null,
+    busy: false
+  };
+  var rot = {};
+  function pick(key, x) {
+    var arr = L[key]; if (!Array.isArray(arr)) arr = [arr];
+    rot[key] = (rot[key] === undefined ? 0 : rot[key] + 1) % arr.length;
+    return fill(arr[rot[key]], x);
+  }
+  function fill(s, x) { return String(s).replace(/\{X\}/g, x || '').replace(/\{T\}/g, x || ''); }
+
+  /* ═════════════════════════════════════════════
+     3. 判断用户回答（模拟版，之后换成 AI，返回格式不变）
+     返回 { type, want, reflect }
+     ═════════════════════════════════════════════ */
+  var WANT_WORDS = [
+    ['控制', /控制|掌控|掌握|搞清楚|弄明白|确定|把握/],
+    ['被认同', /认同|认可|被爱|被喜欢|被看见|被肯定|赞同/],
+    ['安全', /安全|安稳|稳定|保障/],
+    ['生存', /生存|活下去/]
+  ];
+  function findWant(t) {
+    if (!/想要|欲望|渴望/.test(t) && t.length > 12) return '';
+    for (var i = 0; i < WANT_WORDS.length; i++) if (WANT_WORDS[i][1].test(t)) return WANT_WORDS[i][0];
+    return '';
+  }
+  function shortQuote(t) {
+    t = t.replace(/\s+/g, ' ').trim();
+    return t.length > 24 ? t.slice(0, 24) + '…' : t;
+  }
+  function mockClassify(stage, t) {
+    var r = { type: 'thought', want: '', reflect: '' };
+    if (/等一下|等等|稍等|离开一下|马上回来/.test(t)) { r.type = 'wait'; return r; }
+    if (/有用吗|有没有用/.test(t)) { r.type = 'useful'; return r; }
+
+    if (stage === 'q') {
+      if (/一点点|一点|一些|部分/.test(t)) r.type = 'little';
+      else if (/不愿意|不想/.test(t)) r.type = 'unwilling';
+      else if (/不知道|以后|晚点|等会/.test(t)) r.type = 'later';
+      else if (/不能|不行|不可以|放不下|做不到|没办法/.test(t)) r.type = 'no';
+      else if (/抓着|不放|舍不得/.test(t)) { r.type = 'thought'; r.reflect = '你看到自己说「' + shortQuote(t) + '」。'; }
+      else if (t.length <= 8 && /可以|能|好|嗯|愿意|现在|行|是|想自由|ok/i.test(t)) r.type = 'yes';
+      else { r.type = 'thought'; r.reflect = '你看到自己说「' + shortQuote(t) + '」。'; }
+      return r;
+    }
+    if (stage === 'loop' && /轻松|平静|好多了|没有了|没了|还好|放松|舒服|松了|平和/.test(t) && t.length < 14) {
+      r.type = 'calm'; return r;
+    }
+    if (stage === 'topic') {
+      if (/不知道/.test(t)) r.type = 'unknown';
+      else if (/[，,、和].*[，,、和]/.test(t) && t.length > 18) r.type = 'many';
+      else r.type = (/想要|希望|目标|我想|想得到|想有|想成为|想拿到|想找到|想买|想去/.test(t)) ? 'goal' : 'situation';
+      r.reflect = '你想释放「' + shortQuote(t) + '」。';
+      return r;
+    }
+    // want / loop / goalExpect：找背后的想要
+    var w = findWant(t);
+    if (w && t.length <= 12) { r.type = 'want'; r.want = w; return r; }
+    if (/不知道|搞不清|不清楚|说不上来/.test(t)) { r.type = 'dontknow'; return r; }
+    if (/没感觉|没什么感觉|感觉不到/.test(t)) { r.type = 'nofeeling'; return r; }
+    if (/是不是想要|刚才.*想要|这算/.test(t)) { r.type = 'meta'; return r; }
+    if (/放不完|太深|很久|好多|做不好/.test(t)) { r.type = 'thought'; r.reflect = '你看到自己说「' + shortQuote(t) + '」。'; return r; }
+    if (/^我(好|太|真|很|有点).{0,6}(贪|笨|差|坏|没用|懒|自私|烂)/.test(t)) {
+      r.type = 'judge'; r.reflect = '你看到自己说「' + shortQuote(t) + '」。'; return r;
+    }
+    if (/害怕|怕|焦虑|担心|难过|伤心|生气|愤怒|委屈|烦|紧张|慌|不安|恐惧|失落|内疚|羞/.test(t) && t.length < 16) {
+      r.type = 'emotion'; r.reflect = '你感到「' + shortQuote(t) + '」。'; return r;
+    }
+    r.type = 'thought'; r.reflect = '你看到自己说「' + shortQuote(t) + '」。';
+    return r;
+  }
+
+  async function classify(stage, text) {
+    if (!GUIDE_API) return mockClassify(stage, text);
+    try {
+      var token = '';
+      try { var o = JSON.parse(localStorage.getItem('sb-ryoaxziysgdkjcjiuqti-auth-token') || 'null'); token = (o && o.access_token) || ''; } catch (_) {}
+      var res = await fetch(GUIDE_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ stage: stage, text: text, want: S.want, topic: S.topic })
+      });
+      if (!res.ok) throw new Error(res.status);
+      var d = await res.json();
+      return { type: d.type || 'thought', want: d.want || '', reflect: d.reflect || '' };
+    } catch (e) {
+      return mockClassify(stage, text);   // AI 出问题时退回模拟，不卡住用户
+    }
+  }
+
+  /* ═════════════════════════════════════════════
+     4. 界面：引导句在大球上方，一次一句
+     ═════════════════════════════════════════════ */
+  var $ = function (id) { return document.getElementById(id); };
+  var cap = $('caption'), echoEl = $('echo'), input = $('input'), sendBtn = $('send'), chipsEl = $('chips'), inrow = $('inrow');
+  var capTimer = null, echoTimer = null;
+
+  function say(html, reflect, delay) {
+    return new Promise(function (resolve) {
+      cap.classList.remove('show');
+      setTimeout(function () {
+        cap.innerHTML = '';
+        if (reflect) { var r = document.createElement('span'); r.className = 'reflect'; r.textContent = reflect; cap.appendChild(r); }
+        var b = document.createElement('span'); b.innerHTML = html; cap.appendChild(b);
+        cap.classList.add('show');
+        var len = (cap.textContent || '').length;
+        ORB.speak(Math.min(5000, 600 + len * 160));
+        S.lastGuide = html;
+        setTimeout(resolve, 500);
+      }, delay == null ? 800 : delay);
+    });
+  }
+  function echo(t) {
+    clearTimeout(echoTimer);
+    $('status').style.opacity = '0';
+    echoEl.classList.remove('fly'); echoEl.textContent = t.length > 40 ? t.slice(0, 40) + '…' : t;
+    echoEl.classList.add('show');
+    echoTimer = setTimeout(function () {
+      echoEl.classList.add('fly'); echoEl.classList.remove('show');
+      setTimeout(function () { $('status').style.opacity = '1'; }, 2200);
+    }, 1400);
+  }
+  function chips(list, cls) {
+    chipsEl.innerHTML = ''; chipsEl.className = cls || '';
+    (list || []).forEach(function (c, i) {
+      var b = document.createElement('button'); b.className = 'chip'; b.textContent = c.label || c;
+      b.style.animationDelay = (i * 0.06) + 's';
+      b.onclick = function () { c.fn ? c.fn() : submit(c.send || c); };
+      chipsEl.appendChild(b);
+    });
+  }
+  function showInput(on) { inrow.classList.toggle('hidden', !on); }
+
+  input.addEventListener('input', function () {
+    this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 96) + 'px';
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(input.value); }
+  });
+  sendBtn.onclick = function () { submit(input.value); };
+  $('bEnd').onclick = function () {
+    $('menu').hidden = true;
+    if (S.stage === 'breath') { ORB.stopBreath(); S.stage = 'topic'; }
+    if (S.stage !== 'end' && S.stage !== 'summary' && S.stage !== 'done') goEnd();
+  };
+
+  /* ═════════════════════════════════════════════
+     5. 呼吸 → 开始引导
+     ═════════════════════════════════════════════ */
+  function startBreath(sos) {
+    S.stage = 'breath';
+    say(sos ? L.breathSOS : L.breathStart, null, 300);
+    chips([{ label: '跳过', fn: toGuide }]);
+    ORB.breathe(sos ? 5 : 3, toGuide);
+  }
+  function toGuide() {
+    if (S.stage !== 'breath') return;
+    ORB.stopBreath();
+    S.stage = 'topic';
+    chips([]);
+    showInput(true);
+    say(L.askTopic, null, 600).then(topicChips);
+  }
+  function topicChips() {
+    chips([
+      { label: '释放一个目标', fn: function () { S.mode = 'goal'; input.placeholder = '写下你的目标…'; input.focus(); } },
+      { label: '释放一个情境', fn: function () { S.mode = 'situation'; input.placeholder = '写下这件事…'; input.focus(); } },
+      '不知道释放什么'
+    ]);
+  }
+
+  /* ═════════════════════════════════════════════
+     6. 状态机
+     ═════════════════════════════════════════════ */
+  async function submit(text) {
+    text = String(text || '').trim();
+    if (!text || S.busy || S.stage === 'breath' || S.stage === 'done') return;
+    S.busy = true; sendBtn.disabled = true;
+    input.value = ''; input.style.height = 'auto';
+    echo(text); chips([]);
+    if (!S.waiting && S.stage !== 'q' && S.stage !== 'end' && S.stage !== 'summary' && !/等一下|等等|稍等|回来了/.test(text)) S.log.push(text);
+    try { await handle(text); } finally { S.busy = false; sendBtn.disabled = false; }
+  }
+
+  async function handle(text) {
+    if (S.waiting) { S.waiting = false; return say(S.lastResume || L.askNow[0]).then(restoreChips); }
+    if (S.stage === 'summary') {
+      if (/不|算了/.test(text)) { S.stage = 'done'; return say(L.endBye); }
+      return doSummary();
+    }
+
+    var r = await classify(S.stage, text);
+
+    if (r.type === 'wait') { S.waiting = true; S.lastResume = S.lastGuide; return say(L.wait).then(function () { chips(['我回来了']); }); }
+    if (r.type === 'useful') { await say(L.useful); return say(S.lastGuide).then(restoreChips); }
+
+    switch (S.stage) {
+      case 'topic': return onTopic(text, r);
+      case 'goalExpect': return onWantish(r, text);
+      case 'want': case 'loop': case 'dk': return onWantish(r, text);
+      case 'q': return onQ(r);
+    }
+  }
+
+  async function onTopic(text, r) {
+    if (r.type === 'unknown') { await say(L.topicUnknown); return; }
+    if (r.type === 'many') { await say(L.topicMany); return; }
+    S.topic = text;
+    if (!S.mode) S.mode = r.type === 'goal' ? 'goal' : 'situation';
+    input.placeholder = '写下你此刻的念头或感受…';
+    if (S.mode === 'goal') {
+      S.goalPhase = 'expect'; S.stage = 'goalExpect';
+      return say(L.goalExpect, r.reflect);
+    }
+    await say(L.situationFocus, r.reflect);
+    S.stage = 'want';
+    return say(pick('askWant'), null, 1600).then(wantChips);
+  }
+
+  function wantChips() { chips(['不知道', '没感觉']); }
+
+  // 找想要（第 3 步 / 第 5 步出现新念头时）
+  async function onWantish(r, text) {
+    if (S.stage === 'loop' && r.type === 'calm') return onCalm();
+    if (S.stage === 'dk') {
+      // 已问过“你想搞清楚吗？”，不管回答什么都接“这是什么想要呢？”
+      S.stage = 'want';
+      return say(L.dontKnow2).then(wantChips);
+    }
+    S.calmCount = 0;
+    switch (r.type) {
+      case 'want':
+        S.want = r.want;
+        S.wantCounts[r.want] = (S.wantCounts[r.want] || 0) + 1;
+        await say(pick('wantSeen', r.want));
+        return startQ();
+      case 'dontknow':
+        S.stage = 'dk'; return say(L.dontKnow1).then(function () { chips(['想', '不想']); });
+      case 'nofeeling':
+        S.stage = 'want'; return say(L.noFeeling).then(wantChips);
+      case 'meta':
+        S.stage = 'want'; return say(L.meta).then(wantChips);
+      case 'emotion':
+        S.stage = 'want'; return say(pick('traceEmotion'), r.reflect).then(wantChips);
+      default:
+        S.stage = 'want'; return say(pick('traceThought'), r.reflect).then(wantChips);
+    }
+  }
+
+  // 核心三问
+  async function startQ() {
+    S.stage = 'q'; S.cantStage = 0;
+    if (S.wantCounts[S.want] >= 2 && !S.welcomed) {
+      S.welcomed = true; S.q = 0;
+      return say(pick('welcome', S.want)).then(function () { chips(['可以', '不能']); });
+    }
+    S.welcomed = false;
+    if (S.rounds >= GENTLE_ROUNDS) {
+      S.q = 3;
+      return say(pick('qMerged')).then(function () { chips(['可以', '只能一点点', '不能']); });
+    }
+    S.q = 1;
+    return say(pick('q1', S.want)).then(qChips);
+  }
+  function qChips() {
+    if (S.q === 2) chips(['愿意', '不愿意']);
+    else if (S.q === 3) chips(['现在', '不知道']);
+    else chips(['可以', '只能一点点', '不能']);
+  }
+
+  async function onQ(r) {
+    // 欢迎这一问
+    if (S.q === 0) {
+      S.q = 1;
+      if (r.type === 'no') return say(L.cantQ1).then(qChips);
+      return say(pick('q1', S.want)).then(qChips);
+    }
+    // 第一问说不能 → 允许它在这儿 → 允许害怕在这儿
+    if (S.cantStage > 0) {
+      if (r.type === 'no' && S.cantStage === 1) { S.cantStage = 2; return say(L.cantAllow).then(function () { chips(['可以', '不能']); }); }
+      S.cantStage = 0;
+      return toLoop();
+    }
+    switch (r.type) {
+      case 'little':
+        await say(L.little);
+        S.pendingMore = true;
+        return toLoop();
+      case 'no':
+        if (S.q === 1) { S.cantStage = 1; return say(L.cantQ1).then(function () { chips(['可以', '不能']); }); }
+        if (S.q === 2) return say(L.unwilling).then(function () { chips(['想自由', '还想抓着']); });
+        return say(L.later).then(toLoop);
+      case 'unwilling':
+        return say(L.unwilling).then(function () { chips(['想自由', '还想抓着']); });
+      case 'later':
+        if (S.q === 3) { await say(L.later); return toLoop(); }
+        // 第一、二问回答“不知道”，按“能/愿意”的方向轻轻再问一次
+        return say(S.lastGuide).then(qChips);
+      case 'thought':
+        // 三问中途冒出新念头 → 回去找它背后的想要
+        S.stage = 'want';
+        return say(pick('traceThought'), r.reflect).then(wantChips);
+      case 'yes':
+      default:
+        if (S.q < 3) {
+          S.q++;
+          return say(pick(S.q === 2 ? 'q2' : 'q3', S.want)).then(qChips);
+        }
+        S.rounds++;
+        await say(pick('qDone'));
+        return toLoop();
+    }
+  }
+
+  async function toLoop() {
+    S.stage = 'loop';
+    var line = pick('askNow');
+    if (S.pendingMore) { S.pendingMore = false; line = L.littleMore; S.stage = 'q'; S.q = 1; return say(line, null, 1400).then(qChips); }
+    return say(line, null, 1400).then(loopChips);
+  }
+  function loopChips() { chips(['轻松了', { label: '先到这里', fn: goEnd }]); }
+  function restoreChips() {
+    if (S.stage === 'q') qChips();
+    else if (S.stage === 'loop') loopChips();
+    else if (S.stage === 'topic') topicChips();
+    else wantChips();
+  }
+
+  async function onCalm() {
+    S.calmCount++;
+    if (S.mode === 'goal' && S.goalPhase === 'expect') {
+      S.goalPhase = 'having'; S.calmCount = 0; S.stage = 'want';
+      await say(L.goalHave);
+      return say(pick('askWant'), null, 1600).then(wantChips);
+    }
+    if (S.calmCount >= 2) {
+      return say(L.calmChoice).then(function () {
+        chips([{ label: '继续释放别的', fn: newTopic }, { label: '先到这里', fn: goEnd }]);
+      });
+    }
+    var t = S.mode === 'goal' ? '你的目标' : '这件事';
+    return say(fill(L.calmAgain, t)).then(loopChips);
+  }
+
+  function newTopic() {
+    chips([]);
+    S.mode = null; S.topic = ''; S.goalPhase = null; S.calmCount = 0; S.stage = 'topic';
+    say(L.askTopic).then(topicChips);
+  }
+
+  /* ── 第 6 步：收尾 ── */
+  function goEnd() {
+    if (S.busy) return;
+    S.stage = 'end'; showInput(false);
+    say(L.endAsk).then(function () {
+      chips(EMOTIONS.map(function (e) {
+        return { label: e, fn: function () {
+          if (S.emotion) return;
+          S.emotion = e; echo(e); S.stage = 'summary';
+          say(L.endSummary).then(function () {
+            chips([{ label: '要', fn: doSummary }, { label: '不用', fn: function () { S.stage = 'done'; chips([]); say(L.endBye); } }]);
+          });
+        } };
+      }), 'emo');
+    });
+  }
+
+  // 总结：之后由 AI 生成（尽量用用户原话），现在先列出用户说过的话
+  function doSummary() {
+    S.stage = 'done'; chips([]);
+    var lines = S.log.filter(function (t) { return t.length >= 4 && t !== S.topic; }).slice(-8);
+    var txt = '这次你释放了：' + (S.topic || '此刻的感受') + '\n\n';
+    if (lines.length) txt += '你看到的：\n' + lines.map(function (t) { return '· ' + t; }).join('\n') + '\n\n';
+    txt += '结束时的状态：' + (S.emotion || '');
+    var card = $('card'); card.textContent = txt; card.hidden = false;
+    say(L.endBye, null, 600);
+  }
+
+  /* ═════════════════════════════════════════════
+     7. 入口：会员验证 → 呼吸
+     ═════════════════════════════════════════════ */
+  function begin() { startBreath(new URLSearchParams(location.search).get('sos') === '1'); }
+  window.addEventListener('DOMContentLoaded', function () {
+    if (typeof requirePremium === 'function') requirePremium(begin);
+    else begin();
+  });
+})();
+</script>
+<script src="nav-orb.js"></script>
+</body>
+</html>
