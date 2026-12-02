@@ -39,8 +39,8 @@
 
   function showPaywallWithNote(note, onGranted) {
     if (!window.FreedPaywall) return;
-    FreedPaywall.showPaywall(onGranted);
-    addNote(note);
+    // 网页版付费墙是异步显示的，等它出来再加提示
+    return Promise.resolve(FreedPaywall.showPaywall(onGranted)).then(function () { addNote(note); });
   }
 
   // 次数用完：盖住页面 + 付费墙；F 球 / 返回按钮留在最上层，可以离开
@@ -57,9 +57,11 @@
     if (orb) orb.style.zIndex = '2147483002';
     function unlock() { var c = document.getElementById('free-limit-cover'); if (c) c.remove(); }
     function open() {
-      showPaywallWithNote(tr('free.limitReached', '今天的免费次数已用完\n明天再来，或升级会员不限次数'), unlock);
-      var ov = document.getElementById('pw-overlay');
-      if (ov) ov.style.zIndex = '2147483001';
+      // 付费墙出来以后再把它提到遮罩上面（网页版付费墙是异步显示的）
+      Promise.resolve(showPaywallWithNote(tr('free.limitReached', '今天的免费次数已用完\n明天再来，或升级会员不限次数'), unlock)).then(function () {
+        var ov = document.getElementById('pw-overlay');
+        if (ov) ov.style.zIndex = '2147483001';
+      });
     }
     open();
   }

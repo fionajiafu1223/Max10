@@ -720,10 +720,10 @@ async function addGoal() {
     var isPremium = await FreedPaywall.checkPremium();
     if (!isPremium) {
       input.value = text; // 保留用户输入
-      FreedPaywall.showPaywall(function() {
+      // 网页版付费墙要先拿地区价格再显示（异步），等它出来再加提示
+      Promise.resolve(FreedPaywall.showPaywall(function() {
         addGoal(); // 付费成功后自动提交
-      });
-      addGoalSlotNote();
+      })).then(addGoalSlotNote);
       return;
     }
   }
