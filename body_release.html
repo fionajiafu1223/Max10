@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>身体健康释放</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<title data-i18n="hb.pageTitle">身体健康释放</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
+/* 标题字体：ZCOOL XiaoWei 只有简体字，繁体版改用 Noto Serif TC */
+:root { --font-display: 'ZCOOL Hui Fix', 'ZCOOL XiaoWei', serif; }
+html[lang="zh-TW"] { --font-display: 'Noto Serif TC', serif; }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { width: 100%; height: 100%; }
 body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
@@ -34,25 +42,27 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
 #questionEl {
   position: fixed; left: 0; right: 0;
   text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px; letter-spacing: 2px;
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 0.5px;
   color: rgba(40, 80, 60, 0.85); line-height: 2;
   z-index: 30; opacity: 0; pointer-events: none;
   transition: opacity 0.6s ease;
-  padding: 0 28px;
+  padding: 0 16px;
 }
 #questionEl.visible { opacity: 1; }
-#questionEl em { font-style: normal; color: rgba(40, 140, 90, 0.95); font-size: 15px; }
+#questionEl .q-gap { display: block; height: 4px; }
+#questionEl em { font-style: normal; color: rgba(40, 140, 90, 0.95); font-size: 16px; }
 
 #sectionLabel {
   position: absolute; left: 0; right: 0; text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 10px; letter-spacing: 4px;
+  padding: 0 calc(94px + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); line-height: 1.7; /* F按钮右边缘在 80px，留 14px 空隙；两边等宽保持居中 */
+  font-family: var(--font-display); font-size: 10px; letter-spacing: 4px;
   color: rgba(60, 120, 90, 0.6); z-index: 30; pointer-events: none;
 }
 
 /* Target name display */
 #targetName {
   position: absolute; left: 0; right: 0; text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 14px; letter-spacing: 4px;
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 4px;
   color: rgba(40, 100, 70, 0.8); z-index: 30; pointer-events: none;
   opacity: 0; transition: opacity 0.5s ease;
 }
@@ -66,12 +76,12 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
 }
 #inputOverlay.show { display: flex; }
 #inputOverlay p {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 14px;
+  font-family: var(--font-display); font-size: 14px;
   letter-spacing: 2px; color: rgba(40,80,60,0.8); text-align: center;
   line-height: 2; padding: 0 32px;
 }
 #targetInput {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 16px;
+  font-family: var(--font-display); font-size: 16px;
   letter-spacing: 2px; color: rgba(40,80,60,0.9);
   border: none; border-bottom: 1px solid rgba(60,140,100,0.4);
   background: transparent; text-align: center;
@@ -82,7 +92,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   padding: 10px 40px; border-radius: 99px;
   border: 1px solid rgba(60,140,100,0.4);
   background: rgba(210,240,225,0.7);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 3px; color: rgba(40,80,60,0.9);
   cursor: pointer;
 }
@@ -95,8 +105,9 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   width: 65%; max-width: 260px;
   z-index: 31; opacity: 0; pointer-events: none;
   transition: opacity 0.5s ease;
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  display: flex; flex-direction: column; align-items: center;
 }
+#reflectBox > * + * { margin-top: 20px; } /* 旧版安卓 WebView 不支持 flex gap */
 #reflectBox.visible { opacity: 1; pointer-events: auto; }
 #reflectInputWrap {
   width: 100%;
@@ -105,14 +116,15 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.65);
   box-shadow: 0 2px 16px rgba(180,100,140,0.1), inset 0 1px 0 rgba(255,255,255,0.6);
-  border-radius: 14px; padding: 10px 12px;
+  border-radius: 14px; padding: 12px 14px;
 }
 #reflectInput {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 16px;
+  display: block; /* 去掉 textarea 底部多出的空隙，让上下白边一致 */
+  font-family: var(--font-display); font-size: 16px;
   letter-spacing: 1px; color: rgba(100,40,70,0.9);
   border: none; background: transparent; outline: none;
   width: 100%; text-align: left; resize: none;
-  min-height: 56px; line-height: 1.8;
+  min-height: 1.8em; max-height: 9em; line-height: 1.8; overflow-y: auto;
 }
 #reflectInput::placeholder { color: rgba(60,140,100,0.35); }
 #reflectNext {
@@ -122,7 +134,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   box-shadow: 0 2px 10px rgba(60,140,100,0.1), inset 0 1px 0 rgba(255,255,255,0.5);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
+  font-family: var(--font-display); font-size: 12px;
   letter-spacing: 2px; color: rgba(40,100,65,0.8);
   cursor: pointer;
 }
@@ -147,13 +159,13 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
 
 .act-btn {
   position: absolute; z-index: 30;
-  padding: 8px 24px; border-radius: 99px;
+  padding: 11px 24px; min-width: 108px; text-align: center; border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   background: rgba(240, 250, 245, 0.45);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow: 0 2px 12px rgba(60,140,100,0.12), inset 0 1px 0 rgba(255,255,255,0.5);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 2px; color: rgba(40, 90, 60, 0.9);
   cursor: pointer; white-space: nowrap;
   opacity: 0; pointer-events: none;
@@ -163,7 +175,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
 .act-btn:hover { background: rgba(220, 245, 235, 0.65); }
 
 #bottomBar {
-  position: absolute; top: 0; left: 50%;
+  position: absolute; bottom: max(36px, env(safe-area-inset-bottom, 36px)); left: 50%;
   transform: translateX(-50%);
   z-index: 30; display: flex; align-items: center; gap: 10px;
   white-space: nowrap;
@@ -176,7 +188,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   backdrop-filter: blur(24px) saturate(200%);
   -webkit-backdrop-filter: blur(24px) saturate(200%);
   box-shadow: 0 4px 16px rgba(60,140,100,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  font-family: var(--font-display); font-size: 11px;
   letter-spacing: 2px; color: rgba(40, 100, 65, 0.75);
   cursor: pointer; transition: all 0.2s ease;
 }
@@ -189,7 +201,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   backdrop-filter: blur(24px) saturate(200%);
   -webkit-backdrop-filter: blur(24px) saturate(200%);
   box-shadow: 0 4px 16px rgba(60,140,100,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  font-family: var(--font-display); font-size: 11px;
   letter-spacing: 2px; color: rgba(40, 100, 65, 0.85);
   cursor: pointer; transition: all 0.2s ease;
 }
@@ -198,7 +210,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
 /* Section 5 repeat hint */
 #repeatHint {
   position: absolute; left: 0; right: 0; text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 10px; letter-spacing: 2px;
+  font-family: var(--font-display); font-size: 10px; letter-spacing: 2px;
   color: rgba(160, 80, 120, 0.5); z-index: 30; pointer-events: none;
   opacity: 0; transition: opacity 0.5s ease;
   bottom: max(90px, calc(env(safe-area-inset-bottom, 44px) + 50px));
@@ -212,18 +224,18 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
 }
 #pauseOverlay.show { display: flex; }
 #pauseOverlay h2 {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 18px;
+  font-family: var(--font-display); font-size: 18px;
   letter-spacing: 4px; color: rgba(40,100,65,0.85);
 }
 #pauseOverlay p {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
+  font-family: var(--font-display); font-size: 12px;
   letter-spacing: 2px; color: rgba(60,120,80,0.5);
 }
 #resumeBtn {
   padding: 10px 36px; border-radius: 99px;
   border: 1px solid rgba(60,140,100,0.5);
   background: rgba(210,240,225,0.8);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 3px; color: rgba(40,80,60,0.9);
   cursor: pointer;
 }
@@ -233,7 +245,7 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   position: absolute; bottom: 8px; left: 0; right: 0;
   text-align: center; z-index: 10; pointer-events: none;
 }
-.caption p { font-size: 7.5px; letter-spacing: 2.5px; color: rgba(160,80,120,0.28); font-family: 'ZCOOL XiaoWei', serif; }
+.caption p { font-size: 7.5px; letter-spacing: 2.5px; color: rgba(160,80,120,0.28); font-family: var(--font-display); }
 
 @keyframes hg1{0%,100%{opacity:0.06}50%{opacity:0.2}}
 @keyframes hg2{0%,100%{opacity:0.12}50%{opacity:0.45}}
@@ -249,6 +261,39 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   100% { r: 54; opacity: 0; }
 }
 .desire-ring { animation: desireRing 2s ease-out infinite; }
+
+/* ── 按钮统一样式：尺寸同自我允许，立体效果同限制性信念 ── */
+:root { --btn-sh: 40,110,75; --btn-bot: rgba(205,238,220,0.72); }
+.act-btn, #reflectNext, #pauseBtn, #nextSectionBtn, #resumeBtn {
+  border: 1px solid rgba(255,255,255,0.95);
+  background: linear-gradient(to bottom, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 45%, var(--btn-bot) 100%);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px rgba(var(--btn-sh),0.18), 0 2px 4px rgba(var(--btn-sh),0.10),
+              inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 2px rgba(var(--btn-sh),0.08);
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  transition: opacity 0.5s ease, scale 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+.act-btn:hover, #reflectNext:hover, #pauseBtn:hover, #nextSectionBtn:hover, #resumeBtn:hover {
+  background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.88) 45%, var(--btn-bot) 100%);
+}
+.act-btn:active, #reflectNext:active, #pauseBtn:active, #nextSectionBtn:active, #resumeBtn:active {
+  scale: 0.96;
+  box-shadow: 0 2px 5px rgba(var(--btn-sh),0.18), inset 0 1px 2px rgba(var(--btn-sh),0.12);
+}
+.act-btn { font-size: 16px; letter-spacing: 2.5px; padding: 0 22px; min-height: 43px; min-width: 102px; line-height: 1.2; }
+#reflectNext { height: 36px; padding: 0 32px; line-height: 1; }
+#pauseBtn, #nextSectionBtn { line-height: 1.2; font-size: 13px; letter-spacing: 1.5px; min-height: 38px; padding: 0 18px; }
+/* 箭头、暂停符号字体里没有，会用系统字体补，行高更大会把文字顶偏；不让它参与行高 */
+.sym { line-height: 0; }
+#reflectInputWrap {
+  display: flex; align-items: center;
+  border: 1px solid rgba(255,255,255,0.95);
+  background: linear-gradient(to bottom, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.65) 45%, var(--btn-bot) 140%);
+  box-shadow: 0 4px 12px rgba(var(--btn-sh),0.16), 0 2px 4px rgba(var(--btn-sh),0.08),
+              inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 2px rgba(var(--btn-sh),0.08);
+}
+#reflectInput { -webkit-appearance: none; appearance: none; padding: 0; margin: 0; }
 </style>
 </head>
 <body>
@@ -258,11 +303,11 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   <div id="questionEl"></div>
   <div id="reflectBox">
     <div id="reflectInputWrap">
-      <textarea id="reflectInput" placeholder="写下你的感受…" rows="3"></textarea>
+      <textarea id="reflectInput" placeholder="写下你的感受…" data-i18n-placeholder="rel.reflectPlaceholder" rows="1"></textarea>
     </div>
-    <button id="reflectNext">继续 →</button>
+    <button id="reflectNext" data-i18n="rel.continue">继续 →</button>
   </div>
-  <div id="repeatHint">以上问题至少重复九遍，直到感觉释放干净</div>
+  <div id="repeatHint" data-i18n="rel.repeatHint">以上问题至少重复九遍，直到感觉释放干净</div>
 
   <svg id="sv" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:5;pointer-events:none;" viewBox="0 0 360 640">
     <defs>
@@ -295,202 +340,201 @@ body { width: 100%; min-height: 100%; display: block; overflow: hidden; }
   <button class="act-btn" id="btnD">不可以</button>
 
   <div id="bottomBar">
-    <button id="pauseBtn">⏸ 暂停</button>
-    <button id="nextSectionBtn">如果感觉已经释放干净，进入下一环节 →</button>
+    <button id="pauseBtn" data-i18n="rel.pause">⏸ 暂停</button>
+    <button id="nextSectionBtn" data-i18n="rel.nextSection">已释放干净，下一环节 →</button>
   </div>
 
   <!-- Input overlay for section 4 -->
   <div id="inputOverlay">
-    <p>请在脑海中描绘这个人的样子，<br>调动五感，去看他们、听他们、感受他们。<br><br>我想要释放的对象是</p>
-    <input id="targetInput" type="text" placeholder="输入名字或关系" maxlength="20"/>
-    <button id="confirmBtn">确定，开始释放</button>
+    <p data-i18n-html="rel.targetIntro">请在脑海中描绘这个人的样子，<br>调动五感，去看他们、听他们、感受他们。<br><br>我想要释放的对象是</p>
+    <input id="targetInput" type="text" placeholder="输入名字或关系" data-i18n-placeholder="rel.targetPlaceholder" maxlength="20"/>
+    <button id="confirmBtn" data-i18n="rel.confirm">确定，开始释放</button>
   </div>
 
   <!-- Pause overlay -->
   <div id="pauseOverlay">
-    <h2>已暂停</h2>
-    <p>你的进度已保存，随时可以继续</p>
-    <button id="resumeBtn">继续释放</button>
+    <h2 data-i18n="rel.paused">已暂停</h2>
+    <p data-i18n="rel.pausedSub">你的进度已保存，随时可以继续</p>
+    <button id="resumeBtn" data-i18n="rel.resume">继续释放</button>
   </div>
 
-  <div class="caption"><p>觉察 · 允许 · 释放</p></div>
+  <div class="caption"><p data-i18n="common.tagline">觉察 · 允许 · 释放</p></div>
 </div>
 
 <script>
+const T = I18N.t;
 const SECTIONS = [
   {
-    label:'环节一', title:'五步练习',
+    label:T('hb.s1.label'), title:T('hb.s1.title'),
     steps:[
-      { type:'text', q:'在开始之前，有几件事值得记住：\n释放情绪能够促进身体健康，但这并不意味着生病是你的错。\n生老病死是最正常不过的事，不需要因此苛责自己。\n这个练习能帮助你爱与接纳自己的身、心、灵，\n不管你现在是什么样子。', dur:10000 },
-      // 第一步
-      { type:'text', q:'第一步：对治愈的可能性保持开放\n\n想要改变自己的身体，先要改变自己的心智。\n你相信释放情绪能够促进身体健康这件事吗？\n保持开放的心态，是这个练习最重要的第一步。', dur:8000 },
-      { type:'yesno', q:'花些时间，看看自己内心是否对\n「释放情绪能够促进身体健康」这件事\n足够相信、足够开放？', btnA:'是的，我相信', btnD:'还有怀疑', skipNextOnA:3 },
-      { type:'question', q:'这些怀疑，是否来自哪种欲望？' },
-      { type:'yesno', q:'你能把那欲望放下吗？' },
-      // 第二步
-      { type:'text', q:'第二步：爱自己最原本的样子\n\n我们对自己的身体常常是不放心的——\n批判它、嫌弃它、觉得它不够好。\n其实，这种不认同本身就是让我们不舒服的原因之一。\n现在，让我们试着放下它。', dur:8000 },
-      { type:'yesno', q:'关注那种对自己的不认同感。\n你能把这种对自己的不认同放下吗？' },
-      { type:'yesno', q:'当你发现自己不认同身体上不舒服的那一块时，\n你能把对它的不认同放下吗？' },
-      // 第三步
-      { type:'text', q:'第三步：不问「为什么」\n\n有时候，我们纠结于病因，\n其实只是想在未来再次体验这种痛苦。', dur:7000 },
-      { type:'yesno', q:'你能把打算再次体验这种痛苦的想法放下吗？' },
-      // 第四步
-      { type:'text', q:'第四步：超越诊断\n\n我们往往会把医生的诊断当成一种预言，\n然后用对它的恐惧和期待反复强化它。\n试着放下这种执念，\n不是放弃治疗，而是让自己不再被它牢牢困住。', dur:9000 },
-      { type:'reflect', q:'你对医生、医院、治疗感觉如何？\n不管这个问题激起了怎样的想法、感受或图像，\n请让自己尽量欢迎它们。' },
-      { type:'question', q:'这些感受，是否来自哪种欲望？' },
-      { type:'yesno', q:'不管是哪种欲望，你能放下它吗？' },
-      { type:'yesno', q:'你能否允许自己回忆起自己是如何对这个诊断深信不疑的？', btnA:'可以', btnD:'不可以' },
-      { type:'yesno', q:'你愿意从过去把它改变吗？', btnA:'愿意', btnD:'不愿意' },
-      { type:'yesno', q:'如果是的话，你能把想要从过去改变它的欲望放下吗？' },
-      { type:'yesno', q:'你能把想要相信自己有这个病的欲望放下吗？' },
-      // 第五步
-      { type:'text', q:'第五步：放下病痛与症状\n\n关注自己对那个问题的感受，\n把这些感受归到三大基本欲望下，然后允许自己放下。', dur:7000 },
-      { type:'question', q:'这感觉，是否来自哪种欲望？' },
-      { type:'yesno', q:'不管是哪种欲望，你能放下它吗？' },
-      // 第六步
-      { type:'text', q:'第六步：拥抱本然如是\n\n抗拒自己的身体、想要改变它，只会让自己感觉更糟。\n不管你的身体现在是什么样子，\n允许它以原本的样子存在，\n反而能给它更多好转的空间。', dur:9000 },
-      { type:'yesno', q:'现在，看看自己是否能够全然允许\n自己的身体以它原本自然的样子存在。\n你能欢迎它以原本自然的样子存在吗？' },
-      { type:'yesno', q:'对于欢迎自己的身体以其原本自然的样子存在这件事，\n你能否更轻松一些、更投入一些？' },
-      { type:'yesno', q:'你是否在抗拒着自己身体的某种样子或某些感受？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'你能把那种抗拒放下、并允许自己的身体\n按其原本自然的样子存在吗？哪怕就当下这一会儿？' },
-      { type:'yesno', q:'你能拥抱自己身体的现状吗？' },
-      { type:'yesno', q:'你能让自己更放松、更投入地去欢迎\n或允许自己身体按其原本的样子存在吗？' },
+      { type:'text', q:T('hb.s1.q1'), dur:10000 },
+      { type:'text', q:T('hb.s1.q2'), dur:8000 },
+      { type:'yesno', q:T('hb.s1.q3'), btnA:T('rel.btn.believe'), btnD:T('rel.btn.doubt'), skipNextOnA:3 },
+      { type:'question', q:T('hb.s1.q4') },
+      { type:'yesno', q:T('hb.s1.q5') },
+      { type:'text', q:T('hb.s1.q6'), dur:8000 },
+      { type:'yesno', q:T('hb.s1.q7') },
+      { type:'yesno', q:T('hb.s1.q8') },
+      { type:'text', q:T('hb.s1.q9'), dur:7000 },
+      { type:'yesno', q:T('hb.s1.q10') },
+      { type:'text', q:T('hb.s1.q11'), dur:9000 },
+      { type:'reflect', q:T('hb.s1.q12') },
+      { type:'question', q:T('hb.s1.q13') },
+      { type:'yesno', q:T('hb.s1.q14') },
+      { type:'yesno', q:T('hb.s1.q15'), btnA:T('rel.btn.keyi'), btnD:T('rel.btn.bukeyi') },
+      { type:'yesno', q:T('hb.s1.q16'), btnA:T('rel.btn.yuanyi'), btnD:T('rel.btn.buyuanyi') },
+      { type:'yesno', q:T('hb.s1.q17') },
+      { type:'yesno', q:T('hb.s1.q18') },
+      { type:'text', q:T('hb.s1.q19'), dur:7000 },
+      { type:'question', q:T('hb.s1.q20') },
+      { type:'yesno', q:T('hb.s1.q21') },
+      { type:'text', q:T('hb.s1.q22'), dur:9000 },
+      { type:'yesno', q:T('hb.s1.q23') },
+      { type:'yesno', q:T('hb.s1.q24') },
+      { type:'yesno', q:T('hb.s1.q25'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s1.q26') },
+      { type:'yesno', q:T('hb.s1.q27') },
+      { type:'yesno', q:T('hb.s1.q28') },
     ]
   },
   {
-    label:'环节二', title:'超越父母的影响',
+    label:T('hb.s2.label'), title:T('hb.s2.title'),
     steps:[
-      { type:'text', q:'父母对我们看待自己身体的方式影响极深。\n他们对自己身体的态度、对你身体的评价，\n往往在你心里留下了根深蒂固的印记。\n现在，让我们来看看这些影响，并把它们释放掉。', dur:9000 },
-      { type:'reflect', q:'把注意力放在你的父母、或其中某一位身上。\n你父母对他们自己的身体状态，\n或你的身体状态，大体感受如何呢？' },
-      { type:'yesno', q:'对此你有什么想要改变的吗？', btnA:'有', btnD:'没有' },
-      { type:'yesno', q:'如果是的话，你能把想要改变它的欲望放下吗？' },
-      { type:'reflect', q:'再回想一种你想要改变的、\n你父母对于他们自己或你的身体的态度。', skipOnLoop:true },
-      { type:'yesno', q:'你能把想要改变它的欲望放下吗？', skipOnLoop:true },
-      { type:'reflect', q:'现在，你父母对他们自己或你的身体的态度中，\n有什么是让你十分抗拒的吗？', skipOnLoop:true },
-      { type:'yesno', q:'你能把这种抗拒放下吗？', skipOnLoop:true },
-      { type:'reflect', q:'再回想一种引发你抗拒的、\n你父母对他们或你的身体的态度。', skipOnLoop:true },
-      { type:'yesno', q:'你能允许这种抗拒感溶解消散吗？', skipOnLoop:true },
-      { type:'reflect', q:'你的父母是否认为他们太胖、不健康、\n或身体上有其他毛病？\n你能看到自己是如何不自觉地把这种态度继承过来的吗？\n又或是自己如何一直拼命抗拒那种态度的呢？', skipOnLoop:true },
-      { type:'yesno', q:'你能把想要改变它的欲望放下吗？', skipOnLoop:true },
-      { type:'yesno', q:'你想要改变继承自父母的观念吗？', btnA:'有', btnD:'没有', skipOnLoop:true },
-      { type:'yesno', q:'你能放下这种想要改变的欲望吗？', skipOnLoop:true },
-      { type:'reflect', q:'在你自己对自己身体的态度中，\n有什么是你想要改变的吗？', skipOnLoop:true },
-      { type:'yesno', q:'你能把想要改变的欲望放下吗？', skipOnLoop:true },
-      { type:'reflect', q:'关于你的身体，还有什么是你想要改变的吗？', skipOnLoop:true },
-      { type:'yesno', q:'你能把想要改变它的欲望放下吗？', skipOnLoop:true },
+      { type:'text', q:T('hb.s2.q1'), dur:9000 },
+      { type:'reflect', q:T('hb.s2.q2') },
+      { type:'yesno', q:T('hb.s2.q3'), btnA:T('rel.btn.you'), btnD:T('rel.btn.meiyou') },
+      { type:'yesno', q:T('hb.s2.q4') },
+      { type:'reflect', q:T('hb.s2.q5'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q6'), skipOnLoop:true },
+      { type:'reflect', q:T('hb.s2.q7'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q8'), skipOnLoop:true },
+      { type:'reflect', q:T('hb.s2.q9'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q10'), skipOnLoop:true },
+      { type:'reflect', q:T('hb.s2.q11'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q12'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q13'), btnA:T('rel.btn.you'), btnD:T('rel.btn.meiyou'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q14'), skipOnLoop:true },
+      { type:'reflect', q:T('hb.s2.q15'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q16'), skipOnLoop:true },
+      { type:'reflect', q:T('hb.s2.q17'), skipOnLoop:true },
+      { type:'yesno', q:T('hb.s2.q18'), skipOnLoop:true },
     ]
   },
   {
-    label:'环节三', title:'超越致病的恐惧',
+    label:T('hb.s3.label'), title:T('hb.s3.title'),
     steps:[
-      { type:'text', q:'在潜意识里，我们隐隐地期待那些令我们害怕之事的发生。\n当我们对某种特定的恐惧进行释放时，\n就把这种可能性从意识中挖出来丢掉了。\n我们的感觉会变得更好，\n想到自己身体时也会感觉更放松、更淡定。', dur:10000 },
-      { type:'reflect', q:'关于自己现在的或今后的身体状况，\n你有什么害怕的吗？' },
-      { type:'yesno', q:'你能把想要这件事发生的欲望放下吗？' },
-      { type:'question', q:'这种恐惧源自于哪种想要？' },
-      { type:'yesno', q:'你能放下这些想要吗？' },
-      { type:'reflect', q:'在你与自己身体的关系中，再找一件令你觉得恐惧的事。\n请允许自己在脑海内尽量描绘你害怕的画面，\n这样你会更容易把它放下。' },
-      { type:'yesno', q:'你能把想要这件事发生的欲望放下吗？' },
-      { type:'question', q:'这种恐惧源自于哪种想要？' },
-      { type:'yesno', q:'你能放下这些想要吗？' },
-      { type:'reflect', q:'再选一件你害怕会发生在你身体上的事，\n一件你只要意识清醒就绝不想它发生的事。\n你还怕自己身体上会发生什么事呢？' },
-      { type:'yesno', q:'你能把想要这件事发生的欲望放下吗？' },
-      { type:'question', q:'这种恐惧源自于哪种想要？' },
-      { type:'yesno', q:'你能放下这些想要吗？' },
+      { type:'text', q:T('hb.s3.q1'), dur:10000 },
+      { type:'reflect', q:T('hb.s3.q2') },
+      { type:'yesno', q:T('hb.s3.q3') },
+      { type:'question', q:T('hb.s3.q4') },
+      { type:'yesno', q:T('hb.s3.q5') },
+      { type:'reflect', q:T('hb.s3.q6') },
+      { type:'yesno', q:T('hb.s3.q7') },
+      { type:'question', q:T('hb.s3.q8') },
+      { type:'yesno', q:T('hb.s3.q9') },
+      { type:'reflect', q:T('hb.s3.q10') },
+      { type:'yesno', q:T('hb.s3.q11') },
+      { type:'question', q:T('hb.s3.q12') },
+      { type:'yesno', q:T('hb.s3.q13') },
     ]
   },
   {
-    label:'环节四', title:'针对身体的喜欢／讨厌流程',
+    label:T('hb.s4.label'), title:T('hb.s4.title'),
     steps:[
-      { type:'text', q:'放下自己心中对身体的喜欢与讨厌，\n就能更容易接纳自己身体原本的样子，\n你的感觉也会因此好起来。\n喜欢和讨厌交替进行，一对一地来。', dur:8000 },
-      { type:'reflect', q:'你喜欢自己身体的哪一点呢？' },
-      { type:'question', q:'这激起了你想要被认同、想要控制、\n或想要安全稳妥的欲望吗？' },
-      { type:'yesno', q:'你能把它放下吗？' },
-      { type:'reflect', q:'你讨厌自己身体的哪一点呢？' },
-      { type:'question', q:'这激起了你想要被认同、想要控制、\n或想要安全稳妥的欲望吗？' },
-      { type:'yesno', q:'不管是哪种欲望，你能允许它被释放掉吗？' },
-      { type:'reflect', q:'你还喜欢自己身体的哪一点呢？' },
-      { type:'question', q:'这种喜欢背后潜藏着某些欲望吗？' },
-      { type:'yesno', q:'不管是哪种欲望，你能放开它、放下它吗？' },
-      { type:'reflect', q:'你还讨厌自己身体的哪一点呢？' },
-      { type:'question', q:'这激起了你想要被认同、想要控制、\n或想要安全稳妥的欲望吗？' },
-      { type:'yesno', q:'不管是哪种欲望，你能否允许它被释放掉呢？' },
+      { type:'text', q:T('hb.s4.q1'), dur:8000 },
+      { type:'reflect', q:T('hb.s4.q2') },
+      { type:'question', q:T('hb.s4.q3') },
+      { type:'yesno', q:T('hb.s4.q4') },
+      { type:'reflect', q:T('hb.s4.q5') },
+      { type:'question', q:T('hb.s4.q6') },
+      { type:'yesno', q:T('hb.s4.q7') },
+      { type:'reflect', q:T('hb.s4.q8') },
+      { type:'question', q:T('hb.s4.q9') },
+      { type:'yesno', q:T('hb.s4.q10') },
+      { type:'reflect', q:T('hb.s4.q11') },
+      { type:'question', q:T('hb.s4.q12') },
+      { type:'yesno', q:T('hb.s4.q13') },
     ]
   },
   {
-    label:'环节五', title:'针对身体的清理程序',
+    label:T('hb.s5.label'), title:T('hb.s5.title'),
     steps:[
-      { type:'text', q:'我们与自己身体的关系，\n往往和我们与他人的关系一样复杂、深远、马虎不得。\n现在，请尽量允许那些画面、感受涌现在心里，\n不要试图去搞清它们是什么、为什么、从哪里来。', dur:9000 },
-      { type:'yesno', q:'你的身体曾试图控制你吗？\n或者说你曾感觉自己的身体试图控制你吗？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'如果是的话，你能把想要反过来控制它的欲望放下吗？' },
-      { type:'yesno', q:'你曾试图控制自己的身体吗？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'如果是的话，你能把想要控制自己身体的欲望放下吗？' },
-      { type:'yesno', q:'你现在是否能允许自己身体按其现状存在？\n纯客观地讲，你能做到吗？' },
-      { type:'yesno', q:'那你愿意允许自己身体按其现状存在吗？' },
-      { type:'yesno', q:'你现在能允许自己身体按其现状存在了吗？' },
-      { type:'reflect', q:'你曾不喜欢或不认同自己身体的哪一点吗？' },
-      { type:'yesno', q:'你能把自己对它的不喜欢或不认同放下吗？\n哪怕就现在这一会儿？' },
-      { type:'reflect', q:'你觉得自己的身体不喜欢或不认同你的哪一点吗？' },
-      { type:'yesno', q:'如果是的话，你能把想要得到自己身体认同的欲望放下吗？\n哪怕就现在这一会儿？' },
-      { type:'yesno', q:'你现在能允许自己对自己的身体只怀有爱与接纳吗？\n纯客观地讲，你能做到吗？' },
-      { type:'yesno', q:'那你愿意允许自己对自己的身体\n只怀有爱与接纳吗？哪怕就当下这一会儿？' },
-      { type:'yesno', q:'你现在对自己的身体是否只剩下爱与接纳的感受了呢？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'你觉得自己的身体以任何方式\n挑战过你、反对过你、威胁过你吗？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'这件事引起了你想要安全稳妥与生存的欲望吗？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'你能把它放下吗？' },
-      { type:'yesno', q:'你是否曾挑战、反对、威胁过自己的身体？\n或者起码看上去是这样？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'你能把想要挑战、反对、威胁自己身体的欲望放下吗？' },
-      { type:'yesno', q:'你的身体曾挑战、反对、威胁过你吗？\n或者起码看上去是这样？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'你能把想要反过来挑战、反对、威胁它的这种自保心理放下吗？' },
-      { type:'yesno', q:'你的身体曾挑战、反对、威胁过你吗？', btnA:'是', btnD:'不是' },
-      { type:'yesno', q:'如果是的话，你能允许自己的不安全感被释放掉吗？' },
-      { type:'yesno', q:'现在，你能允许自己对自己的身体只感到平安喜乐与信任吗？' },
-      { type:'yesno', q:'你愿意允许自己对自己的身体只感到平安喜乐与信任吗？' },
-      { type:'yesno', q:'你现在对自己的身体是否只感到平安喜乐与信任呢？', btnA:'是', btnD:'不是' },
+      { type:'text', q:T('hb.s5.q1'), dur:9000 },
+      { type:'yesno', q:T('hb.s5.q2'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q3') },
+      { type:'yesno', q:T('hb.s5.q4'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q5') },
+      { type:'yesno', q:T('hb.s5.q6') },
+      { type:'yesno', q:T('hb.s5.q7') },
+      { type:'yesno', q:T('hb.s5.q8') },
+      { type:'reflect', q:T('hb.s5.q9') },
+      { type:'yesno', q:T('hb.s5.q10') },
+      { type:'reflect', q:T('hb.s5.q11') },
+      { type:'yesno', q:T('hb.s5.q12') },
+      { type:'yesno', q:T('hb.s5.q13') },
+      { type:'yesno', q:T('hb.s5.q14') },
+      { type:'yesno', q:T('hb.s5.q15'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q16'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q17'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q18') },
+      { type:'yesno', q:T('hb.s5.q19'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q20') },
+      { type:'yesno', q:T('hb.s5.q21'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q22') },
+      { type:'yesno', q:T('hb.s5.q23'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
+      { type:'yesno', q:T('hb.s5.q24') },
+      { type:'yesno', q:T('hb.s5.q25') },
+      { type:'yesno', q:T('hb.s5.q26') },
+      { type:'yesno', q:T('hb.s5.q27'), btnA:T('rel.btn.shi'), btnD:T('rel.btn.bushi') },
     ]
   },
   {
-    label:'环节六', title:'针对身体的好处／坏处流程',
+    label:T('hb.s6.label'), title:T('hb.s6.title'),
     showRepeatHint: true,
     steps:[
-      { type:'text', q:'释放对象是「身体处于你心中的理想状态」这件事本身。\n喜欢和讨厌两边都需要被释放，至少重复九遍。', dur:7000 },
-      { type:'reflect', q:'身体处于你心中的理想状态会给你带来什么好处呢？' },
-      { type:'question', q:'这激起了你想要被认同、想要控制、\n想要安全稳妥的欲望吗？' },
-      { type:'yesno', q:'不管是哪种欲望，你能允许它被释放掉吗？' },
-      { type:'reflect', q:'身体处于你心中的理想状态会给你带来什么坏处呢？' },
-      { type:'question', q:'这激起了你想要被认同、想要控制、\n想要安全稳妥的欲望吗？' },
-      { type:'yesno', q:'不管是哪种欲望，你能允许自己把它放开吗？' },
+      { type:'text', q:T('hb.s6.q1'), dur:7000 },
+      { type:'reflect', q:T('hb.s6.q2') },
+      { type:'question', q:T('hb.s6.q3') },
+      { type:'yesno', q:T('hb.s6.q4') },
+      { type:'reflect', q:T('hb.s6.q5') },
+      { type:'question', q:T('hb.s6.q6') },
+      { type:'yesno', q:T('hb.s6.q7') },
     ]
   },
   {
-    label:'环节七', title:'把想要的视觉化',
+    label:T('hb.s7.label'), title:T('hb.s7.title'),
     steps:[
-      { type:'text', q:'让自己尽量舒适，然后集中精力\n想象一下自己身体的理想状态。\n请你尽量调动多种感官，\n把心中的图像和身体上的感觉结合起来，\n尽量激发自己的想象力。', dur:10000 },
-      { type:'reflect', q:'让自己想象一下自己身体的理想状态。\n它看上去如何？感觉如何？它有多健康？' },
-      { type:'question', q:'这些景象是否激发了你想要被认同、\n想要控制、或想要安全稳妥的欲望？' },
-      { type:'yesno', q:'不管是哪种欲望，你能只是把它放下吗？' },
-      { type:'reflect', q:'回到对理想身体状态的想象中来，越生动越好。' },
-      { type:'question', q:'再看看这些想象是否源于想要被认同、\n想要控制、或想要安全稳妥的欲望。' },
-      { type:'yesno', q:'不管是哪种欲望，你能只是允许它被释放掉吗？' },
-      { type:'reflect', q:'再想象自己的理想身体状态，尽你所能让这些景象生动鲜活。\n这一次，看心里是否出现了\n「你不能拥有这样的身体」「你不配」\n「你永远不可能变成这样的」「怎么可能呢」这样的念头。' },
-      { type:'question', q:'这些想法是否来自想要被认同、\n想要控制或想要安全稳妥的欲望？' },
-      { type:'yesno', q:'不管是哪种欲望，你能只是把它放下吗？' },
-      { type:'reflect', q:'再描绘自己身体的理想状态，调动自己全部的感官。\n你对这些景象有什么反对、抵触、或是其他感受吗？' },
-      { type:'yesno', q:'不管是怎样的感受，你能只是欢迎它们的出现吗？' },
-      { type:'question', q:'这些感受是否也源于想要被认同、\n想要控制、想要安全稳妥的欲望？' },
-      { type:'yesno', q:'你能把它放下吗？哪怕只是现在这一会儿？' },
-      { type:'yesno', q:'现在，想象自己身体的理想状态，请全情投入其中，越投入越好。\n你能否欢迎这样的情景全然进入自己的意识，\n并拥抱它的一切吗？' },
-      { type:'yesno', q:'能再多欢迎一些，拥抱一些吗？' },
-      { type:'yesno', q:'对于身体状态的理想与否，你能顺其自然吗？' },
-      { type:'yesno', q:'你能发自内心地接受身体这个理想的样子吗？', finalStep:true },
+      { type:'text', q:T('hb.s7.q1'), dur:10000 },
+      { type:'reflect', q:T('hb.s7.q2') },
+      { type:'question', q:T('hb.s7.q3') },
+      { type:'yesno', q:T('hb.s7.q4') },
+      { type:'reflect', q:T('hb.s7.q5') },
+      { type:'question', q:T('hb.s7.q6') },
+      { type:'yesno', q:T('hb.s7.q7') },
+      { type:'reflect', q:T('hb.s7.q8') },
+      { type:'question', q:T('hb.s7.q9') },
+      { type:'yesno', q:T('hb.s7.q10') },
+      { type:'reflect', q:T('hb.s7.q11') },
+      { type:'yesno', q:T('hb.s7.q12') },
+      { type:'question', q:T('hb.s7.q13') },
+      { type:'yesno', q:T('hb.s7.q14') },
+      { type:'yesno', q:T('hb.s7.q15') },
+      { type:'yesno', q:T('hb.s7.q16') },
+      { type:'yesno', q:T('hb.s7.q17') },
+      { type:'yesno', q:T('hb.s7.q18'), finalStep:true },
     ]
   },
 ];
 
+
 const DESIRES = [
-  { name:'想要控制',    glow:'#b84040', stroke:'#ffcca0', s:['#ffcca0','#c05030','#7a2010'], bodyPos:{x:110,y:370} },
-  { name:'想要被认同',  glow:'#9050b0', stroke:'#e0b8ff', s:['#e0b8ff','#9050b0','#5a1880'], bodyPos:{x:256,y:370} },
-  { name:'想要安全稳妥',glow:'#2080a0', stroke:'#a0e0ff', s:['#a0e0ff','#2080a0','#0a4860'], bodyPos:{x:183,y:455} },
+  { name:T('rel.desire.control'),  glow:'#b84040', stroke:'#ffcca0', s:['#ffcca0','#c05030','#7a2010'], bodyPos:{x:110,y:370} },
+  { name:T('rel.desire.approval'), glow:'#9050b0', stroke:'#e0b8ff', s:['#e0b8ff','#9050b0','#5a1880'], bodyPos:{x:256,y:370} },
+  { name:T('rel.desire.security'), glow:'#2080a0', stroke:'#a0e0ff', s:['#a0e0ff','#2080a0','#0a4860'], bodyPos:{x:183,y:455} },
 ];
+const BTN_YES = T('rel.btnYes'), BTN_NO = T('rel.btnNo');
+// 英文单词比汉字长，气泡里的字号按字符数调整
+const LONG_NAME = I18N.lang === 'en' ? 12 : 4;
 
 const NS='http://www.w3.org/2000/svg';
 const TARGET_X=183, TARGET_Y=210;
@@ -518,7 +562,6 @@ const targetInput   = document.getElementById('targetInput');
 const confirmBtn    = document.getElementById('confirmBtn');
 const repeatHint    = document.getElementById('repeatHint');
 
-function toPx(sx,sy){ return {x:(sx/360)*card.offsetWidth, y:(sy/640)*card.offsetHeight}; }
 
 // 获取 safe area 数值（px）
 function getSafeArea(){
@@ -532,6 +575,88 @@ function getSafeArea(){
   const left   = r.left;
   const right  = window.innerWidth - r.right;
   return { top: top||0, bottom: bottom||0, left: left||0, right: right||0 };
+}
+
+// 人体 SVG（viewBox 360×640，居中等比显示）+ 底部按钮 作为一个整体适配屏幕
+function svFit(){
+  const W = card.offsetWidth, H = card.offsetHeight;
+  const sc = Math.min(W / 360, H / 640) || 1;
+  const offX = (W - 360 * sc) / 2, offY = (H - 640 * sc) / 2;
+  const headY = offY + 143 * sc, footY = offY + 580 * sc;
+  const bar = document.getElementById('bottomBar');
+  const sa = getSafeArea();
+  const GAP_UNITS = 50;
+  const barH = (bar && bar.offsetHeight) || 38;
+  const bottomPad = Math.max(36, sa.bottom);
+  const blockH = (580 - 143 + GAP_UNITS) * sc;   // 头顶 → 按钮顶
+  const room   = H - bottomPad - barH - headY;
+  const k = Math.max(0.7, Math.min(1, room / blockH));
+  return { W, H, sc, offX, offY, headY, footY, k, gap: GAP_UNITS * sc * k, barH, bottomPad };
+}
+// SVG 坐标 → 屏幕像素（含整体缩放）
+function toPx(sx,sy){
+  const f = svFit();
+  const x = f.offX + sx * f.sc, y = f.offY + sy * f.sc;
+  return { x: f.W / 2 + f.k * (x - f.W / 2), y: f.headY + f.k * (y - f.headY) };
+}
+// SVG 单位长度 → 屏幕像素
+function svLen(u){ const f = svFit(); return u * f.sc * f.k; }
+
+// 窄屏（如折叠屏折起）底部按钮放不下：先收紧字距，还放不下就让「进入下一环节」换行
+function fitBottomBar(W){
+  const bar = document.getElementById('bottomBar');
+  const nx  = document.getElementById('nextSectionBtn');
+  const ps  = document.getElementById('pauseBtn');
+  if(!bar || !nx || !bar.offsetWidth) return;
+  [nx, ps].forEach(b=>{ if(b){ b.style.letterSpacing=''; b.style.paddingLeft=''; b.style.paddingRight=''; } });
+  nx.style.whiteSpace=''; nx.style.maxWidth=''; nx.style.width=''; nx.style.textWrap=''; nx.style.lineHeight=''; nx.style.borderRadius='';
+  bar.style.width=''; nx.style.flex=''; if(ps) ps.style.flex='';
+  const maxW = W - 24;
+  if(bar.offsetWidth <= maxW) return;
+  [nx, ps].forEach(b=>{ if(b){ b.style.letterSpacing='0.5px'; b.style.paddingLeft='14px'; b.style.paddingRight='14px'; } });
+  if(bar.offsetWidth <= maxW) return;
+  nx.style.whiteSpace = 'normal';
+  nx.style.lineHeight = '1.5';
+  nx.style.width = Math.max(140, maxW - (ps ? ps.offsetWidth : 0) - 10) + 'px';
+  nx.style.flexShrink = '0';
+  nx.style.borderRadius = '22px';
+  nx.style.textWrap = 'balance';  // 两行均分，避免最后一行只剩一个字
+}
+
+// 暂停/下一环节按钮：和人体轮廓作为一个整体按屏幕等比适配
+function placeBottomBar(sa){
+  const bar = document.getElementById('bottomBar');
+  if(!bar || !card.offsetWidth || !card.offsetHeight) return;
+  fitBottomBar(card.offsetWidth);
+  const f = svFit();
+  if(f.k < 1){
+    sv.style.transformOrigin = '50% ' + f.headY + 'px';
+    sv.style.transform = 'scale(' + f.k + ')';
+  } else {
+    sv.style.transform = '';
+  }
+  // 放在人体轮廓底部和「觉察 · 允许 · 释放」之间的正中间
+  const bodyBottom = f.headY + f.k * (f.footY - f.headY);
+  let top = bodyBottom + f.gap;
+  const cap = document.querySelector('.caption p');
+  if(cap){
+    const capTop = cap.getBoundingClientRect().top - card.getBoundingClientRect().top;
+    if(capTop > bodyBottom) top = (bodyBottom + capTop) / 2 - f.barH / 2;
+  }
+  if(top < bodyBottom + 6) top = bodyBottom + 6;
+  const maxTop = f.H - f.barH - 6;
+  if(top > maxTop) top = maxTop;
+  bar.style.bottom    = 'auto';
+  bar.style.top       = top + 'px';
+  // 两个按钮合起来和人体轮廓底部一样宽（轮廓底部 x 从 36 到 330），放不下时用按钮本身的宽度
+  const bL = toPx(36, 580).x, bR = toPx(330, 580).x;
+  const bW = Math.max(bR - bL, bar.offsetWidth);
+  bar.style.width     = bW + 'px';
+  bar.style.left      = ((bL + bR) / 2 - bW / 2) + 'px';
+  bar.style.transform = 'none';
+  const nxB = document.getElementById('nextSectionBtn'), psB = document.getElementById('pauseBtn');
+  if(nxB) nxB.style.flex = '1 1 auto';
+  if(psB) psB.style.flex = '0 0 auto';
 }
 
 function positionUI(){
@@ -555,12 +680,17 @@ function positionUI(){
   const viewH = window.innerHeight;
   const headTopViewPx = (143 / 640) * viewH;
   const qBottom = viewH - headTopViewPx + sa.top;
-  qEl.style.top       = btnBottomY + 'px';
+  // 环节标题换行后，引导语放在标题下方，避开 F 球
+  const labelBottom = headerTop + sLbl.offsetHeight;
+  qEl.dataset.base    = Math.max(btnBottomY, labelBottom + 14);
+  qEl.dataset.floor   = labelBottom + 6;
+  qEl.style.top       = qEl.dataset.base + 'px';
+  fitQ();
   qEl.style.bottom    = '';
   qEl.style.maxHeight = '';
 
   // C: act buttons (可以/不可以) — 胸口位置 SVG y≈420
-  const chestY    = (420 / 640) * cardH;
+  const chestY    = toPx(183, 420).y;
   const btnCenterX = cardW * 0.5;
   const btnGap = 12;
   btnA.style.top       = (chestY - 18) + 'px';
@@ -578,16 +708,7 @@ function positionUI(){
   reflectEl.style.top    = reflectTop + 'px';
   reflectEl.style.bottom = '';
 
-  // D: bottomBar — 人体轮廓底部 SVG y=580，下方 16px
-  // cardH 包含 safe-area-bottom，要减掉才是实际可视高度
-  const visibleH = cardH - sa.bottom;
-  const bodyBottomPx = (580 / 640) * visibleH;
-  const bottomBar = document.getElementById('bottomBar');
-  bottomBar.style.bottom    = '';
-  bottomBar.style.top       = (bodyBottomPx + 6) + 'px';
-  bottomBar.style.left      = '50%';
-  bottomBar.style.transform = 'translateX(-50%)';
-  bottomBar.style.position  = 'absolute';
+  placeBottomBar(sa);
 }
 
 function showReflect(){ document.getElementById('reflectBox').classList.add('visible'); document.getElementById('reflectInput').value=''; }
@@ -605,7 +726,44 @@ function mkGrad(s){
   dfs.appendChild(rg); return id;
 }
 
-function showQ(html){ qEl.innerHTML=html.replace(/\n/g,'<br>'); qEl.classList.add('visible'); }
+// 步骤标题和下面的说明之间（空一行处）只留小间距，不再空出整行
+// 引导语如果碰到人体头顶：先收紧行距，还碰到再往上挪一行（不越过环节标题 / 名字框）
+// 宽屏时把手动换行合并成段落，按屏宽自然排（最宽 720px），行数变少，不压人体头顶
+function joinQLines(html){
+  return html.replace(/<br\s*\/?>/g, function(m, off, str){
+    return /[\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]\s*$/.test(str.slice(0, off)) ? '' : ' ';
+  });
+}
+function fitQ(){
+  const base = +qEl.dataset.base; if(!base) return;
+  const floor = +qEl.dataset.floor || 0;
+  const headTop = (143/640)*card.offsetHeight;
+  // 先把行距收紧；还碰到的话再往上挪一行
+  if(qEl._joined){ qEl.innerHTML = qEl._orig; qEl._joined = false; }
+  qEl.style.paddingLeft = qEl.style.paddingRight = '';
+  qEl.querySelectorAll('.orb-dodge').forEach(e=>e.remove());
+  qEl._orig = qEl.innerHTML;
+  qEl.style.lineHeight = '';
+  qEl.style.top = base + 'px';
+  if(!qEl.innerHTML || base + qEl.offsetHeight <= headTop - 4) return;
+  qEl.style.lineHeight = '1.6';
+  if(base + qEl.offsetHeight <= headTop - 4) return;
+  if(card.offsetWidth >= 500 && /<br/i.test(qEl._orig)){
+    qEl.innerHTML = joinQLines(qEl._orig); qEl._joined = true;
+    qEl.style.paddingLeft = qEl.style.paddingRight = Math.max(24, (card.offsetWidth - 720) / 2) + 'px';
+    if(base + qEl.offsetHeight <= headTop - 4) return;
+  }
+  const top = Math.max(floor, base - 21);
+  qEl.style.top = top + 'px';
+  // 挪上去的那一行两边让出 F 球的位置，文字只排在中间
+  const dodgeH = base - top;
+  if(dodgeH > 0){
+    qEl.insertAdjacentHTML('afterbegin',
+      '<span class="orb-dodge" style="float:left;width:62px;height:'+dodgeH+'px"></span>'+
+      '<span class="orb-dodge" style="float:right;width:62px;height:'+dodgeH+'px"></span>');
+  }
+}
+function showQ(html){ qEl.innerHTML=html.replace(/\n\n/g,'<span class="q-gap"></span>').replace(/\n/g,'<br>'); fitQ(); qEl.classList.add('visible'); }
 function hideQ(){ qEl.classList.remove('visible'); hideReflect(); }
 function showButtons(){ positionUI(); btnA.classList.add('visible'); btnD.classList.add('visible'); }
 function hideButtons(){ btnA.classList.remove('visible'); btnD.classList.remove('visible'); }
@@ -640,7 +798,7 @@ function spawnBubble(def, R, onClickFn, delayIdx){
   h1.setAttribute('fill-opacity','0.27'); h1.setAttribute('transform',`translate(${-R*0.28},${-R*0.33})`);
   const tx=document.createElementNS(NS,'text');
   tx.setAttribute('text-anchor','middle'); tx.setAttribute('dy','0.35em');
-  tx.setAttribute('font-size',def.name.length>4?'8':'9');
+  tx.setAttribute('font-size',def.name.length>LONG_NAME?'8':'9');
   tx.setAttribute('font-family',"'Noto Serif SC',serif");
   tx.setAttribute('fill','white'); tx.setAttribute('fill-opacity','0.92');
   tx.textContent=def.name;
@@ -737,7 +895,7 @@ function clearAllBubbles(onDone){
 
 function spawnRipple(){
   const {x:hx,y:hy}=toPx(183,420);
-  const size=(120/360)*card.offsetWidth;
+  const size=svLen(120);
   [0,420].forEach(delay=>{
     setTimeout(()=>{
       const rp=document.createElement('div');
@@ -772,7 +930,7 @@ function runStep(){
     advanceStep(); return;
   }
 
-  sLbl.innerHTML=`<span style="font-size:10px;letter-spacing:3px;">${sec.label}：${sec.title}</span>`;
+  sLbl.innerHTML=`<span style="font-size:12px;letter-spacing:1px;">${T('rel.sectionHeader', {label: sec.label, title: sec.title})}</span>`;
   positionUI(); hideQ(); hideButtons();
   hideTargetName();
 
@@ -806,8 +964,8 @@ function runStep(){
 
   } else if(step.type==='yesno'){
     phase='yesno';
-    btnA.textContent = step.btnA || '可以';
-    btnD.textContent = step.btnD || '不可以';
+    btnA.textContent = step.btnA || BTN_YES;
+    btnD.textContent = step.btnD || BTN_NO;
     setTimeout(()=>{
       showQ(step.q);
       clearAllBubbles(()=>{ positionUI(); showButtons(); });
@@ -853,7 +1011,7 @@ function onClickDesire(b){
       spawnMerged([..._arrivedNames]);
       hideQ();
       const nextStep=SECTIONS[currentSection].steps[currentStep+1];
-      const mergeQ=(nextStep&&nextStep.type==='yesno')?nextStep.q:'能允许这些<em>想要</em>离开吗？';
+      const mergeQ=(nextStep&&nextStep.type==='yesno')?nextStep.q:T('rel.mergeQ');
       showQ(mergeQ);
       positionUI();
       btnA.classList.add('visible'); btnD.classList.add('visible');
@@ -865,7 +1023,7 @@ function onClickDesire(b){
 
 function handleDecision(){
   if(phase==='yesno'){
-    btnA.textContent='可以'; btnD.textContent='不可以';
+    btnA.textContent=BTN_YES; btnD.textContent=BTN_NO;
     hideQ(); hideButtons();
     spawnRipple();
     const step=SECTIONS[currentSection].steps[currentStep];
@@ -900,25 +1058,46 @@ function handleDecision(){
 btnA.addEventListener('click',handleDecision);
 btnD.addEventListener('click',handleDecision);
 
+// 最后一题的两个按钮：三个释放页统一为胸口位置左右一排，文字过长时在按钮内换行
+function showFinalButtons(){
+  // 两个按钮等宽，外沿不超出胸口处人体轮廓（SVG x≈316），离轮廓留 12px；放不下就在按钮里换行
+  const {x:hx} = toPx(183, 420), {x:ex} = toPx(316, 420);
+  const maxW = Math.floor(ex - hx - 10 - 12);
+  [btnA,btnD].forEach(b=>{
+    b.style.minWidth='0'; b.style.width=''; b.style.maxWidth=''; b.style.height='';
+    b.style.whiteSpace='nowrap'; b.style.lineHeight='1.5'; b.style.textAlign='center'; b.style.borderRadius='18px';
+    b.style.letterSpacing='1px'; b.style.padding='10px 14px'; b.style.fontSize='14px';
+  });
+  const w = Math.min(maxW, Math.max(btnA.offsetWidth, btnD.offsetWidth));
+  [btnA,btnD].forEach(b=>{ b.style.whiteSpace='normal'; b.style.width=w+'px'; });
+  const h = Math.max(btnA.offsetHeight, btnD.offsetHeight);
+  [btnA,btnD].forEach(b=>{ b.style.height=h+'px'; });
+  positionUI();
+  const center = parseFloat(btnA.style.top) + 18;
+  [btnA,btnD].forEach(b=>{ b.style.top = (center - b.offsetHeight/2) + 'px'; });
+  btnA.classList.add('visible'); btnD.classList.add('visible');
+}
+function resetFinalButtons(){
+  [btnA,btnD].forEach(b=>{ ['width','maxWidth','minWidth','height','fontSize','whiteSpace','textAlign','lineHeight','borderRadius','transform','letterSpacing','padding'].forEach(k=>b.style[k]=''); });
+  equalizeAB();
+}
 function showFinalChoice(){
   clearAllBubbles(()=>{
     hideQ(); hideButtons(); hideTargetName();
     repeatHint.classList.remove('visible');
     document.getElementById('bottomBar').style.display='none';
     const {x:bx,y:by}=toPx(TARGET_X,TARGET_Y);
-    btnA.textContent='是的，我值得健康';
-    btnD.textContent='重复这一环节';
-    btnA.style.top=(by+50)+'px'; btnA.style.left=(bx-110)+'px'; btnA.style.right='auto';
-    btnD.style.top=(by+90)+'px'; btnD.style.left='50%'; btnD.style.transform='translateX(-50%)'; btnD.style.right='auto';
+    btnA.textContent=T('hb.worthy');
+    btnD.textContent=T('rel.repeatSection');
 
-    showQ('你能发自内心地接受身体这个理想的样子吗？\n你值得拥有健康，也值得好好爱自己。');
-    showButtons();
+    showQ(T('hb.finalQ'));
+    showFinalButtons();
 
     function onWorth(){
       cleanup();
       localStorage.removeItem('body_progress');
       hideQ(); hideButtons();
-      showQ('你已完成全部的释放练习。\n请花一点时间，\n静静感受此刻内心的变化。');
+      showQ(T('rel.complete'));
     }
     function onRepeat(){
       cleanup(); hideQ(); hideButtons();
@@ -928,8 +1107,8 @@ function showFinalChoice(){
       clearAllBubbles(()=>runStep());
     }
     function cleanup(){
-      btnA.textContent='可以'; btnD.textContent='不可以';
-      btnA.style.transform='none'; btnD.style.transform='none';
+      btnA.textContent=BTN_YES; btnD.textContent=BTN_NO;
+      resetFinalButtons();
       btnA.removeEventListener('click',onWorth); btnD.removeEventListener('click',onRepeat);
       btnA.addEventListener('click',handleDecision); btnD.addEventListener('click',handleDecision);
     }
@@ -990,12 +1169,15 @@ function setVH(){
   // card 的高度由 CSS 控制，JS 只负责触发 positionUI
 }
 setVH();
+window.addEventListener('load', positionUI);
 window.addEventListener('resize',()=>{setVH();positionUI();});
 loadProgress();
 positionUI();
 runStep();
 requestAnimationFrame(loop);
 </script>
+<script src="paywall-web.js"></script>
+<script>FreedPaywall.guardPage();</script>
 <script src="nav-orb.js"></script>
 <script src="music-btn.js"></script>
 <script>
@@ -1011,13 +1193,41 @@ requestAnimationFrame(loop);
     }
     @media (orientation: landscape) and (min-width: 600px) {
       #questionEl { font-size: 15px; }
-      #pauseBtn, #nextSectionBtn { font-size: 13px; padding: 11px 26px; }
-    }
+      #pauseBtn, #nextSectionBtn { font-size: 14px; padding: 0 24px; }
     }
   `;
   const s = document.createElement('style');
   s.textContent = css;
   document.head.appendChild(s);
+})();
+</script>
+<script>
+/* 写下感受：输入框随内容自动长高 */
+(function(){ var t=document.getElementById('reflectInput'); if(!t) return;
+  function fit(){ t.style.height='auto'; var lh=parseFloat(getComputedStyle(t).lineHeight)||28.8; t.style.height=(Math.max(1,Math.round(t.scrollHeight/lh))*lh)+'px'; } // 按整行数算高度，避免 iOS 多算几像素
+  t.addEventListener('input',fit);
+  new MutationObserver(fit).observe(document.getElementById('reflectBox'),{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+// 同组两个按钮一样宽（最小 102px）；箭头/暂停符号不参与行高
+function equalizeAB(){
+  if (btnA.style.width) return; // 最后一题由 showFinalButtons 定宽
+  btnA.style.minWidth = btnD.style.minWidth = '';
+  var w = Math.max(102, btnA.offsetWidth, btnD.offsetWidth);
+  btnA.style.minWidth = btnD.style.minWidth = w + 'px';
+}
+(function(){
+  function wrapSym(el){ if (!el || el.querySelector('.sym')) return; el.innerHTML = '<span>' + el.innerHTML.replace(/[\u2192\u23F8]\uFE0F?/g, function(m){ return '<span class="sym">' + m + '</span>'; }) + '</span>'; } // 外面包一层，flex 下文字和符号间的空格才不会被吞掉
+  function run(){
+    ['reflectNext','nextSectionBtn','pauseBtn'].forEach(function(id){ wrapSym(document.getElementById(id)); });
+    equalizeAB();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeAB);
+  }
+  var mo = new MutationObserver(function(){ requestAnimationFrame(equalizeAB); });
+  mo.observe(btnA, { childList: true, characterData: true, subtree: true });
+  mo.observe(btnD, { childList: true, characterData: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('i18n:ready', run); else run();
 })();
 </script>
 </body>

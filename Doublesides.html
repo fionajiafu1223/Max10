@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>好处坏处释放 · Freed Releasing</title>
+<title data-i18n="bd.pageTitle">好处坏处释放 · Freed Releasing</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -117,7 +121,7 @@
   }
   .header h1 {
     font-family:'Noto Serif SC',serif;
-    font-size:1.32rem; font-weight:300; letter-spacing:0.20em;
+    font-size:16px; font-weight:300; letter-spacing:0.20em;
     color:#fff;
     text-shadow: 0 1px 10px rgba(0,30,70,0.55), 0 0 2px rgba(255,255,255,0.3);
   }
@@ -127,6 +131,12 @@
   .zone-label { position:fixed; pointer-events:none; z-index:22; font-family:'Noto Serif SC',serif; font-size:0.80rem; font-weight:600; letter-spacing:0.09em; }
   #lbCL { left:12px;             color:#0c2d48; }
   #lbSL { left:12px;             color:rgba(155,215,255,0.72); }
+/* 英文：表意识/潜意识标签竖排贴左边，不压文字和泡泡 */
+html[lang="en"] .zone-label {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 0.62rem; left: 6px;
+}
+
 
   /* ══ SCENE ══ */
   .scene { position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; pointer-events:none; overflow:hidden; }
@@ -437,6 +447,7 @@
   }
   #topicSkip:hover { color:rgba(20,60,100,0.85); }
 </style>
+<link rel="stylesheet" href="en-fonts.css">
 </head>
 <body>
 
@@ -450,24 +461,24 @@
 <!-- Topic input modal -->
 <div id="topicOverlay">
   <div id="topicCard">
-    <h2>好处 · 坏处释放</h2>
-    <p class="sub">选择一件让你困扰或想改变的事<br>我们将一起觉察它两面的欲望</p>
-    <input id="topicInput" type="text" maxlength="30" placeholder="例如：换工作、这段关系……" />
-    <button id="topicStart" onclick="startSession()">开始释放</button>
-    <button id="topicSkip" onclick="startSession()">先不填，直接开始</button>
+    <h2 data-i18n="bd.modalTitle">好处 · 坏处释放</h2>
+    <p class="sub" data-i18n-html="bd.modalSub">选择一件让你困扰或想改变的事<br>我们将一起觉察它两面的欲望</p>
+    <input id="topicInput" type="text" maxlength="30" placeholder="例如：换工作、这段关系……" data-i18n-placeholder="bd.inputPlaceholder" />
+    <button id="topicStart" onclick="startSession()" data-i18n="bd.start">开始释放</button>
+    <button id="topicSkip" onclick="startSession()" data-i18n="bd.skip">先不填，直接开始</button>
   </div>
 </div>
 
 <div class="header">
-  <h1>好处坏处释放</h1>
-  <p>觉察 · 允许 · 释放</p>
+  <h1 data-i18n="bd.title">好处坏处释放</h1>
+  <p data-i18n="bd.tagline">觉察 · 允许 · 释放</p>
 </div>
 
-<div class="side-label" id="lblBenefit">好处</div>
-<div class="side-label" id="lblDrawback">坏处</div>
+<div class="side-label" id="lblBenefit" data-i18n="bd.benefit">好处</div>
+<div class="side-label" id="lblDrawback" data-i18n="bd.drawback">坏处</div>
 
-<div class="zone-label" id="lbCL">表意识</div>
-<div class="zone-label" id="lbSL">潜意识</div>
+<div class="zone-label" id="lbCL" data-i18n="common.conscious">表意识</div>
+<div class="zone-label" id="lbSL" data-i18n="common.subconscious">潜意识</div>
 
 <svg class="water-surface" id="waterSvg" xmlns="http://www.w3.org/2000/svg"
      style="position:fixed;left:0;width:100%;pointer-events:none;z-index:10;">
@@ -489,33 +500,34 @@
 
 <div class="scene" id="scene"></div>
 
-<button class="surf-btn" id="sharedDeny"  onclick="handleDecision(false)">不允许</button>
-<button class="surf-btn" id="sharedAllow" onclick="handleDecision(true)">允许</button>
+<button class="surf-btn" id="sharedDeny"  onclick="handleDecision(false)" data-i18n="common.deny">不允许</button>
+<button class="surf-btn" id="sharedAllow" onclick="handleDecision(true)" data-i18n="common.allow">允许</button>
 <div id="surfQ">
-  <span class="sq-main">你能允许这个欲望存在吗？</span>
+  <span class="sq-main" data-i18n="common.allowDesireQ">你能允许这个欲望存在吗？</span>
 </div>
 
 <div id="releaseQ">
-  <span class="rq-main" id="releaseQText">你能放下想要「」的欲望吗？</span>
+  <span class="rq-main" id="releaseQText"></span>
 </div>
-<button class="surf-btn" id="rqNo"  onclick="handleRelease(false)">不能</button>
-<button class="surf-btn" id="rqYes" onclick="handleRelease(true)">能</button>
+<button class="surf-btn" id="rqNo"  onclick="handleRelease(false)" data-i18n="common.cannot">不能</button>
+<button class="surf-btn" id="rqYes" onclick="handleRelease(true)" data-i18n="common.can">能</button>
 
 <div id="guidanceCard">
   <div id="guidanceMain"></div>
   <div id="guidanceSub"></div>
 </div>
-<div class="counter" id="counter">已释放 0 个欲望</div>
+<div class="counter" id="counter"></div>
 <div class="toast"   id="toast"></div>
 
 <script>
 // ═══════════════════════════════════════════════════
 //  CONFIG
 // ═══════════════════════════════════════════════════
+const T = I18N.t;
 const DESIRES = [
-  { key:'control',  label:'想要\n控制', cls:'bc' },
-  { key:'approval', label:'想要\n认同', cls:'ba' },
-  { key:'safety',   label:'想要\n安全', cls:'bs' },
+  { key:'control',  label:T('common.desire.control'),  inline:T('common.desireInline.control'),  cls:'bc' },
+  { key:'approval', label:T('common.desire.approval'), inline:T('common.desireInline.approval'), cls:'ba' },
+  { key:'safety',   label:T('common.desire.safety'),   inline:T('common.desireInline.safety'),   cls:'bs' },
 ];
 const SPAWN_GAP     = 220;
 const RISE_SPEED    = 240;
@@ -540,6 +552,10 @@ const waterY = () => window.innerHeight * WATER_Y_PCT;
 const vw     = () => window.innerWidth;
 const vh     = () => window.innerHeight;
 const halfW  = () => window.innerWidth / 2;
+
+function updateCounter() {
+  document.getElementById('counter').textContent = T('bd.counter', { n: released });
+}
 
 // ═══════════════════════════════════════════════════
 //  PHYSICS
@@ -696,10 +712,14 @@ function onBubbleClick(entry) {
   entry.clicked = true;
 
   const slotIdx = risingSlots.findIndex(s=>s===null);
-  if (slotIdx === -1) { entry.clicked=false; showToast('最多同时觉察 3 个欲望'); return; }
+  if (slotIdx === -1) { entry.clicked=false; showToast(T('bd.toastMax')); return; }
 
   idleBubbles = idleBubbles.filter(b=>b!==entry);
   const { el, desire, sz, side } = entry;
+  // 泡泡开始上飘时立刻收起引导语，避免重叠
+  const gCard = document.getElementById('guidanceCard');
+  gCard.style.transition = 'opacity 0.15s ease';
+  gCard.classList.add('hidden');
 
   el.style.transition   = 'none';
   el.style.left         = `${entry.px - sz/2}px`;
@@ -754,7 +774,7 @@ function tryMerge() {
   const lines = atSurface.map(e=>{
     const key = e.desire.key + e.side;
     if (seen.has(key)) return null; seen.add(key);
-    return e.desire.label.replace('\n','');
+    return e.desire.inline;
   }).filter(Boolean);
 
   const cls = count===1 ? desires[0].cls
@@ -808,7 +828,7 @@ function handleDecision(allow) {
   if (!mergedBubble) return;
   ['sharedDeny','sharedAllow','surfQ'].forEach(id=>document.getElementById(id).classList.remove('show'));
 
-  const labels = [...new Set(mergedBubble.desires.map(d=>d.label.replace('\n','')))].join('、');
+  const labels = [...new Set(mergedBubble.desires.map(d=>d.inline))].join(T('common.listSep'));
 
   // Save bubble state for step 2
   pendingAtSurface = {
@@ -823,7 +843,7 @@ function handleDecision(allow) {
 
   // Show step 2: can you let go?
   const rqText = document.getElementById('releaseQText');
-  rqText.innerHTML = `你能放下想要「${labels}」的欲望吗？`;
+  rqText.textContent = T('common.releaseDesireQ', { labels });
 
   const { cy, sz } = pendingAtSurface;
   const cx2 = vw() * 0.50;
@@ -857,10 +877,10 @@ function handleRelease(canRelease) {
 
   // Toast based on both answers
   let msg;
-  if (allowedStep1 && canRelease)  msg = `🌸 你允许了，也放下了「${labels}」`;
-  else if (allowedStep1)            msg = `✨ 你允许了它——即使还放不下，也没关系`;
-  else if (canRelease)              msg = `🌿 即使不允许，你已放下「${labels}」`;
-  else                              msg = `✨ 即使不允许、也放不下，它依然悄然离去了`;
+  if (allowedStep1 && canRelease)  msg = T('common.toast.allowedReleased', { labels });
+  else if (allowedStep1)            msg = T('common.toast.allowedOnly');
+  else if (canRelease)              msg = T('common.toast.releasedOnly', { labels });
+  else                              msg = T('common.toast.neither');
   showToast(msg);
 
   el.style.transition = 'none';
@@ -876,14 +896,11 @@ function handleRelease(canRelease) {
       else sessionStats.right++;
       setTimeout(()=>spawnIdleBubble(e.desire, e.side), 800);
     }
-    document.getElementById('counter').textContent = `已释放 ${released} 个欲望`;
+    updateCounter();
     updateInstruction();
   }, 1950);
 }
 
-// ═══════════════════════════════════════════════════
-//  INSTRUCTION / TOAST
-// ═══════════════════════════════════════════════════
 // ═══════════════════════════════════════════════════
 //  GUIDANCE CARD
 // ═══════════════════════════════════════════════════
@@ -905,6 +922,10 @@ function positionGuidanceCard() {
   card.style.transform = 'translateX(-50%) translateY(-50%)';
 }
 
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function setGuidance(main, sub) {
   const card = document.getElementById('guidanceCard');
   const mainEl = document.getElementById('guidanceMain');
@@ -914,6 +935,7 @@ function setGuidance(main, sub) {
     mainEl.innerHTML = main || '';
     subEl.innerHTML  = sub  || '';
     if (!main && !sub) return;
+    card.style.transition = '';
     card.classList.remove('hidden');
   }, 300);
 }
@@ -924,7 +946,7 @@ function updateInstruction() {
   const L = sessionStats.left;
   const R = sessionStats.right;
   const topic = currentTopic;
-  const t = topic ? `「${topic}」` : '它';
+  const t = topic ? T('bd.topicQuoted', { topic: escapeHtml(topic) }) : T('bd.topicIt');
 
   if (atSurf > 0) {
     setGuidance('', '');
@@ -932,7 +954,7 @@ function updateInstruction() {
   }
 
   if (active > 0) {
-    setGuidance('欲望正在上浮……', '静静感受，不需要做任何事');
+    setGuidance(T('common.rising'), T('common.risingSub'));
     return;
   }
 
@@ -942,24 +964,18 @@ function updateInstruction() {
 
   if (isFirstRound || promptLeft) {
     const main = isFirstRound
-      ? `${t}能给我带来什么好处？`
+      ? T('bd.benefitQ1', { t })
       : L === 1
-        ? `还有哪些好处是你想到的？`
-        : `再感受一次——还有什么好处浮现了？`;
-    setGuidance(
-      main,
-      '这些想法或感受中，是否掺杂着<br>想要被认同、想要控制、或想要安全妥当的欲望？'
-    );
+        ? T('bd.benefitQ2')
+        : T('bd.benefitQ3');
+    setGuidance(main, T('bd.benefitSub'));
   } else {
     const main = R === 0
-      ? `${t}会带来什么坏处？`
+      ? T('bd.drawbackQ1', { t })
       : R === 1
-        ? `坏处这一面，还有什么在里面？`
-        : `继续感受——坏处里还藏着什么？`;
-    setGuidance(
-      main,
-      '这份担心背后，是否掺杂着<br>想要被认同、想要控制、或想要安全妥当的欲望？'
-    );
+        ? T('bd.drawbackQ2')
+        : T('bd.drawbackQ3');
+    setGuidance(main, T('bd.drawbackSub'));
   }
 }
 
@@ -1123,6 +1139,7 @@ function spawnAmbient() {
 // ═══════════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════════
+updateCounter();
 window.addEventListener('load', ()=>{
   positionLabels();
   drawWaves();
@@ -1142,6 +1159,8 @@ window.addEventListener('load', ()=>{
 
 window.addEventListener('resize', positionLabels);
 </script>
+<script src="paywall-web.js"></script>
+<script>FreedPaywall.guardPage();</script>
 <script src="nav-orb.js"></script>
 <script src="music-btn.js"></script>
 </body>
