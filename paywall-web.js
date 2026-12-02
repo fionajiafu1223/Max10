@@ -6,17 +6,31 @@
 //      仅将购买流程从 RevenueCat 原生插件改为 Stripe Checkout（网页跳转）
 // 版本：2026-08-18（新增：checkPremium 查询失败时自动上报诊断信息到后台，
 //                    方便远程排查"付了款但显示不是会员"这类问题，不影响界面）
+// 2026-12-02：多语言（文字来自语言包 pw.* / pw.web.*）；加入 guardPage、加载转圈、
+//             免费功能列表与 App 一致；Stripe 购买 / 会员查询逻辑未改动
 
 (function() {
   'use strict';
+
+  // 取语言包文字；页面没加载 i18n.js 或找不到编号时，用简体原文
+  function tr(key, zh, vars) {
+    let s = null;
+    if (window.I18N) { s = window.I18N.t(key, vars); if (s === key) s = null; }
+    if (s == null) {
+      s = zh;
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+    }
+    return s;
+  }
+  function L(pair) { return tr(pair[0], pair[1]); }
 
   const WORKER_URL = 'https://api.freedreleasing.com';
 
   // 默认价格（人民币），在拿到 /pricing 接口结果之前先用这个兜底显示
   const PLANS = [
-    { id:'monthly',   label:'月度会员', sublabel:'Monthly',   price:'¥8',  period:'/ 月', badge:null,        highlight:false },
-    { id:'yearly',    label:'年度会员', sublabel:'Annual',    price:'¥68', period:'/ 年', badge:'最划算 省29%', highlight:true  },
-    { id:'quarterly', label:'季度会员', sublabel:'Quarterly', price:'¥18', period:'/ 季', badge:'省25%',      highlight:false },
+    { id:'monthly',   label:['pw.plan.monthly','月度会员'],   sublabel:['pw.plan.monthlySub','Monthly'],     price:'¥8',  period:['pw.period.month','/ 月'],   badge:null,                               highlight:false },
+    { id:'yearly',    label:['pw.plan.yearly','年度会员'],    sublabel:['pw.plan.yearlySub','Annual'],       price:'¥68', period:['pw.period.year','/ 年'],    badge:['pw.badge.yearly','最划算 省29%'], highlight:true  },
+    { id:'quarterly', label:['pw.plan.quarterly','季度会员'], sublabel:['pw.plan.quarterlySub','Quarterly'], price:'¥18', period:['pw.period.quarter','/ 季'], badge:['pw.badge.quarterly','省25%'],    highlight:false },
   ];
 
   let _pricingFetched = false;
@@ -48,14 +62,15 @@
     return Number.isInteger(n) ? String(n) : String(n);
   }
 
-  const FEATURES_FREE = ['情绪释放', '欲望释放', '目标表（最多3个）'];
+  // 2026-12-02：和 App 一致——情绪/欲望释放每天各1次，非会员 1 个目标名额
+  const FEATURES_FREE = [['pw.feat.emotion','情绪释放（每天1次）'], ['pw.feat.desire','欲望释放（每天1次）'], ['pw.feat.goal1','目标表（1个目标）']];
   const FEATURES_PAID_LEFT = [
-    { label: '释放工具', items: ['识别即释放', '情绪欲望释放', '好处坏处释放', '财富释放', '人际关系释放', '身体健康释放'] },
+    { label: ['pw.group.tools','释放工具'], items: [['pw.feat.identify','识别即释放'], ['pw.feat.emotionDesire','情绪欲望释放'], ['pw.feat.doublesides','好处坏处释放'], ['pw.feat.wealth','财富释放'], ['pw.feat.relationship','人际关系释放'], ['pw.feat.body','身体健康释放']] },
   ];
   const FEATURES_PAID_RIGHT = [
-    { label: '释放助手', items: ['卡点释放', '限制性信念释放', '自我允许释放'] },
-    { label: '目标表', items: ['无限目标'] },
-    { label: '收获本', items: ['收获记录'] },
+    { label: ['pw.group.assistant','释放助手'], items: [] },
+    { label: ['pw.group.goals','目标表'], items: [] },
+    { label: ['pw.group.gains','收获本'], items: [] },
   ];
 
   // ─── 缓存说明（本次修复的核心） ───────────────────────────
@@ -234,21 +249,59 @@
       });
       const data = await res.json();
       if (!res.ok || !data.url) {
-        throw new Error(data.error || '无法打开订阅管理页面');
+        throw new Error(data.error || tr('pw.web.manageFailed','无法打开订阅管理页面'));
       }
       window.location.href = data.url;
     } catch (err) {
-      alert('打开订阅管理失败：' + (err && err.message ? err.message : '请稍后再试'));
+      alert(tr('pw.web.manageAlert','打开订阅管理失败：') + (err && err.message ? err.message : tr('pw.web.retryLater','请稍后再试')));
     }
   }
 
   // ─── 需要付费权限的入口 ───────────────────────────────
-  async function requirePremium(onGranted) {
-    const isPremium = await checkPremium();
+  // ─── 加载转圈（和 App 端 paywall.js 同一个样子）────────────
+  function spinOn() {
+    let el = document.getElementById('freed-pw-spinner');
+    if (!el) {
+      if (!document.getElementById('freed-pw-spinner-css')) {
+        const st = document.createElement('style');
+        st.id = 'freed-pw-spinner-css';
+        st.textContent = '#freed-pw-spinner{position:fixed;left:50%;top:50%;' +
+          'width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-sizing:border-box;' +
+          'border:3.5px solid rgba(255,255,255,0.6);border-top-color:#4a9fd4;' +
+          'background:rgba(255,255,255,0.18);' +
+          'z-index:2147483600;pointer-events:none;opacity:0;transition:opacity .2s;' +
+          'animation:freedPwSpin .8s linear infinite;' +
+          'box-shadow:0 0 0 9px rgba(255,255,255,0.32),0 4px 18px rgba(0,40,90,0.18);}' +
+          '#freed-pw-spinner.on{opacity:1;}@keyframes freedPwSpin{to{transform:rotate(360deg)}}';
+        document.head.appendChild(st);
+      }
+      el = document.createElement('div');
+      el.id = 'freed-pw-spinner';
+      document.body.appendChild(el);
+    }
+    void el.offsetWidth;
+    el.classList.add('on');
+  }
+  function spinOff() {
+    const el = document.getElementById('freed-pw-spinner');
+    if (el) el.classList.remove('on');
+  }
+  window.addEventListener('pageshow', function () { spinOff(); });
+
+  // opts.navigating = true：通过后要跳到另一个页面，点下去马上转圈，一直转到新页面出来
+  async function requirePremium(onGranted, opts) {
+    const navigating = !!(opts && opts.navigating);
+    let t = null;
+    if (navigating) spinOn(); else t = setTimeout(spinOn, 300);
+    let isPremium;
+    try { isPremium = await checkPremium(); }
+    finally { clearTimeout(t); }
     if (isPremium) {
+      if (!navigating) spinOff();
       if (typeof onGranted === 'function') onGranted();
       return;
     }
+    spinOff();
     showPaywall(onGranted);
   }
 
@@ -381,12 +434,23 @@
       }
       .pw-msg.error { color: #ff8a8a; }
       .pw-msg.success { color: #7be0c0; }
+
+      /* 繁体版换成 TC 字体 */
+      html[lang="zh-TW"] #pw-sheet, html[lang="zh-TW"] .pw-btn { font-family: 'Noto Serif TC', serif; }
+      html[lang="zh-TW"] #pw-sheet .pw-sub, html[lang="zh-TW"] .pw-feat-title, html[lang="zh-TW"] .pw-feat-item,
+      html[lang="zh-TW"] .pw-paid-group-label, html[lang="zh-TW"] .pw-paid-group-item, html[lang="zh-TW"] .pw-plan-badge,
+      html[lang="zh-TW"] .pw-plan-sub, html[lang="zh-TW"] .pw-plan-period, html[lang="zh-TW"] .pw-trial-note,
+      html[lang="zh-TW"] .pw-msg { font-family: 'Noto Sans TC', sans-serif; }
+      /* 英文字长，功能列表允许换行 */
+      html[lang="en"] .pw-feat-item, html[lang="en"] .pw-paid-group-item, html[lang="en"] .pw-paid-group-label { white-space: normal; }
+      html[lang="en"] #pw-sheet h2 { letter-spacing: 0.04em; }
     `;
     document.head.appendChild(style);
   }
 
   async function showPaywall(onGranted) {
     injectStyles();
+    if (document.getElementById('pw-overlay')) return;
     _onGrantedCallback = onGranted;
     await fetchRegionalPricing(); // 先拿到访问者所在地区的价格，再渲染弹窗内容
     _selectedPlan = PLANS[0];
@@ -396,29 +460,29 @@
     overlay.innerHTML = `
       <div id="pw-sheet">
         <button id="pw-close">✕</button>
-        <h2>解锁全部功能</h2>
-        <div class="pw-sub">订阅会员，开启完整释放之旅</div>
+        <h2>${tr('pw.title','解锁全部功能')}</h2>
+        <div class="pw-sub">${tr('pw.sub','订阅会员，开启完整释放之旅')}</div>
 
         <div class="pw-features">
           <div class="pw-feat-col free">
-            <div class="pw-feat-title">免费</div>
-            ${FEATURES_FREE.map(f => `<div class="pw-feat-item">· ${f}</div>`).join('')}
+            <div class="pw-feat-title">${tr('pw.freeTitle','免费')}</div>
+            ${FEATURES_FREE.map(f => `<div class="pw-feat-item">· ${L(f)}</div>`).join('')}
           </div>
           <div class="pw-feat-col paid">
-            <div class="pw-feat-title">会员专享</div>
+            <div class="pw-feat-title">${tr('pw.paidTitle','会员专享')}</div>
             <div class="pw-paid-groups">
               <div class="pw-paid-col">
                 ${FEATURES_PAID_LEFT.map(g => `
                   <div class="pw-paid-group">
-                    <div class="pw-paid-group-label">${g.label}</div>
-                    ${g.items.map(i => `<div class="pw-paid-group-item">${i}</div>`).join('')}
+                    <div class="pw-paid-group-label">${L(g.label)}</div>
+                    ${g.items.map(i => `<div class="pw-paid-group-item">${L(i)}</div>`).join('')}
                   </div>`).join('')}
               </div>
               <div class="pw-paid-col">
                 ${FEATURES_PAID_RIGHT.map(g => `
                   <div class="pw-paid-group">
-                    <div class="pw-paid-group-label">${g.label}</div>
-                    ${g.items.map(i => `<div class="pw-paid-group-item">${i}</div>`).join('')}
+                    <div class="pw-paid-group-label">${L(g.label)}</div>
+                    ${g.items.map(i => `<div class="pw-paid-group-item">${L(i)}</div>`).join('')}
                   </div>`).join('')}
               </div>
             </div>
@@ -428,19 +492,19 @@
         <div class="pw-plans" id="pw-plans">
           ${PLANS.map(p => `
             <div class="pw-plan ${p.highlight ? 'highlight' : ''} ${p.id === _selectedPlan.id ? 'selected' : ''}" data-plan="${p.id}">
-              ${p.badge ? `<div class="pw-plan-badge">${p.badge}</div>` : ''}
+              ${p.badge ? `<div class="pw-plan-badge">${L(p.badge)}</div>` : ''}
               <div class="pw-plan-left">
-                <div class="pw-plan-name">${p.label}</div>
-                <div class="pw-plan-sub">${p.sublabel}</div>
+                <div class="pw-plan-name">${L(p.label)}</div>
+                <div class="pw-plan-sub">${L(p.sublabel)}</div>
               </div>
               <div class="pw-plan-right">
                 <div class="pw-plan-price">${p.price}</div>
-                <div class="pw-plan-period">${p.period}</div>
+                <div class="pw-plan-period">${L(p.period)}</div>
               </div>
             </div>`).join('')}
         </div>
-        <div class="pw-trial-note">${_userCountry === 'CN' ? '信用卡支付享7天免费试用；支付宝/微信支付即时生效，到期后需重新购买' : '7天免费试用，到期后自动续费，<span id="pw-manage-link" style="text-decoration:underline;cursor:pointer;">可随时取消</span>'}</div>
-        <button class="pw-btn" id="pw-buy-btn">立即订阅</button>
+        <div class="pw-trial-note">${_userCountry === 'CN' ? tr('pw.web.trialCN','信用卡支付享7天免费试用；支付宝/微信支付即时生效，到期后需重新购买') : tr('pw.web.trialPre','7天免费试用，到期后自动续费，') + '<span id="pw-manage-link" style="text-decoration:underline;cursor:pointer;">' + tr('pw.web.cancelAnytime','可随时取消') + '</span>'}</div>
+        <button class="pw-btn" id="pw-buy-btn">${tr('pw.buy','立即订阅')}</button>
         <div class="pw-msg" id="pw-msg"></div>
       </div>
     `;
@@ -478,7 +542,7 @@
     const btn = document.getElementById('pw-buy-btn');
     if (!btn) return;
     btn.disabled = loading;
-    btn.textContent = loading ? '跳转中...' : '立即订阅';
+    btn.textContent = loading ? tr('pw.web.redirecting','跳转中...') : tr('pw.buy','立即订阅');
   }
 
   // ─── 核心变化：购买改为调用 Worker 创建 Stripe Checkout Session，再跳转 ───
@@ -503,12 +567,12 @@
       });
       const data = await res.json();
       if (!res.ok || !data.url) {
-        throw new Error(data.error || '创建订单失败');
+        throw new Error(data.error || tr('pw.web.orderFailed','创建订单失败'));
       }
       // 跳转到 Stripe 官方付款页面（离开本站，付款完成后会跳回来）
       window.location.href = data.url;
     } catch (err) {
-      setMsg('❌ ' + (err && err.message ? err.message : '发生未知错误'), 'error');
+      setMsg('❌ ' + (err && err.message ? err.message : tr('pw.web.unknownError','发生未知错误')), 'error');
       setBtnLoading(false);
     }
   }
@@ -517,11 +581,11 @@
   function handleStripeReturnParams() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('stripe_success') === '1') {
-      setMsg('✓ 支付成功，正在确认订阅状态...', 'success');
+      setMsg(tr('pw.web.paidConfirming','✓ 支付成功，正在确认订阅状态...'), 'success');
       // Webhook 写入 Supabase 可能有几秒延迟，轮询确认
       pollPremiumStatus();
     } else if (params.get('stripe_cancel') === '1') {
-      setMsg('已取消支付', '');
+      setMsg(tr('pw.web.payCancelled','已取消支付'), '');
     }
   }
 
@@ -531,7 +595,7 @@
     // 只认服务器确认过的结果，不认“查询失败时放行”
     const isPremium = (await checkPremium(true)) && _premiumCache === true;
     if (isPremium) {
-      setMsg('✓ 订阅成功，感谢支持！', 'success');
+      setMsg(tr('pw.success','✓ 订阅成功，感谢支持！'), 'success');
       setTimeout(() => {
         closePaywall();
         if (typeof _onGrantedCallback === 'function') _onGrantedCallback();
@@ -544,7 +608,7 @@
     if (attempt < 5) {
       setTimeout(() => pollPremiumStatus(attempt + 1), 2000);
     } else {
-      setMsg('支付已收到，正在处理中，请稍后刷新页面查看', '');
+      setMsg(tr('pw.web.payProcessing','支付已收到，正在处理中，请稍后刷新页面查看'), '');
     }
   }
 
@@ -562,6 +626,30 @@
     const loggedIn = await requireLogin();
     if (!loggedIn) return;
     await requirePremium(onGranted);
+  }
+
+  // ─── 会员页面守卫：非会员打开付费页面时盖住页面并弹出付费墙 ───
+  async function guardPage() {
+    const isPremium = await checkPremium();
+    if (isPremium) return;
+    let cover = document.getElementById('pw-guard-cover');
+    if (!cover) {
+      cover = document.createElement('div');
+      cover.id = 'pw-guard-cover';
+      cover.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#AFDCF3 0%,#7FBEE3 50%,#5CA6D6 100%);';
+      cover.addEventListener('click', openGuardPaywall);
+      document.body.appendChild(cover);
+    }
+    // F 球留在最上层，用户可以离开这个页面
+    const orb = document.getElementById('nav-orb-btn');
+    if (orb) orb.style.zIndex = '2147483002';
+    function unlock() { const c = document.getElementById('pw-guard-cover'); if (c) c.remove(); }
+    async function openGuardPaywall() {
+      await showPaywall(unlock);
+      const ov = document.getElementById('pw-overlay');
+      if (ov) ov.style.zIndex = '2147483001';
+    }
+    openGuardPaywall();
   }
 
   // ─── 扣款失败提示横幅 ───────────────────────────────
@@ -593,7 +681,7 @@
     injectBannerStyles();
     const banner = document.createElement('div');
     banner.id = 'pw-payment-banner';
-    banner.innerHTML = '⚠️ 您的扣款遇到问题，订阅可能即将失效 — <span>点击更新支付方式</span>';
+    banner.innerHTML = '⚠️ ' + tr('pw.web.bannerText','您的扣款遇到问题，订阅可能即将失效') + ' — <span>' + tr('pw.web.bannerLink','点击更新支付方式') + '</span>';
     banner.addEventListener('click', openManageSubscription);
     document.body.prepend(banner);
   }
@@ -602,6 +690,7 @@
     checkPremium, requirePremium, showPaywall, closePaywall,
     requireLogin, requireLoginAndPremium,
     hasPaymentIssue, openManageSubscription, showPaymentIssueBannerIfNeeded,
+    guardPage, spinOn, spinOff,
   };
   window.checkPremium = checkPremium;
   window.requirePremium = requirePremium;
