@@ -1,6 +1,21 @@
 // music-btn.js — clean rewrite based on sidebar.js fr-prefixed system
 // All music functions exposed as window.fr* so onclick handlers in HTML work.
+// 多语言：文字来自语言包 music.*；页面没加载 i18n.js 时显示括号里的简体原文
 (function () {
+
+  // 取语言包文字；没有 i18n.js 或找不到编号时，用简体原文
+  function tr(key, zh, vars) {
+    var s = null;
+    if (window.I18N) { s = window.I18N.t(key, vars); if (s === key) s = null; }
+    if (s == null) {
+      s = zh;
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+    }
+    return s;
+  }
+  function trAttr(key, zh) {
+    return tr(key, zh).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
 
   // ═════════════════════════════════════════════════════
   //  INJECT CSS
@@ -142,6 +157,12 @@
   .fr-record-bg-icon { font-size: 1.2rem; }
   .fr-record-bg-name { font-size: 0.62rem; color: rgba(180,210,255,0.75); font-family: 'Noto Sans SC', sans-serif; text-align: center; }
   .fr-record-bg-vol-row { display: flex; align-items: center; gap: 8px; padding: 6px 2px; }
+  /* 繁体版换成 TC 字体 */
+  html[lang="zh-TW"] .fr-music-panel-title, html[lang="zh-TW"] .fr-record-timer, html[lang="zh-TW"] .fr-record-action-btn,
+  html[lang="zh-TW"] .fr-rename-box, html[lang="zh-TW"] .fr-rename-btn { font-family: 'Noto Serif TC', serif; }
+  html[lang="zh-TW"] .fr-music-track-name, html[lang="zh-TW"] .fr-music-source-tab, html[lang="zh-TW"] .fr-music-imported-name,
+  html[lang="zh-TW"] .fr-music-import-empty, html[lang="zh-TW"] .fr-record-status, html[lang="zh-TW"] .fr-record-hint,
+  html[lang="zh-TW"] .fr-rename-input, html[lang="zh-TW"] .fr-record-bg-label, html[lang="zh-TW"] .fr-record-bg-name { font-family: 'Noto Sans TC', sans-serif; }
 
 `;
   document.head.appendChild(styleEl);
@@ -150,7 +171,7 @@
   //  INJECT HTML
   // ═════════════════════════════════════════════════════
   var wrap = document.createElement('div');
-  wrap.innerHTML = `    <button class="fr-music-btn" id="frMusicBtn" onclick="frToggleMusicPanel()" title="背景音乐">
+  wrap.innerHTML = `    <button class="fr-music-btn" id="frMusicBtn" onclick="frToggleMusicPanel()" title="${trAttr('music.btnTitle','背景音乐')}">
       <svg class="fr-music-icon" viewBox="0 0 20 22" width="16" height="18" fill="rgba(255,255,255,0.78)" xmlns="http://www.w3.org/2000/svg">
         <path d="M7 17.5c0 1.38-1.12 2.5-2.5 2.5S2 18.88 2 17.5 3.12 15 4.5 15c.56 0 1.08.19 1.5.5V6.5l9-2v8.5c-.42-.31-.94-.5-1.5-.5-1.38 0-2.5 1.12-2.5 2.5S12.12 17 13.5 17 16 15.88 16 14.5V3L7 5.2V17.5z"/>
       </svg>
@@ -158,24 +179,24 @@
 
     <!-- Music Panel -->
     <div class="fr-music-panel" id="frMusicPanel">
-      <div class="fr-music-panel-title">背 景 音 乐</div>
+      <div class="fr-music-panel-title">${tr('music.title','背 景 音 乐')}</div>
       <div class="fr-music-source-tabs">
-        <button class="fr-music-source-tab active" id="frMsrc-builtin" onclick="frSwitchMusicSource('builtin')">🎵 App内置</button>
-        <button class="fr-music-source-tab" id="frMsrc-import" onclick="frSwitchMusicSource('import')">📁 本地导入</button>
-        <button class="fr-music-source-tab" id="frMsrc-record" onclick="frSwitchMusicSource('record')">🎙️ 录制背景音</button>
+        <button class="fr-music-source-tab active" id="frMsrc-builtin" onclick="frSwitchMusicSource('builtin')">${tr('music.tabBuiltin','🎵 App内置')}</button>
+        <button class="fr-music-source-tab" id="frMsrc-import" onclick="frSwitchMusicSource('import')">${tr('music.tabImport','📁 本地导入')}</button>
+        <button class="fr-music-source-tab" id="frMsrc-record" onclick="frSwitchMusicSource('record')">${tr('music.tabRecord','🎙️ 录制背景音')}</button>
       </div>
       <div class="fr-music-source-panel active" id="frMpanel-builtin">
         <div class="fr-music-tracks">
-          <div class="fr-music-track" data-track="bowl"><span class="fr-music-track-icon">🔔</span><div class="fr-music-track-info"><div class="fr-music-track-name">冥想钵</div><span class="fr-music-track-desc">396Hz · 释放恐惧</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('bowl')">▶</button></div>
-          <div class="fr-music-track" data-track="deepbowl"><span class="fr-music-track-icon">🎐</span><div class="fr-music-track-info"><div class="fr-music-track-name">颂钵冥想</div><span class="fr-music-track-desc">三钵共鸣 · 深度放松</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('deepbowl')">▶</button></div>
-          <div class="fr-music-track" data-track="hz528"><span class="fr-music-track-icon">💚</span><div class="fr-music-track-info"><div class="fr-music-track-name">528Hz 疗愈</div><span class="fr-music-track-desc">爱的频率 · DNA修复</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('hz528')">▶</button></div>
-          <div class="fr-music-track" data-track="awaken"><span class="fr-music-track-icon">✨</span><div class="fr-music-track-info"><div class="fr-music-track-name">963Hz 觉醒</div><span class="fr-music-track-desc">松果体 · 灵性连接</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('awaken')">▶</button></div>
-          <div class="fr-music-track" data-track="schumann"><span class="fr-music-track-icon">🌍</span><div class="fr-music-track-info"><div class="fr-music-track-name">舒曼共振</div><span class="fr-music-track-desc">7.83Hz · 地球脑波</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('schumann')">▶</button></div>
-          <div class="fr-music-track" data-track="deep"><span class="fr-music-track-icon">🌌</span><div class="fr-music-track-info"><div class="fr-music-track-name">432Hz 深空</div><span class="fr-music-track-desc">自然律 · 宇宙共鸣</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('deep')">▶</button></div>
-          <div class="fr-music-track" data-track="piano"><span class="fr-music-track-icon">🎹</span><div class="fr-music-track-info"><div class="fr-music-track-name">528调式钢琴</div><span class="fr-music-track-desc">五声音阶 · 宁静</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('piano')">▶</button></div>
-          <div class="fr-music-track" data-track="rain"><span class="fr-music-track-icon">🌧️</span><div class="fr-music-track-info"><div class="fr-music-track-name">夜雨</div><span class="fr-music-track-desc">细密雨声 · 静谧</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('rain')">▶</button></div>
-          <div class="fr-music-track" data-track="ocean"><span class="fr-music-track-icon">🌊</span><div class="fr-music-track-info"><div class="fr-music-track-name">海浪</div><span class="fr-music-track-desc">潮汐呼吸 · 放松</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('ocean')">▶</button></div>
-          <div class="fr-music-track" data-track="water"><span class="fr-music-track-icon">💧</span><div class="fr-music-track-info"><div class="fr-music-track-name">山涧流水</div><span class="fr-music-track-desc">溪流 · 清澈</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('water')">▶</button></div>
+          <div class="fr-music-track" data-track="bowl"><span class="fr-music-track-icon">🔔</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.bowl','冥想钵')}</div><span class="fr-music-track-desc">${tr('music.bowlDesc','396Hz · 释放恐惧')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('bowl')">▶</button></div>
+          <div class="fr-music-track" data-track="deepbowl"><span class="fr-music-track-icon">🎐</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.deepbowl','颂钵冥想')}</div><span class="fr-music-track-desc">${tr('music.deepbowlDesc','三钵共鸣 · 深度放松')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('deepbowl')">▶</button></div>
+          <div class="fr-music-track" data-track="hz528"><span class="fr-music-track-icon">💚</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.hz528','528Hz 疗愈')}</div><span class="fr-music-track-desc">${tr('music.hz528Desc','爱的频率 · DNA修复')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('hz528')">▶</button></div>
+          <div class="fr-music-track" data-track="awaken"><span class="fr-music-track-icon">✨</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.awaken','963Hz 觉醒')}</div><span class="fr-music-track-desc">${tr('music.awakenDesc','松果体 · 灵性连接')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('awaken')">▶</button></div>
+          <div class="fr-music-track" data-track="schumann"><span class="fr-music-track-icon">🌍</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.schumann','舒曼共振')}</div><span class="fr-music-track-desc">${tr('music.schumannDesc','7.83Hz · 地球脑波')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('schumann')">▶</button></div>
+          <div class="fr-music-track" data-track="deep"><span class="fr-music-track-icon">🌌</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.deep','432Hz 深空')}</div><span class="fr-music-track-desc">${tr('music.deepDesc','自然律 · 宇宙共鸣')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('deep')">▶</button></div>
+          <div class="fr-music-track" data-track="piano"><span class="fr-music-track-icon">🎹</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.piano','528调式钢琴')}</div><span class="fr-music-track-desc">${tr('music.pianoDesc','五声音阶 · 宁静')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('piano')">▶</button></div>
+          <div class="fr-music-track" data-track="rain"><span class="fr-music-track-icon">🌧️</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.rain','夜雨')}</div><span class="fr-music-track-desc">${tr('music.rainDesc','细密雨声 · 静谧')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('rain')">▶</button></div>
+          <div class="fr-music-track" data-track="ocean"><span class="fr-music-track-icon">🌊</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.ocean','海浪')}</div><span class="fr-music-track-desc">${tr('music.oceanDesc','潮汐呼吸 · 放松')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('ocean')">▶</button></div>
+          <div class="fr-music-track" data-track="water"><span class="fr-music-track-icon">💧</span><div class="fr-music-track-info"><div class="fr-music-track-name">${tr('music.water','山涧流水')}</div><span class="fr-music-track-desc">${tr('music.waterDesc','溪流 · 清澈')}</span></div><button class="fr-music-play-btn" onclick="frSelectTrack('water')">▶</button></div>
         </div>
       </div>
       <div class="fr-music-source-panel" id="frMpanel-import">
@@ -185,50 +206,50 @@
              ondragleave="frHandleImportDragLeave(event)"
              ondrop="frHandleImportDrop(event)">
           <div class="fr-music-import-icon">🎵</div>
-          <div class="fr-music-import-text">点击选择音乐文件<br>或将文件拖拽至此</div>
-          <div class="fr-music-import-sub">支持 MP3 · WAV · AAC · OGG · FLAC</div>
+          <div class="fr-music-import-text">${tr('music.importClick','点击选择音乐文件')}<br>${tr('music.importDrag','或将文件拖拽至此')}</div>
+          <div class="fr-music-import-sub">${tr('music.importFormats','支持 MP3 · WAV · AAC · OGG · FLAC')}</div>
         </div>
         <input type="file" id="frImportFileInput" accept="audio/*" multiple style="display:none" onchange="frHandleImportFile(this.files)">
         <div class="fr-music-imported-list" id="frImportedList">
-          <div class="fr-music-import-empty">还没有导入的音乐</div>
+          <div class="fr-music-import-empty">${tr('music.importEmpty','还没有导入的音乐')}</div>
         </div>
       </div>
       <div class="fr-music-source-panel" id="frMpanel-record">
         <div class="fr-music-record-panel">
           <div class="fr-record-bg-section">
-            <div class="fr-record-bg-label">① 选择混音背景（可跳过）</div>
+            <div class="fr-record-bg-label">${tr('music.recStep1','① 选择混音背景（可跳过）')}</div>
             <div class="fr-record-bg-grid" id="frRecordBgGrid">
-              <div class="fr-record-bg-item" data-track="" onclick="frSelectRecordBg(this,'')"><span class="fr-record-bg-icon">🔇</span><span class="fr-record-bg-name">纯人声</span></div>
-              <div class="fr-record-bg-item" data-track="bowl" onclick="frSelectRecordBg(this,'bowl')"><span class="fr-record-bg-icon">🔔</span><span class="fr-record-bg-name">冥想钵</span></div>
-              <div class="fr-record-bg-item" data-track="deepbowl" onclick="frSelectRecordBg(this,'deepbowl')"><span class="fr-record-bg-icon">🎐</span><span class="fr-record-bg-name">颂钵</span></div>
+              <div class="fr-record-bg-item" data-track="" onclick="frSelectRecordBg(this,'')"><span class="fr-record-bg-icon">🔇</span><span class="fr-record-bg-name">${tr('music.bgVoice','纯人声')}</span></div>
+              <div class="fr-record-bg-item" data-track="bowl" onclick="frSelectRecordBg(this,'bowl')"><span class="fr-record-bg-icon">🔔</span><span class="fr-record-bg-name">${tr('music.bowl','冥想钵')}</span></div>
+              <div class="fr-record-bg-item" data-track="deepbowl" onclick="frSelectRecordBg(this,'deepbowl')"><span class="fr-record-bg-icon">🎐</span><span class="fr-record-bg-name">${tr('music.bgBowl','颂钵')}</span></div>
               <div class="fr-record-bg-item" data-track="hz528" onclick="frSelectRecordBg(this,'hz528')"><span class="fr-record-bg-icon">💚</span><span class="fr-record-bg-name">528Hz</span></div>
               <div class="fr-record-bg-item" data-track="awaken" onclick="frSelectRecordBg(this,'awaken')"><span class="fr-record-bg-icon">✨</span><span class="fr-record-bg-name">963Hz</span></div>
-              <div class="fr-record-bg-item" data-track="schumann" onclick="frSelectRecordBg(this,'schumann')"><span class="fr-record-bg-icon">🌍</span><span class="fr-record-bg-name">舒曼</span></div>
+              <div class="fr-record-bg-item" data-track="schumann" onclick="frSelectRecordBg(this,'schumann')"><span class="fr-record-bg-icon">🌍</span><span class="fr-record-bg-name">${tr('music.bgSchumann','舒曼')}</span></div>
               <div class="fr-record-bg-item" data-track="deep" onclick="frSelectRecordBg(this,'deep')"><span class="fr-record-bg-icon">🌌</span><span class="fr-record-bg-name">432Hz</span></div>
-              <div class="fr-record-bg-item" data-track="piano" onclick="frSelectRecordBg(this,'piano')"><span class="fr-record-bg-icon">🎹</span><span class="fr-record-bg-name">钢琴</span></div>
-              <div class="fr-record-bg-item" data-track="rain" onclick="frSelectRecordBg(this,'rain')"><span class="fr-record-bg-icon">🌧️</span><span class="fr-record-bg-name">夜雨</span></div>
-              <div class="fr-record-bg-item" data-track="ocean" onclick="frSelectRecordBg(this,'ocean')"><span class="fr-record-bg-icon">🌊</span><span class="fr-record-bg-name">海浪</span></div>
-              <div class="fr-record-bg-item" data-track="water" onclick="frSelectRecordBg(this,'water')"><span class="fr-record-bg-icon">💧</span><span class="fr-record-bg-name">流水</span></div>
+              <div class="fr-record-bg-item" data-track="piano" onclick="frSelectRecordBg(this,'piano')"><span class="fr-record-bg-icon">🎹</span><span class="fr-record-bg-name">${tr('music.bgPiano','钢琴')}</span></div>
+              <div class="fr-record-bg-item" data-track="rain" onclick="frSelectRecordBg(this,'rain')"><span class="fr-record-bg-icon">🌧️</span><span class="fr-record-bg-name">${tr('music.rain','夜雨')}</span></div>
+              <div class="fr-record-bg-item" data-track="ocean" onclick="frSelectRecordBg(this,'ocean')"><span class="fr-record-bg-icon">🌊</span><span class="fr-record-bg-name">${tr('music.ocean','海浪')}</span></div>
+              <div class="fr-record-bg-item" data-track="water" onclick="frSelectRecordBg(this,'water')"><span class="fr-record-bg-icon">💧</span><span class="fr-record-bg-name">${tr('music.bgWater','流水')}</span></div>
             </div>
             <div class="fr-record-bg-vol-row" id="frRecordBgVolRow" style="display:none;">
-              <span style="font-size:0.68rem;color:rgba(140,180,220,0.7);">背景音量</span>
+              <span style="font-size:0.68rem;color:rgba(140,180,220,0.7);">${tr('music.bgVolume','背景音量')}</span>
               <input type="range" class="fr-music-volume" id="frRecordBgVol" min="0" max="100" value="40" oninput="frUpdateRecordBgVol(this.value)" style="flex:1;">
               <span style="font-size:0.68rem;color:rgba(140,180,220,0.7);" id="frRecordBgVolNum">40%</span>
             </div>
           </div>
-          <div class="fr-record-bg-label">② 录制</div>
+          <div class="fr-record-bg-label">${tr('music.recStep2','② 录制')}</div>
           <div class="fr-record-waveform" id="frRecordWaveform"></div>
           <div class="fr-record-timer" id="frRecordTimer">00:00</div>
           <div class="fr-record-btn-wrap">
             <button class="fr-record-btn" id="frRecordBtn" onclick="frToggleRecord()">🎙️</button>
           </div>
-          <div class="fr-record-status" id="frRecordStatus">选好背景后点击开始录制</div>
+          <div class="fr-record-status" id="frRecordStatus">${tr('music.recIdle','选好背景后点击开始录制')}</div>
           <div class="fr-record-actions" id="frRecordActions" style="display:none;">
-            <button class="fr-record-action-btn fr-record-play-btn" onclick="frPlayRecording()">▶ 试听</button>
-            <button class="fr-record-action-btn fr-record-save-btn" onclick="frSaveRecording()">💾 保存使用</button>
-            <button class="fr-record-action-btn fr-record-discard-btn" onclick="frDiscardRecording()">✕ 丢弃</button>
+            <button class="fr-record-action-btn fr-record-play-btn" onclick="frPlayRecording()">${tr('music.recPlay','▶ 试听')}</button>
+            <button class="fr-record-action-btn fr-record-save-btn" onclick="frSaveRecording()">${tr('music.recSave','💾 保存使用')}</button>
+            <button class="fr-record-action-btn fr-record-discard-btn" onclick="frDiscardRecording()">${tr('music.recDiscard','✕ 丢弃')}</button>
           </div>
-          <div class="fr-record-hint">录制时麦克风声音与背景音将混合为一个文件</div>
+          <div class="fr-record-hint">${tr('music.recHint','录制时麦克风声音与背景音将混合为一个文件')}</div>
         </div>
       </div>
       <div class="fr-music-volume-row">
@@ -239,11 +260,11 @@
     </div>
     <div class="fr-rename-overlay" id="frRenameOverlay" onclick="if(event.target===this) frCancelRenameRecording()">
       <div class="fr-rename-box">
-        <div class="fr-rename-title">🎙️ 给这段录音命名</div>
-        <input type="text" class="fr-rename-input" id="frRenameInput" maxlength="30" placeholder="例如：关于父母的释放">
+        <div class="fr-rename-title">${tr('music.recNameTitle','🎙️ 给这段录音命名')}</div>
+        <input type="text" class="fr-rename-input" id="frRenameInput" maxlength="30" placeholder="${trAttr('music.recNamePh','例如：关于父母的释放')}">
         <div class="fr-rename-actions">
-          <button class="fr-rename-btn cancel" onclick="frCancelRenameRecording()">取消</button>
-          <button class="fr-rename-btn confirm" onclick="frConfirmRenameRecording()">保存</button>
+          <button class="fr-rename-btn cancel" onclick="frCancelRenameRecording()">${tr('music.cancel','取消')}</button>
+          <button class="fr-rename-btn confirm" onclick="frConfirmRenameRecording()">${tr('music.save','保存')}</button>
         </div>
       </div>
     </div>
@@ -510,7 +531,7 @@
         frMasterGain = frAudioCtx.createGain();
         frMasterGain.gain.value = 0.45;
         frMasterGain.connect(frAudioCtx.destination);
-      } catch(e) { frShowToast('❌ 浏览器不支持Web Audio'); return; }
+      } catch(e) { frShowToast(tr('music.toastNoWebAudio','❌ 浏览器不支持Web Audio')); return; }
     }
     if (frAudioCtx.state === 'suspended') frAudioCtx.resume();
     frUnlockAudio();
@@ -577,7 +598,7 @@
     if (!files || !files.length) return;
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
-      if (!file.type.startsWith('audio/')) { frShowToast('❌ 请选择音频文件'); continue; }
+      if (!file.type.startsWith('audio/')) { frShowToast(tr('music.toastNotAudio','❌ 请选择音频文件')); continue; }
       var url = URL.createObjectURL(file);
       var id = 'import-' + Date.now() + '-' + Math.random().toString(36).slice(2,6);
       frImportedTracks.push({ id:id, name:file.name.replace(/\.[^.]+$/,''), src:url, objectUrl:url });
@@ -596,7 +617,7 @@
   }
   function frRenderImportedList() {
     var list = document.getElementById('frImportedList');
-    if (!frImportedTracks.length) { list.innerHTML = '<div class="fr-music-import-empty">还没有导入的音乐</div>'; return; }
+    if (!frImportedTracks.length) { list.innerHTML = '<div class="fr-music-import-empty">' + tr('music.importEmpty','还没有导入的音乐') + '</div>'; return; }
     list.innerHTML = frImportedTracks.map(function(track) {
       return '<div class="fr-music-imported-item ' + (frCurrentImportId===track.id?'active':'') + '" onclick="frSelectImportTrack(\'' + track.id + '\')">'
         + '<span style="font-size:1.1rem;flex-shrink:0;">' + (frCurrentImportId===track.id?'⏹':'▶') + '</span>'
@@ -617,7 +638,7 @@
     frImportAudioEl.src = track.src;
     var vol = document.getElementById('frMusicVolume').value;
     frImportAudioEl.volume = vol / 100;
-    frImportAudioEl.play().catch(function(e) { frShowToast('❌ 无法播放：' + e.message.slice(0,40)); });
+    frImportAudioEl.play().catch(function(e) { frShowToast(tr('music.toastCantPlay','❌ 无法播放：{msg}', { msg: e.message.slice(0,40) })); });
     frMusicStopFns.push(function() { frImportAudioEl.pause(); frImportAudioEl.src = ''; });
     document.getElementById('frMusicBtn').classList.add('playing');
     frRenderImportedList();
@@ -675,11 +696,11 @@
   async function frStartRecord() {
     if (!frAudioCtx) {
       try { frAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); frMasterGain = frAudioCtx.createGain(); frMasterGain.gain.value = document.getElementById('frMusicVolume').value/100; frMasterGain.connect(frAudioCtx.destination); }
-      catch(e) { frShowToast('❌ 浏览器不支持Web Audio'); return; }
+      catch(e) { frShowToast(tr('music.toastNoWebAudio','❌ 浏览器不支持Web Audio')); return; }
     }
     if (frAudioCtx.state === 'suspended') await frAudioCtx.resume();
     try { frRecordMicStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:false }); }
-    catch(e) { frShowToast('❌ 无法访问麦克风：' + (e.message||'权限被拒绝')); return; }
+    catch(e) { frShowToast(tr('music.toastNoMic','❌ 无法访问麦克风：{msg}', { msg: e.message || tr('music.permDenied','权限被拒绝') })); return; }
     frRecordChunks = []; frRecordBlob = null;
     if (frRecordObjectUrl) { URL.revokeObjectURL(frRecordObjectUrl); frRecordObjectUrl = null; }
     frRecordTimerSec = 0;
@@ -719,7 +740,7 @@
     frAnimateWaveform();
     var btn = document.getElementById('frRecordBtn');
     btn.classList.add('recording'); btn.textContent = '⏹';
-    document.getElementById('frRecordStatus').textContent = frRecordBgTrack ? '录制中（含背景混音）… 再次点击停止' : '录制中… 再次点击停止';
+    document.getElementById('frRecordStatus').textContent = frRecordBgTrack ? tr('music.recordingWithBg','录制中（含背景混音）… 再次点击停止') : tr('music.recording','录制中… 再次点击停止');
   }
   function frStopRecord() {
     if (!frMediaRecorder || frMediaRecorder.state === 'inactive') return;
@@ -738,7 +759,7 @@
     frRecordBlob = new Blob(frRecordChunks, {type:mimeType});
     frRecordObjectUrl = URL.createObjectURL(frRecordBlob);
     document.getElementById('frRecordBtn').classList.add('has-recording');
-    document.getElementById('frRecordStatus').textContent = '录制完成！可以试听或保存使用';
+    document.getElementById('frRecordStatus').textContent = tr('music.recDone','录制完成！可以试听或保存使用');
     document.getElementById('frRecordActions').style.display = 'flex';
   }
   window.frPlayRecording = function() {
@@ -748,7 +769,7 @@
     if (frRecordPreviewEl && !frRecordPreviewEl.paused) {
       frRecordPreviewEl.pause();
       frRecordPreviewEl.currentTime = 0;
-      if (btn) btn.textContent = '▶ 试听';
+      if (btn) btn.textContent = tr('music.recPlay','▶ 试听');
       return;
     }
     // 开始播放
@@ -761,12 +782,12 @@
     frRecordPreviewEl.preload = 'auto';
     frRecordPreviewEl.load();
     frRecordPreviewEl.onended = function() {
-      if (btn) btn.textContent = '▶ 试听';
+      if (btn) btn.textContent = tr('music.recPlay','▶ 试听');
     };
     frRecordPreviewEl.play().catch(function(err) {
-      frShowToast('❌ 播放失败：' + (err.message || '该格式不支持'));
+      frShowToast(tr('music.toastPlayFailed','❌ 播放失败：{msg}', { msg: err.message || tr('music.formatUnsupported','该格式不支持') }));
     });
-    if (btn) btn.textContent = '⏹ 停止';
+    if (btn) btn.textContent = tr('music.recStop','⏹ 停止');
   };
   window.frSaveRecording = function() {
     if (!frRecordObjectUrl) return;
@@ -776,9 +797,9 @@
       frRecordPreviewEl = null;
     }
     var btn = document.querySelector('.fr-record-play-btn');
-    if (btn) btn.textContent = '▶ 试听';
+    if (btn) btn.textContent = tr('music.recPlay','▶ 试听');
     var dur = String(Math.floor(frRecordTimerSec/60)).padStart(2,'0')+':'+String(frRecordTimerSec%60).padStart(2,'0');
-    var defaultName = '🎙️ 我的录音 ' + dur;
+    var defaultName = tr('music.defaultName','🎙️ 我的录音 {dur}', { dur: dur });
     var input = document.getElementById('frRenameInput');
     input.value = defaultName;
     document.getElementById('frRenameOverlay').classList.add('open');
@@ -812,10 +833,10 @@
     }
     document.getElementById('frRecordBtn').classList.remove('has-recording');
     document.getElementById('frRecordActions').style.display = 'none';
-    document.getElementById('frRecordStatus').textContent = '已保存，正在播放混音';
+    document.getElementById('frRecordStatus').textContent = tr('music.recSaved','已保存，正在播放混音');
     document.getElementById('frRecordTimer').textContent = '00:00';
     frRecordTimerSec = 0;
-    frShowToast('🎙️ 混音已保存并开始播放');
+    frShowToast(tr('music.toastSaved','🎙️ 混音已保存并开始播放'));
   };
   window.frDiscardRecording = function() {
     // 停止试听播放
@@ -824,12 +845,12 @@
       frRecordPreviewEl = null;
     }
     var btn = document.querySelector('.fr-record-play-btn');
-    if (btn) btn.textContent = '▶ 试听';
+    if (btn) btn.textContent = tr('music.recPlay','▶ 试听');
     if (frRecordObjectUrl) { URL.revokeObjectURL(frRecordObjectUrl); frRecordObjectUrl = null; }
     frRecordBlob = null; frRecordChunks = [];
     document.getElementById('frRecordBtn').classList.remove('has-recording');
     document.getElementById('frRecordActions').style.display = 'none';
-    document.getElementById('frRecordStatus').textContent = '选好背景后点击开始录制';
+    document.getElementById('frRecordStatus').textContent = tr('music.recIdle','选好背景后点击开始录制');
     document.getElementById('frRecordTimer').textContent = '00:00';
     frRecordTimerSec = 0;
   };
