@@ -36,7 +36,54 @@
     );
   }
 
+  // ── 加载转圈：有 Supabase 请求超过 0.4 秒还没回来，就在顶部显示一个小圈 ──
+  var pending = 0, showTimer = null, safetyTimer = null;
+  function spinnerEl() {
+    var el = document.getElementById('freed-net-spinner');
+    if (el || !document.body) return el;
+    var st = document.createElement('style');
+    // 屏幕正中间，40px 圈 + 一层半透明白底，任何背景上都看得清；不挡点击
+    st.textContent = '#freed-net-spinner{position:fixed;left:50%;top:50%;' +
+      'width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-sizing:border-box;' +
+      'border:3.5px solid rgba(255,255,255,0.6);border-top-color:#4a9fd4;' +
+      'background:rgba(255,255,255,0.18);' +
+      'z-index:2147483600;pointer-events:none;opacity:0;transition:opacity .2s;' +
+      'animation:freedSpin .8s linear infinite;' +
+      'box-shadow:0 0 0 9px rgba(255,255,255,0.32),0 4px 18px rgba(0,40,90,0.18);}' +
+      '#freed-net-spinner.on{opacity:1;}@keyframes freedSpin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(st);
+    el = document.createElement('div');
+    el.id = 'freed-net-spinner';
+    document.body.appendChild(el);
+    return el;
+  }
+  function netStart() {
+    pending++;
+    if (pending === 1) {
+      clearTimeout(showTimer);
+      showTimer = setTimeout(function () {
+        var el = spinnerEl(); if (el) el.classList.add('on');
+        clearTimeout(safetyTimer);
+        safetyTimer = setTimeout(function () { pending = 0; netDone(true); }, 30000);  // 最多转 30 秒
+      }, 400);
+    }
+  }
+  function netDone(force) {
+    if (!force) pending = Math.max(0, pending - 1);
+    if (pending > 0) return;
+    clearTimeout(showTimer); clearTimeout(safetyTimer);
+    var el = document.getElementById('freed-net-spinner');
+    if (el) el.classList.remove('on');
+  }
+
   window.freedFetch = function (input, init) {
+    netStart();
+    var p;
+    try { p = routedFetch(input, init); } catch (e) { netDone(); throw e; }
+    return p.then(function (r) { netDone(); return r; }, function (e) { netDone(); throw e; });
+  };
+
+  function routedFetch(input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || String(input);
     // 不是 Supabase 地址，或者传进来的是 Request 对象，原样请求
     if (typeof input !== 'string' && !(input instanceof URL)) return nativeFetch(input, init);
@@ -57,5 +104,5 @@
         return res;
       });
     });
-  };
+  }
 })();

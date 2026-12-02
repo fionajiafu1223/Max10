@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>情绪欲望释放 · Freed Releasing</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<title data-i18n="eds.pageTitle">情绪欲望释放 · Freed Releasing</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
+/* 标题字体：ZCOOL XiaoWei 只有简体字，繁体版改用 Noto Serif TC */
+:root { --font-display: 'ZCOOL Hui Fix', 'ZCOOL XiaoWei', serif; }
+html[lang="zh-TW"] { --font-display: 'Noto Serif TC', serif; }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%;
@@ -31,8 +39,8 @@ body::before {
   text-align: center; z-index: 10; pointer-events: none;
 }
 .app-title h1 {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
-  letter-spacing: 5px; color: rgba(3,105,161,0.55); font-weight: 400;
+  font-family: var(--font-display); font-size: 16px;
+  letter-spacing: 2px; color: rgba(3,105,161,0.55); font-weight: 400;
 }
 .app-title p { font-size: 8px; letter-spacing: 2.5px; color: rgba(3,105,161,0.32); margin-top: 3px; }
 
@@ -46,7 +54,7 @@ body::before {
 #questionEl {
   position: absolute; left: 0; right: 0;
   text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px; letter-spacing: 2px;
+  font-family: var(--font-display); font-size: 13px; letter-spacing: 2px;
   color: rgba(3,105,161,0.75); line-height: 1.9;
   z-index: 30;
   opacity: 0;
@@ -54,6 +62,9 @@ body::before {
   transition: opacity 0.6s ease;
 }
 #questionEl.visible { opacity: 1; }
+/* 英文：标题限宽两行，避开 F 球和情绪表按钮；引导语留左右边距 */
+html[lang="en"] .app-title h1 { max-width: 180px; margin: 0 auto; line-height: 1.3; }
+html[lang="en"] #questionEl { padding: 0 28px; }
 #questionEl em { font-style: normal; color: rgba(3,105,161,0.95); font-size: 15px; }
 #questionEl .hint { font-size: 11px; color: rgba(3,105,161,0.45); letter-spacing: 1.5px; display: block; }
 
@@ -61,7 +72,7 @@ body::before {
 #stageLabel {
   position: absolute; left: 0; right: 0;
   text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px; letter-spacing: 3px;
+  font-family: var(--font-display); font-size: 11px; letter-spacing: 3px;
   color: rgba(3,105,161,0.55);
   z-index: 30; opacity: 0;
   pointer-events: none;
@@ -75,7 +86,7 @@ body::before {
   padding: 7px 18px; border-radius: 99px;
   border: 1px solid rgba(255,255,255,0.85);
   background: rgba(255,255,255,0.45); backdrop-filter: blur(12px);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 2px; color: rgba(3,105,161,0.85);
   cursor: pointer; white-space: nowrap;
   transform: translateY(-50%);
@@ -93,7 +104,7 @@ body::before {
   position: absolute; bottom: 16px; left: 0; right: 0;
   text-align: center; z-index: 10; pointer-events: none;
 }
-.caption p { font-size: 7.5px; letter-spacing: 2.5px; color: rgba(3,105,161,0.32); font-family: 'ZCOOL XiaoWei', serif; }
+.caption p { font-size: 7.5px; letter-spacing: 2.5px; color: rgba(3,105,161,0.32); font-family: var(--font-display); }
 
 @keyframes hg1{0%,100%{opacity:0.08}50%{opacity:0.28}}
 @keyframes hg2{0%,100%{opacity:0.18}50%{opacity:0.6}}
@@ -119,12 +130,21 @@ body::before {
   padding: 6px 14px; border-radius: 99px;
   border: 1px solid rgba(255,255,255,0.85);
   background: rgba(255,255,255,0.45); backdrop-filter: blur(12px);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
-  letter-spacing: 2px; color: rgba(3,105,161,0.85);
-  cursor: pointer;
+  font-family: var(--font-display); font-size: 12px; letter-spacing: 2px;
+  color: rgba(3,105,161,0.80); cursor: pointer;
+  box-shadow: 0 2px 10px rgba(3,80,140,0.10);
+  transition: background 0.2s;
 }
+#ecBtn:hover { background: rgba(255,255,255,0.68); }
+/* 英文：按钮拆两行，避免和标题重叠 */
+html[lang="en"] #ecBtn {
+  padding: 5px 10px; border-radius: 14px;
+  font-size: 11px; line-height: 1.15; text-align: center;
+}
+
+/* ── 情绪表面板 ── */
 #ecPanel {
-  position: fixed; inset: 0; z-index: 200;
+  position: fixed; inset: 0; z-index: 10000;
   background: rgba(186,230,253,0.25); backdrop-filter: blur(6px);
   opacity: 0; pointer-events: none;
   transition: opacity 0.32s ease;
@@ -132,23 +152,25 @@ body::before {
   padding-top: 68px;
 }
 #ecPanel.open { opacity: 1; pointer-events: all; }
+
 .ec-inner {
   display: flex; flex-direction: column;
   width: min(96vw, 900px);
-  max-height: calc(100vh - 80px);
+  max-height: 88vh;
   background: linear-gradient(158deg, rgba(222,246,255,0.94) 0%, rgba(186,230,253,0.91) 100%);
   border: 1px solid rgba(255,255,255,0.88); border-radius: 22px;
-  box-shadow: 0 10px 40px rgba(3,80,140,0.13);
+  box-shadow: 0 10px 40px rgba(3,80,140,0.13), 0 1.5px 0 rgba(255,255,255,0.7) inset;
   overflow: hidden;
   backdrop-filter: blur(20px);
 }
+
 .ec-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px 20px 10px; flex-shrink: 0;
 }
 .ec-header-title {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 14px;
-  letter-spacing: 4px; color: rgba(3,105,161,0.72);
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 4px;
+  color: rgba(3,105,161,0.72);
 }
 .ec-close {
   width: 28px; height: 28px; border-radius: 50%;
@@ -157,59 +179,54 @@ body::before {
   display: flex; align-items: center; justify-content: center;
   transition: background 0.2s; flex-shrink: 0;
 }
+.ec-close:hover { background: rgba(255,255,255,0.78); }
+.ec-close svg { display: block; }
+
 .ec-scroll {
   flex: 1; overflow-x: auto; overflow-y: auto;
   padding: 0 16px 20px;
 }
-.ec-table { display: flex; gap: 6px; min-width: max-content; }
+.ec-table { display: flex; gap: 6px; min-width: max-content; margin: 0 auto; }
+
 .ec-col {
   display: flex; flex-direction: column;
-  min-width: 88px; border-radius: 14px; overflow: hidden;
+  min-width: 88px;
+  border-radius: 14px; overflow: hidden;
   background: rgba(255,255,255,0.28);
   border: 1px solid rgba(255,255,255,0.60);
   flex-shrink: 0;
 }
 .ec-col-head {
   padding: 8px 6px 6px; text-align: center;
-  border-bottom: 1px solid rgba(255,255,255,0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.50);
 }
 .ec-col-head .zh {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
-  letter-spacing: 1.5px; display: block;
+  font-family: var(--font-display); font-size: 13px; letter-spacing: 1px;
+  display: block; font-weight: 600;
 }
 .ec-col-head .en {
-  font-size: 7px; letter-spacing: 1px; opacity: 0.55;
+  font-family: 'Noto Serif SC', serif; font-size: 8px; opacity: 0.65;
   display: block; margin-top: 2px;
 }
 .ec-col-body { padding: 6px 6px 8px; display: flex; flex-direction: column; gap: 1px; }
 .ec-col-body span {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
-  padding: 3px 5px; letter-spacing: 0.5px;
-  color: rgba(20,60,90,0.72); display: block;
-}
-.ec-col-head .en {
-  font-size: 7px; letter-spacing: 1px; opacity: 0.55;
-  display: block; margin-top: 2px;
-}
-.ec-item {
-  border-radius: 8px; padding: 5px 6px; text-align: center;
-  border: 1px solid rgba(255,255,255,0.5);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
-  letter-spacing: 1px; color: rgba(20,60,90,0.75);
-  display: block;
+  font-family: 'Noto Serif SC', serif; font-size: 9px; line-height: 1.65;
+  color: rgba(20,60,90,0.75); text-align: center; display: block;
 }
 </style>
+<link rel="stylesheet" href="en-fonts.css">
+<style>html[lang="en"] .app-title { left: 92px; right: 112px; } html[lang="en"] .app-title h1 { max-width: 140px; }</style>
 </head>
 <body>
 <div class="card" id="card">
-  <div class="app-title"><h1>情绪欲望释放</h1><p>觉察 · 允许 · 释放</p></div>
+  <div class="app-title"><h1 data-i18n="eds.title">情绪欲望释放</h1><p data-i18n="common.tagline">觉察 · 允许 · 释放</p></div>
 
-  <button id="ecBtn">情绪表</button>
+  <button id="ecBtn" data-i18n="common.emotionChart">情绪表</button>
 
   <div id="ecPanel">
     <div class="ec-inner">
       <div class="ec-header">
-        <span class="ec-header-title">情绪表</span>
+        <span class="ec-header-title" data-i18n="common.emotionChart">情绪表</span>
         <button class="ec-close" id="ecClose">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
             <line x1="1" y1="1" x2="9" y2="9" stroke="rgba(3,105,161,0.55)" stroke-width="1.5" stroke-linecap="round"/>
@@ -225,8 +242,8 @@ body::before {
 
   <div id="questionEl"></div>
   <div id="stageLabel"></div>
-  <button class="act-btn" id="btnA">允许</button>
-  <button class="act-btn" id="btnD">不允许</button>
+  <button class="act-btn" id="btnA" data-i18n="common.allow">允许</button>
+  <button class="act-btn" id="btnD" data-i18n="common.deny">不允许</button>
 
   <svg class="svg-canvas" id="sv" viewBox="0 0 360 640">
     <defs>
@@ -249,28 +266,29 @@ body::before {
     <g id="bg" style="pointer-events: all;"></g>
   </svg>
 
-  <div class="caption"><p>觉察 · 允许 · 释放</p></div>
+  <div class="caption"><p data-i18n="common.tagline">觉察 · 允许 · 释放</p></div>
 </div>
 
 <script>
+const T = I18N.t;
 /* ── Emotion definitions ─────────────────────────────────────────────── */
 const EM = [
-  { name:'恐惧',     glow:'#9060d0', stroke:'#c8a8ff', s:['#c8a8ff','#7040b0','#4a2880'] },
-  { name:'悲苦',     glow:'#3050b0', stroke:'#a0c0ff', s:['#a0c0ff','#2040a0','#102060'] },
-  { name:'万念俱灰', glow:'#304878', stroke:'#b0c8e8', s:['#b0c8e8','#304878','#182840'] },
-  { name:'贪求',     glow:'#c06010', stroke:'#ffd0a0', s:['#ffd0a0','#c06010','#803000'] },
-  { name:'愤怒',     glow:'#c02020', stroke:'#ffb0b0', s:['#ffb0b0','#c02020','#800000'] },
-  { name:'自尊自傲', glow:'#b08000', stroke:'#fff0a0', s:['#fff0a0','#c0900a','#806000'] },
-  { name:'无畏',     glow:'#10a090', stroke:'#a0f0e8', s:['#a0f0e8','#10a090','#006060'] },
-  { name:'接纳',     glow:'#10a050', stroke:'#a0ffcc', s:['#a0ffcc','#10a050','#006030'] },
-  { name:'平和',     glow:'#4ab0e0', stroke:'#ffffff', s:['#ffffff','#c0e8ff','#80c8ff'] },
-];
+  { key:'fear',       glow:'#9060d0', stroke:'#c8a8ff', s:['#c8a8ff','#7040b0','#4a2880'] },
+  { key:'grief',      glow:'#3050b0', stroke:'#a0c0ff', s:['#a0c0ff','#2040a0','#102060'] },
+  { key:'apathy',     glow:'#304878', stroke:'#b0c8e8', s:['#b0c8e8','#304878','#182840'] },
+  { key:'lust',       glow:'#c06010', stroke:'#ffd0a0', s:['#ffd0a0','#c06010','#803000'] },
+  { key:'anger',      glow:'#c02020', stroke:'#ffb0b0', s:['#ffb0b0','#c02020','#800000'] },
+  { key:'pride',      glow:'#b08000', stroke:'#fff0a0', s:['#fff0a0','#c0900a','#806000'] },
+  { key:'courage',    glow:'#10a090', stroke:'#a0f0e8', s:['#a0f0e8','#10a090','#006060'] },
+  { key:'acceptance', glow:'#10a050', stroke:'#a0ffcc', s:['#a0ffcc','#10a050','#006030'] },
+  { key:'peace',      glow:'#4ab0e0', stroke:'#ffffff', s:['#ffffff','#c0e8ff','#80c8ff'] },
+].map(e => ({ ...e, name: T('common.emotion.' + e.key) }));
 
 /* ── Desire definitions (three desires) ────────────────────────────────
    Warm amber-rose palette to visually distinguish from emotion bubbles  */
 const DESIRES = [
   {
-    name: '想要控制',
+    name: T('eds.desire.control'), short: T('eds.desireShort.control'),
     glow: '#b84040',
     stroke: '#ffcca0',
     s: ['#ffcca0','#c05030','#7a2010'],
@@ -278,14 +296,14 @@ const DESIRES = [
     bodyPos: { x: 123, y: 370 }
   },
   {
-    name: '想要被认同',
+    name: T('eds.desire.approval'), short: T('eds.desireShort.approval'),
     glow: '#9050b0',
     stroke: '#e0b8ff',
     s: ['#e0b8ff','#9050b0','#5a1880'],
     bodyPos: { x: 243, y: 370 }
   },
   {
-    name: '想要安全',
+    name: T('eds.desire.security'), short: T('eds.desireShort.security'),
     glow: '#2080a0',
     stroke: '#a0e0ff',
     s: ['#a0e0ff','#2080a0','#0a4860'],
@@ -295,6 +313,18 @@ const DESIRES = [
 
 /* ── Constants ──────────────────────────────────────────────────────── */
 const R = 30, NS = 'http://www.w3.org/2000/svg';
+// 情绪球文字太长（如英文 Courageousness）时缩小字号，保证在球内
+const LABEL_MAX_W = 48;
+function fitLabel(tx) {
+  if (!tx.dataset.fs0) tx.dataset.fs0 = tx.getAttribute('font-size');
+  tx.setAttribute('font-size', tx.dataset.fs0);
+  const w = tx.getComputedTextLength();
+  if (w > LABEL_MAX_W) tx.setAttribute('font-size', (parseFloat(tx.dataset.fs0) * LABEL_MAX_W / w).toFixed(2));
+}
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => document.querySelectorAll('#bg text').forEach(fitLabel));
+}
+
 const TARGET_X = 183, TARGET_Y = 185;
 
 const card  = document.getElementById('card');
@@ -335,7 +365,7 @@ function positionUI() {
   const headTopPx = (143/640)*card.offsetHeight;
   const cardH = card.offsetHeight;
   qEl.style.top = '';
-  qEl.style.bottom = (cardH - headTopPx + 20) + 'px';
+  qEl.style.bottom = (cardH - headTopPx + (I18N.lang === 'en' ? 4 : 6)) + 'px';
   sLbl.style.top = (headTopPx - 22) + 'px';
   const gap = Rpx + 38;
   btnD.style.top   = by + 'px';
@@ -392,6 +422,7 @@ function spawn(ei, si, pos) {
 
   [glC,bod,rim,h1,h2,tx].forEach(el=>g.appendChild(el));
   bgG.appendChild(g);
+  fitLabel(tx);
 
   const b = {
     kind:'emotion', ei, si,
@@ -472,7 +503,7 @@ function onClick(b) {
   if (b.state !== 'idle' || sel) return;
   sel = b; b.state = 'selected';
   /* Intro question replaced by emotion-specific question */
-  qEl.innerHTML = `你能允许这份 <em>${EM[b.ei].name}</em> 的感受离开吗？`;
+  qEl.innerHTML = T('em.question', { name: EM[b.ei].name });
   positionUI();
   qEl.classList.add('visible');
   btnA.classList.add('visible');
@@ -491,7 +522,7 @@ function onClickDesire(b) {
 
   b.state = 'selected';
   desireSelected.push(b);
-  const name = DESIRES[b.di].name;
+  const name = DESIRES[b.di].short;
 
   /* Fly duration matches _flyDur (0.25s) */
   const FLY_MS = 270;
@@ -588,7 +619,7 @@ function triggerDesirePhase() {
 
   /* Show bridging question — stays until first desire bubble clicked */
   positionUI();
-  qEl.innerHTML = `这背后是<em>什么想要</em>？`;
+  qEl.innerHTML = T('eds.whichWant');
   qEl.classList.add('visible');
 
   /* Spawn all 3 desire bubbles with staggered entrance */
@@ -672,7 +703,7 @@ function spawnMerged(names) {
   g.style.opacity = '1';
 
   /* Show question + buttons right away */
-  qEl.innerHTML = `能允许这些<em>想要</em>离开吗？`;
+  qEl.innerHTML = T('eds.mergeQ');
   positionUI();
   qEl.classList.add('visible');
   btnA.classList.add('visible');
@@ -727,7 +758,7 @@ function returnToEmotionPhase() {
     fadeBubbles(eVisible, 1, () => {
       /* Restore intro question */
       positionUI();
-      qEl.innerHTML = `再次感受，现在是什么<em>情绪</em>？`;
+      qEl.innerHTML = T('eds.again');
       qEl.classList.add('visible');
     });
   });
@@ -836,8 +867,8 @@ init();
   const headTopPx = (143/640)*card.offsetHeight;
   const cardH = card.offsetHeight;
   qEl.style.top = '';
-  qEl.style.bottom = (cardH - headTopPx + 20) + 'px';
-  qEl.innerHTML = `深呼吸，放松，充分感受自己的情绪，<br>是下面哪一种？<br><span class="hint">（如果不确定可以参考右上角情绪表）</span>`;
+  qEl.style.bottom = (cardH - headTopPx + (I18N.lang === 'en' ? 4 : 6)) + 'px';
+  qEl.innerHTML = T('eds.intro');
   qEl.classList.add('visible');
 })();
 requestAnimationFrame(loop);
@@ -845,37 +876,29 @@ requestAnimationFrame(loop);
 /* ── Emotion table panel ── */
 (function buildEcTable() {
   const COLS = [
-    { zh:'万念俱灰', en:'Apathy', color:'#6878a0', bg:'rgba(104,120,160,0.13)',
-      items:['无聊','不能赢','草率','冷淡','与世隔绝','心如死灰','被击败/受挫','抑郁','泄气','凄凉/孤独','绝望','气馁','幻想破灭','死定了','精疲力竭','失败','健忘','徒劳','放弃','麻木不仁','没有希望','缺乏幽默感','我不行','我不在乎','我不计较','怠慢','犹豫不决','漠不关心','无足轻重','太迟了','懒惰','拖延','无情打采','失败者','迷茫','消极','迟钝','不堪重负','无能为力','无奈/认命','震惊','魂不守舍','精神恍惚','卡住了','太累了','冷酷无情','漫不经心','模糊不清','白费劲','有什么用呢?','为什么要尝试?','一无是处'] },
-    { zh:'悲苦', en:'Grief', color:'#5070b8', bg:'rgba(80,112,184,0.13)',
-      items:['被抛弃','被辱骂','被指责','极度痛苦','羞耻','被背叛','被欺骗','绝望','失望','心烦意乱','懊恼','被遗忘','内疚','心碎','心痛','泪丧','无助','受伤/痛苦','要是…就好了','被忽视','信心不足','伤心欲绝','这不公平','被冷落/排挤','极度渴望','失落','忧愁','共情','误解','哀恸','无人照顾','没人在乎','没人爱我','怀旧/乡愁','错过','怜悯/同情','可怜的我','后悔/懊惜','被拒绝','自责','悲伤','悲痛','哭累了','精神上被折磨','抗拒','遭受重创','不开心','不被爱','多余的/没人要','脆弱','感情受伤害'] },
-    { zh:'恐惧', en:'Fear', color:'#8860c8', bg:'rgba(136,96,200,0.13)',
-      items:['焦急','忧虑','谨慎/慎重','冒冷汗','胆小/怯懦','戒备','不信任','怀疑','震惊','窘迫/惶恐','回避','不对的预感','狂乱','犹豫不决','惊骇','歇斯底里','拘束','没有把握/保障','恶心','被偷窥','偏执/过度焦虑','被吓到','紧张','恐慌','麻痹的','苦番','身体/声音颤抖','多疑','怯场','感觉可疑','简短生硬','愤怕','被威胁','羞怯','陷入困境','不确定的','不安的','脆弱/易受伤害','想要逃跑','小心翼翼','担心'] },
-    { zh:'贪求', en:'Lust', color:'#c07828', bg:'rgba(192,120,40,0.13)',
-      items:['放纵','期待/期望','冷酷无情','迫不及待','强迫','渴望','奇求','不诚实/欺诈','奋发努力','贪婪/吝啬','剥削/压榨','过分迷恋','疯狂/狂乱','愚蠢/不满足','贪食','贪婪','固积','饥饿','我想要…','不耐烦','淫荡','好色','善于操纵别人','苦番','必须得到','永远不够','永远不满足','不在意/未觉察','痴迷/无法摆脱','过分纵容','独占欲强','挟守/弱肉强食','执意强求/死缠烂磨','鲁莽/不计后果','残酷无情','诡计多端','自私','狼吞虎咽','恶意伤害'] },
-    { zh:'愤怒', en:'Anger', color:'#c03030', bg:'rgba(192,48,48,0.13)',
-      items:['生硬粗暴','好斗','恼怒','好争论','挑衅','怒火中烧','幽怨','刻薄/讥讽','反抗','严苛','引起破坏','厌恶','暴躁','凶猛','大为生气/十分恼火','怒火','残酷','憎恨','敌意','急躁','愤愤不平','暴怒','怒气冲天','疯狂','卑鄙','残忍','凶残','义愤填膺','一意孤行','怨恨','抵抗','粗鲁','野蛮','嘶嘶作声','情绪积累','怀恨在心','严厉/苛刻','容易发火','固执/倔强','愠怒','心存报复','暴力','易爆发的','邪恶','故意'] },
-    { zh:'自尊自傲', en:'Pride', color:'#a08000', bg:'rgba(160,128,0,0.13)',
-      items:['无可指责','超然离群','傲慢','固执己见','自夸','油腔滑调','闭门','自满','自负','假仁假义','教条主义','假谦虚','仿善','沾沾自喜','高傲','轻蔑','爱挑剔的','蔑视','自以为永远不会错','自认为高人一等','道貌岸然','有偏见','叛逆','自以为公正的','死板的','自我专注','自恋的','自私','自鸣得意','自命不凡','独特','被宠坏的','完美主义','顽固不化','高傲的','有优越感的','强硬不妥协','无情的','记仇的','不屈服','爱慕虚荣'] },
-    { zh:'无畏', en:'Courageousness', color:'#10a090', bg:'rgba(16,160,144,0.13)',
-      items:['勇于冒险','警觉','活泼','胸有成竹','知道/意识到','有中心的','肯定/有把握','快乐','思路清晰','镇定/冷静','有能力的','有信心','有创造力','勇敢','果断','有活力','热切的','热情的','欢欣','探究/研究','灵活的','注意力集中/专心','慷慨','幸福','光荣','幽默','我能行','独立/公正','主动/积极','诚实/正直','可以胜任','充满爱的','放肆的','上进心','不抵抗的','开放','有判断力','乐观','意志坚定','愿意倾听','有适应力','反应敏捷','安全稳妥','自给自足','敏锐','坚定','给与帮助','精力充沛','有远见的'] },
-    { zh:'接纳', en:'Acceptance', color:'#10a050', bg:'rgba(16,160,80,0.13)',
-      items:['丰盛','感激','存在','美丽','天真烂漫','集中','同情/怜悯/悲悯','完全的','不朽','自由','满足','热情','轻松','充实/丰富','一切都很好','友爱的','圆满','温和','温情洋溢','和谐','和睦/仁慈','永恒','安宁','无限制','合拍','欢喜','充满爱的','成熟','自然真挚','没有什么需要改变','开放','有趣的/爱玩的','容光焕发','愿意倾听/乐于接受','安全稳妥','柔软','温柔','理解/领悟','温暖','安乐','奇迹'] },
-    { zh:'平和', en:'Peace', color:'#4ab0e0', bg:'rgba(74,176,224,0.13)',
-      items:['不老的','知性','存在','无止境','镇静','天真烂漫','完全的','不朽','自由','满足','热情','轻松','一体','完美','纯真','清净','温和','宁静','空间','静止','永恒','和睦','安宁','无限制'] },
+    { key:'apathy',     en:'Apathy',         color:'#6878a0', bg:'rgba(104,120,160,0.13)' },
+    { key:'grief',      en:'Grief',          color:'#5070b8', bg:'rgba(80,112,184,0.13)' },
+    { key:'fear',       en:'Fear',           color:'#8860c8', bg:'rgba(136,96,200,0.13)' },
+    { key:'lust',       en:'Lust',           color:'#c07828', bg:'rgba(192,120,40,0.13)' },
+    { key:'anger',      en:'Anger',          color:'#c03030', bg:'rgba(192,48,48,0.13)' },
+    { key:'pride',      en:'Pride',          color:'#a08000', bg:'rgba(160,128,0,0.13)' },
+    { key:'courage',    en:'Courageousness', color:'#10a090', bg:'rgba(16,160,144,0.13)' },
+    { key:'acceptance', en:'Acceptance',     color:'#10a050', bg:'rgba(16,160,80,0.13)' },
+    { key:'peace',      en:'Peace',          color:'#4ab0e0', bg:'rgba(74,176,224,0.13)' },
   ];
   const table = document.getElementById('ecTable');
   COLS.forEach(col => {
     const colEl = document.createElement('div');
     colEl.className = 'ec-col';
+    colEl.style.background = col.bg;
     const head = document.createElement('div');
     head.className = 'ec-col-head';
     head.style.background = col.bg;
-    head.innerHTML = `<span class="zh" style="color:${col.color}">${col.zh}</span><span class="en" style="color:${col.color}">${col.en}</span>`;
+    head.innerHTML = `<span class="zh" style="color:${col.color}">${T('common.emotion.' + col.key)}</span><span class="en" style="color:${col.color}">${col.en}</span>`;
     colEl.appendChild(head);
     const body = document.createElement('div');
     body.className = 'ec-col-body';
-    col.items.forEach(w => {
+    (T('chart.items.' + col.key) || []).forEach(w => {
       const s = document.createElement('span');
       s.textContent = w;
       body.appendChild(s);
@@ -884,13 +907,46 @@ requestAnimationFrame(loop);
     table.appendChild(colEl);
   });
 
+  // 英文：情绪表按钮拆两行（等 i18n 替换完文字后）
+  if (I18N.lang === 'en') {
+    const twoLine = () => {
+      document.getElementById('ecBtn').innerHTML = I18N.t('common.emotionChart').replace(' ', '<br>');
+    };
+    document.addEventListener('i18n:ready', twoLine);
+    if (document.readyState !== 'loading') twoLine();
+  }
   const panel = document.getElementById('ecPanel');
   document.getElementById('ecBtn').addEventListener('click', () => panel.classList.add('open'));
   document.getElementById('ecClose').addEventListener('click', () => panel.classList.remove('open'));
   panel.addEventListener('click', e => { if (e.target === panel) panel.classList.remove('open'); });
 })();
 </script>
+<script src="paywall-web.js"></script>
+<script>FreedPaywall.guardPage();</script>
 <script src="nav-orb.js"></script>
 <script src="music-btn.js"></script>
+<script>
+/* 引导语不被 F 球挡住：如果引导语顶部高过 F 球底部，就往下移到 F 球下方 */
+(function(){
+  function orbBottom(){
+    var b=document.getElementById('nav-orb-btn');
+    if(b){var r=b.getBoundingClientRect(); if(r.height) return r.bottom;}
+    return 96;
+  }
+  function clamp(el){
+    if(!el||!el.offsetHeight) return;
+    var min=orbBottom()+8, r=el.getBoundingClientRect();
+    if(r.top<min-1){ el.style.bottom=''; el.style.top=min+'px'; }
+  }
+  ['questionEl','introEl'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    new MutationObserver(function(){ clamp(el); }).observe(el,{attributes:true,attributeFilter:['style','class'],childList:true,subtree:true,characterData:true});
+    clamp(el);
+  });
+  window.addEventListener('resize',function(){ setTimeout(function(){ clamp(document.getElementById('questionEl')); clamp(document.getElementById('introEl')); },50); });
+  setTimeout(function(){ clamp(document.getElementById('questionEl')); clamp(document.getElementById('introEl')); },600);
+})();
+</script>
+<script>document.body.appendChild(document.getElementById('ecPanel'));</script>
 </body>
 </html>

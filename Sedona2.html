@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>识别即释放 · Freed Releasing</title>
+<title data-i18n="ri.pageTitle">识别即释放 · Freed Releasing</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -71,7 +75,7 @@
   }
   .header h1 {
     font-family: 'Noto Serif SC', serif;
-    font-size: 1.36rem; font-weight: 300;
+    font-size: 16px; font-weight: 300;
     color: #fff; letter-spacing: 0.18em;
     text-shadow: 0 1px 10px rgba(0,60,120,0.5), 0 0 2px rgba(255,255,255,0.3);
   }
@@ -92,6 +96,12 @@
   }
   .label-conscious   { color: #0e3050; /* positioned above water line by JS */ }
   .label-subconscious{ color: rgba(180,220,255,0.85); /* below water */ }
+/* 英文：表意识/潜意识标签竖排贴左边，不压文字和泡泡 */
+html[lang="en"] .zone-label {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 0.62rem; left: 6px;
+}
+
 
   .instruction {
     position: fixed;
@@ -322,6 +332,7 @@
     50%       { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
   }
 </style>
+<link rel="stylesheet" href="en-fonts.css">
 </head>
 <body>
 
@@ -331,10 +342,10 @@
 <!-- INTRO OVERLAY -->
 <div class="intro-overlay" id="introOverlay">
   <div class="intro-card">
-    <span class="intro-line intro-line-1">觉察此刻升起的欲望</span>
+    <span class="intro-line intro-line-1" data-i18n="ri.intro1">觉察此刻升起的欲望</span>
     <span class="intro-divider"></span>
-    <span class="intro-line intro-line-2">点击水中飘动的泡泡</span>
-    <span class="intro-line intro-line-3">识别即是释放</span>
+    <span class="intro-line intro-line-2" data-i18n="ri.intro2">点击水中飘动的泡泡</span>
+    <span class="intro-line intro-line-3" data-i18n="ri.intro3">识别即是释放</span>
   </div>
 </div>
 
@@ -343,13 +354,13 @@
 
 <!-- Header in sky -->
 <div class="header">
-  <h1>识别即释放</h1>
-  <p>觉察 · 允许 · 释放</p>
+  <h1 data-i18n="ri.title">识别即释放</h1>
+  <p data-i18n="common.tagline">觉察 · 允许 · 释放</p>
 </div>
 
 <!-- Zone labels -->
-<div class="zone-label label-conscious"    id="labelC">表意识</div>
-<div class="zone-label label-subconscious" id="labelS">潜意识</div>
+<div class="zone-label label-conscious"    id="labelC" data-i18n="common.conscious">表意识</div>
+<div class="zone-label label-subconscious" id="labelS" data-i18n="common.subconscious">潜意识</div>
 
 <!-- Water surface SVG (animated waves) -->
 <svg class="water-surface" id="waterSvg" xmlns="http://www.w3.org/2000/svg"
@@ -369,18 +380,19 @@
 
 <!-- Decision buttons removed — bubbles auto-release on arrival -->
 
-<div class="instruction" id="instr">识别现在是哪种想要，点击允许释放</div>
-<div class="counter"     id="counter">已释放 0 个欲望</div>
+<div class="instruction" id="instr" data-i18n="ri.instr">识别现在是哪种想要，点击允许释放</div>
+<div class="counter"     id="counter"></div>
 <div class="toast"       id="toast"></div>
 
 <script>
 // ═══════════════════════════════════════════════════
 //  CONFIG
 // ═══════════════════════════════════════════════════
+const T = I18N.t;
 const DESIRES = [
-  { key:'control',  label:'想要\n控制', cls:'bc' },
-  { key:'approval', label:'想要\n认同', cls:'ba' },
-  { key:'safety',   label:'想要\n安全', cls:'bs' },
+  { key:'control',  label:T('common.desire.control'),  inline:T('common.desireInline.control'),  cls:'bc' },
+  { key:'approval', label:T('common.desire.approval'), inline:T('common.desireInline.approval'), cls:'ba' },
+  { key:'safety',   label:T('common.desire.safety'),   inline:T('common.desireInline.safety'),   cls:'bs' },
 ];
 const SPAWN_GAP   = 200;
 const RISE_SPEED  = 240;   // px/s
@@ -397,6 +409,10 @@ let idleBubbles  = [];
 let risingSlots  = [null, null, null];
 let released     = 0;
 let physicsRaf   = null;
+
+function updateCounter() {
+  document.getElementById('counter').textContent = T('common.counter', { n: released });
+}
 
 // ═══════════════════════════════════════════════════
 //  LAYOUT
@@ -589,7 +605,7 @@ function _doMerge() {
 
   // Build label: deduplicate and join
   const seen = new Set();
-  const lines = desires.map(d => d.label.replace('\n', '')).filter(l => !seen.has(l) && seen.add(l));
+  const lines = desires.map(d => d.inline).filter(l => !seen.has(l) && seen.add(l));
   const labelHtml = lines.join('<br>');
 
   // Color: mix classes
@@ -804,8 +820,7 @@ function onBubbleClick(entry) {
   // just remove hover effects
   el.style.filter = 'none';
 
-  const label = desire.label.replace('\n', '');
-  showToast(`🌸 「${label}」已悄然离去`);
+  showToast(T('ri.toastGone', { labels: desire.inline }));
 
   // Fly to sky via JS transition
   const currentTop = entry.py - sz/2;
@@ -820,7 +835,7 @@ function onBubbleClick(entry) {
   setTimeout(() => {
     el.remove();
     released++;
-    document.getElementById('counter').textContent = `已释放 ${released} 个欲望`;
+    updateCounter();
     setTimeout(() => spawnIdleBubble(desire), 800);
     updateInstruction();
   }, 1950);
@@ -833,8 +848,8 @@ function handleDecision(allow) {
   if (!mergedBubble) return;
   releasing = true;
 
-  const labels = [...new Set(mergedBubble.desires.map(d => d.label.replace('\n', '')))].join('、');
-  showToast(`🌸 「${labels}」已悄然离去`);
+  const labels = [...new Set(mergedBubble.desires.map(d => d.inline))].join(T('common.listSep'));
+  showToast(T('ri.toastGone', { labels }));
 
   // Fly merged bubble into sky
   const el = mergedBubble.el;
@@ -865,7 +880,7 @@ function handleDecision(allow) {
         setTimeout(() => spawnIdleBubble(s.desire), 800);
       }
     }
-    document.getElementById('counter').textContent = `已释放 ${released} 个欲望`;
+    updateCounter();
     releasing = false;
     updateInstruction();
   }, 1950);
@@ -878,11 +893,11 @@ function updateInstruction() {
   const active = risingSlots.filter(Boolean).length;
   const atSurf = risingSlots.filter(s => s && s.el.classList.contains('at-surface')).length;
   if (active === 0) {
-    document.getElementById('instr').textContent = '识别现在是哪种想要，点击允许释放';
+    document.getElementById('instr').textContent = T('ri.instr');
   } else if (atSurf > 0) {
-    document.getElementById('instr').textContent = '欲望正在飘离……';
+    document.getElementById('instr').textContent = T('ri.instrReleasing');
   } else {
-    document.getElementById('instr').textContent = `${active} 个欲望正在上浮……`;
+    document.getElementById('instr').textContent = T('ri.instrRising', { n: active });
   }
 }
 
@@ -898,6 +913,7 @@ function showToast(msg) {
 // ═══════════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════════
+updateCounter();
 window.addEventListener('load', () => {
   // Remove intro overlay after animation finishes
   const introEl = document.getElementById('introOverlay');
@@ -955,6 +971,8 @@ window.addEventListener('load', () => {
 
 window.addEventListener('resize', positionLabels);
 </script>
+<script src="paywall-web.js"></script>
+<script>FreedPaywall.guardPage();</script>
 <script src="nav-orb.js"></script>
 <script src="music-btn.js"></script>
 </body>
