@@ -1,0 +1,770 @@
+{
+  "version": "1.0",
+  "updated": "2026-09-26",
+  "release_labels": {
+    "yes": "允許",
+    "no": "不允許"
+  },
+  "categories": {
+    "money": {
+      "name": "金錢",
+      "icon": "💰"
+    },
+    "relations": {
+      "name": "關係",
+      "icon": "💞"
+    },
+    "career": {
+      "name": "事業",
+      "icon": "💼"
+    },
+    "health": {
+      "name": "健康",
+      "icon": "🏥"
+    },
+    "self": {
+      "name": "自我價值",
+      "icon": "🌟"
+    },
+    "family": {
+      "name": "原生家庭",
+      "icon": "🏠"
+    }
+  },
+  "desires": {
+    "control": {
+      "label": "想要控制",
+      "cls": "bc"
+    },
+    "approval": {
+      "label": "想要被認可",
+      "cls": "ba"
+    },
+    "safety": {
+      "label": "想要安全",
+      "cls": "bs"
+    }
+  },
+  "questions": [
+    {
+      "id": "money_001",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許自己，現在的存款，就是這個數字嗎？"
+    },
+    {
+      "id": "money_002",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許錢來得很慢，甚至慢得讓你焦慮嗎？"
+    },
+    {
+      "id": "money_003",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己，渴望賺更多錢，而不覺得這是貪心嗎？"
+    },
+    {
+      "id": "money_004",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己，在錢的事上開口求助，而不覺得丟人嗎？"
+    },
+    {
+      "id": "money_005",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許這個月，支出大於收入嗎？"
+    },
+    {
+      "id": "money_006",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許自己，不知道下一筆錢從哪裡來嗎？"
+    },
+    {
+      "id": "money_007",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己，把錢花在自己身上，而不替別人著想嗎？"
+    },
+    {
+      "id": "money_008",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許財務上的不確定，就這樣存在一段時間嗎？"
+    },
+    {
+      "id": "money_009",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己定一個讓別人覺得太高的價格嗎？"
+    },
+    {
+      "id": "money_010",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許自己，即便付出很多，也得不到回報嗎？"
+    },
+    {
+      "id": "money_011",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許別人比你有錢，而你不需要解釋為什麼嗎？"
+    },
+    {
+      "id": "money_012",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許自己的收入，跟努力程度不成正比嗎？"
+    },
+    {
+      "id": "money_013",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己，想過上好日子，而不覺得這是一種罪過嗎？"
+    },
+    {
+      "id": "money_014",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許一筆期待中的錢，沒有如期到來嗎？"
+    },
+    {
+      "id": "money_015",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己談錢，而不感到尷尬或羞愧嗎？"
+    },
+    {
+      "id": "money_016",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許自己當下的經濟情況，就是現在這個樣子嗎？"
+    },
+    {
+      "id": "money_017",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己，對錢有恐懼，而不批判這種恐懼嗎？"
+    },
+    {
+      "id": "money_018",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許財務目標一再推遲，而不放棄自己嗎？"
+    },
+    {
+      "id": "money_019",
+      "category": "money",
+      "desire": "approval",
+      "question": "你能允許自己，不是一個擅長管錢的人嗎？"
+    },
+    {
+      "id": "money_020",
+      "category": "money",
+      "desire": "control",
+      "question": "你能允許金錢的流動，有時候不在你的掌控之內嗎？"
+    },
+    {
+      "id": "relations_001",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許某段關係，就這樣結束了，沒有和解，沒有解釋嗎？"
+    },
+    {
+      "id": "relations_002",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，渴望被愛，卻還沒有得到嗎？"
+    },
+    {
+      "id": "relations_003",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許對方不理解你，而你不需要再解釋嗎？"
+    },
+    {
+      "id": "relations_004",
+      "category": "relations",
+      "desire": "control",
+      "question": "你能允許一段關係的走向，不在你的掌控之內嗎？"
+    },
+    {
+      "id": "relations_005",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，需要別人，而不覺得這是軟弱嗎？"
+    },
+    {
+      "id": "relations_006",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許別人對你失望，而你沒有辦法讓每個人都滿意嗎？"
+    },
+    {
+      "id": "relations_007",
+      "category": "relations",
+      "desire": "control",
+      "question": "你能允許你愛的人，做一個你不認同的決定嗎？"
+    },
+    {
+      "id": "relations_008",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，不被某個重要的人看見嗎？"
+    },
+    {
+      "id": "relations_009",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己說不，即便對方因此不高興嗎？"
+    },
+    {
+      "id": "relations_010",
+      "category": "relations",
+      "desire": "control",
+      "question": "你能允許關係裡的某些事，永遠得不到答案嗎？"
+    },
+    {
+      "id": "relations_011",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，不是一個足夠好的伴侶、朋友或子女嗎？"
+    },
+    {
+      "id": "relations_012",
+      "category": "relations",
+      "desire": "control",
+      "question": "你能允許你無法修復的那段關係，就讓它破著嗎？"
+    },
+    {
+      "id": "relations_013",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，在關係裡犯過錯，而不一輩子揹著它嗎？"
+    },
+    {
+      "id": "relations_014",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許別人不喜歡你，而你不需要去改變這一點嗎？"
+    },
+    {
+      "id": "relations_015",
+      "category": "relations",
+      "desire": "control",
+      "question": "你能允許你在乎的人，走上一條你幫不了他的路嗎？"
+    },
+    {
+      "id": "relations_016",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己孤獨，而不把這孤獨歸結為自己的錯嗎？"
+    },
+    {
+      "id": "relations_017",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，對某個人還有感情，即便那段關係已經結束了嗎？"
+    },
+    {
+      "id": "relations_018",
+      "category": "relations",
+      "desire": "control",
+      "question": "你能允許你最在意的人，過一種你不懂的生活嗎？"
+    },
+    {
+      "id": "relations_019",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己，有時候不想見任何人嗎？"
+    },
+    {
+      "id": "relations_020",
+      "category": "relations",
+      "desire": "approval",
+      "question": "你能允許自己渴望被看見，即便你嘴上說不在乎嗎？"
+    },
+    {
+      "id": "career_001",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許自己付出了很多，卻還是沒有結果嗎？"
+    },
+    {
+      "id": "career_002",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己現在的位置，還不是你想要的那個嗎？"
+    },
+    {
+      "id": "career_003",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許一個計畫徹底失敗，而不否定自己整個人嗎？"
+    },
+    {
+      "id": "career_004",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許別人比你走得快，而你不需要加快步伐嗎？"
+    },
+    {
+      "id": "career_005",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許自己，在事業上處於失控的狀態嗎？"
+    },
+    {
+      "id": "career_006",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己的努力，暫時得不到任何認可嗎？"
+    },
+    {
+      "id": "career_007",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許下一步怎麼走，現在還完全不清晰嗎？"
+    },
+    {
+      "id": "career_008",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，不知道自己到底擅長什麼嗎？"
+    },
+    {
+      "id": "career_009",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許一件你全力以赴的事，就這樣泡湯了嗎？"
+    },
+    {
+      "id": "career_010",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，對正在做的事感到懷疑嗎？"
+    },
+    {
+      "id": "career_011",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許自己，暫時沒有目標，也沒有方向嗎？"
+    },
+    {
+      "id": "career_012",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，不成為別人眼中的成功者嗎？"
+    },
+    {
+      "id": "career_013",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許事情的進展，比你預期的慢很多倍嗎？"
+    },
+    {
+      "id": "career_014",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，暫時靠別人支持，而不覺得羞恥嗎？"
+    },
+    {
+      "id": "career_015",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許一個你花了很久時間做的東西，沒有人買單嗎？"
+    },
+    {
+      "id": "career_016",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，想放棄，而不批判這個念頭嗎？"
+    },
+    {
+      "id": "career_017",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許市場和機會，有時候跟你的努力沒有關係嗎？"
+    },
+    {
+      "id": "career_018",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，做一個沒有名字的普通人嗎？"
+    },
+    {
+      "id": "career_019",
+      "category": "career",
+      "desire": "control",
+      "question": "你能允許已經失去的那個機會，就這樣過去了嗎？"
+    },
+    {
+      "id": "career_020",
+      "category": "career",
+      "desire": "approval",
+      "question": "你能允許自己，對工作感到厭倦，而不逼自己振作嗎？"
+    },
+    {
+      "id": "health_001",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許自己的身體，現在就是這個狀態嗎？"
+    },
+    {
+      "id": "health_002",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許這種不舒服，就在身體裡待著，不急著趕走它嗎？"
+    },
+    {
+      "id": "health_003",
+      "category": "health",
+      "desire": "safety",
+      "question": "你能允許自己，對身體的某個部分感到害怕嗎？"
+    },
+    {
+      "id": "health_004",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許身體的恢復，比你希望的慢很多嗎？"
+    },
+    {
+      "id": "health_005",
+      "category": "health",
+      "desire": "approval",
+      "question": "你能允許自己的外表，就是現在這個樣子嗎？"
+    },
+    {
+      "id": "health_006",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許睡眠不好這件事，就是現在的現實嗎？"
+    },
+    {
+      "id": "health_007",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許身體有它自己的節奏，而不被你的意志驅動嗎？"
+    },
+    {
+      "id": "health_008",
+      "category": "health",
+      "desire": "approval",
+      "question": "你能允許自己，不喜歡鏡子裡的那個人嗎？"
+    },
+    {
+      "id": "health_009",
+      "category": "health",
+      "desire": "safety",
+      "question": "你能允許某種身體上的不確定，暫時沒有答案嗎？"
+    },
+    {
+      "id": "health_010",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許自己，今天什麼運動都不想做嗎？"
+    },
+    {
+      "id": "health_011",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許疼痛或疲憊，就是此刻真實發生的嗎？"
+    },
+    {
+      "id": "health_012",
+      "category": "health",
+      "desire": "approval",
+      "question": "你能允許自己的體重，不是一個需要解釋的數字嗎？"
+    },
+    {
+      "id": "health_013",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許身體的某種狀態，是你暫時無法改變的嗎？"
+    },
+    {
+      "id": "health_014",
+      "category": "health",
+      "desire": "safety",
+      "question": "你能允許自己，對某個檢查結果感到恐懼嗎？"
+    },
+    {
+      "id": "health_015",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許自己，今天就是沒有精力，不需要找理由嗎？"
+    },
+    {
+      "id": "health_016",
+      "category": "health",
+      "desire": "approval",
+      "question": "你能允許自己的身體，跟你期望中的不一樣嗎？"
+    },
+    {
+      "id": "health_017",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許衰老正在發生，而你無法阻止它嗎？"
+    },
+    {
+      "id": "health_018",
+      "category": "health",
+      "desire": "approval",
+      "question": "你能允許自己，因為身體狀態不好而情緒低落嗎？"
+    },
+    {
+      "id": "health_019",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許健康這件事，有時候不完全掌握在你手裡嗎？"
+    },
+    {
+      "id": "health_020",
+      "category": "health",
+      "desire": "control",
+      "question": "你能允許自己，不知道這種症狀是否會好轉嗎？"
+    },
+    {
+      "id": "self_001",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，有時候就是不夠好嗎？"
+    },
+    {
+      "id": "self_002",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，在某些人眼裡，沒有價值嗎？"
+    },
+    {
+      "id": "self_003",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，不聰明，不特別，不出眾嗎？"
+    },
+    {
+      "id": "self_004",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許別人比你優秀，而你不需要做任何解釋嗎？"
+    },
+    {
+      "id": "self_005",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，渴望被誇獎，而不覺得這很幼稚嗎？"
+    },
+    {
+      "id": "self_006",
+      "category": "self",
+      "desire": "control",
+      "question": "你能允許自己的情緒，有時候完全不受控制嗎？"
+    },
+    {
+      "id": "self_007",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，不是一個積極向上的人嗎？"
+    },
+    {
+      "id": "self_008",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，做過一些讓你後悔的事嗎？"
+    },
+    {
+      "id": "self_009",
+      "category": "self",
+      "desire": "control",
+      "question": "你能允許自己，對某些事情完全沒有自律嗎？"
+    },
+    {
+      "id": "self_010",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，有嫉妒心，有虛榮心，而不審判自己嗎？"
+    },
+    {
+      "id": "self_011",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，不被理解，也不去解釋嗎？"
+    },
+    {
+      "id": "self_012",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，說過一些傷人的話，而不永遠揹負那個罪嗎？"
+    },
+    {
+      "id": "self_013",
+      "category": "self",
+      "desire": "control",
+      "question": "你能允許自己的內心，此刻是混亂的、沒有答案的嗎？"
+    },
+    {
+      "id": "self_014",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，被人討厭，而你不需要去討好回來嗎？"
+    },
+    {
+      "id": "self_015",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，軟弱，而不拼命假裝堅強嗎？"
+    },
+    {
+      "id": "self_016",
+      "category": "self",
+      "desire": "control",
+      "question": "你能允許自己，不成長，就在原地待一段時間嗎？"
+    },
+    {
+      "id": "self_017",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，不是一個好人，也不是一個壞人，只是一個普通人嗎？"
+    },
+    {
+      "id": "self_018",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，有時候很自私，而不對此深感羞恥嗎？"
+    },
+    {
+      "id": "self_019",
+      "category": "self",
+      "desire": "control",
+      "question": "你能允許此刻的自己，就是你目前能做到的最好嗎？"
+    },
+    {
+      "id": "self_020",
+      "category": "self",
+      "desire": "approval",
+      "question": "你能允許自己，不知道自己是誰，也不急著弄明白嗎？"
+    },
+    {
+      "id": "family_001",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許你的原生家庭，就是這個樣子，永遠不會變嗎？"
+    },
+    {
+      "id": "family_002",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，對父母有怨恨，而不批判這種怨恨嗎？"
+    },
+    {
+      "id": "family_003",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許家裡的某個問題，你根本解決不了嗎？"
+    },
+    {
+      "id": "family_004",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，從來沒有被父母真正看見過嗎？"
+    },
+    {
+      "id": "family_005",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許家人之間的誤解，一直存在，沒有化解嗎？"
+    },
+    {
+      "id": "family_006",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，不孝順，不完美，不是一個好孩子嗎？"
+    },
+    {
+      "id": "family_007",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許父母做出一個你無法接受的決定，而你改變不了嗎？"
+    },
+    {
+      "id": "family_008",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，想遠離家人，而不覺得這是背叛嗎？"
+    },
+    {
+      "id": "family_009",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，既愛他們，又因為他們而受傷嗎？"
+    },
+    {
+      "id": "family_010",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許童年的某些事，沒有辦法被彌補嗎？"
+    },
+    {
+      "id": "family_011",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，沒有成為父母期待的那個人嗎？"
+    },
+    {
+      "id": "family_012",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許家庭的模式，在你這一代還沒有完全改變嗎？"
+    },
+    {
+      "id": "family_013",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，不回家，不接電話，而不解釋原因嗎？"
+    },
+    {
+      "id": "family_014",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許父母不瞭解你，而你不再試圖讓他們明白嗎？"
+    },
+    {
+      "id": "family_015",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許家裡的某個人，就是無法被改變嗎？"
+    },
+    {
+      "id": "family_016",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，對家人有憤怒，而不把這憤怒藏起來嗎？"
+    },
+    {
+      "id": "family_017",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許你跟父母的關係，就停留在現在這個距離嗎？"
+    },
+    {
+      "id": "family_018",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，永遠得不到來自家人的那一句道歉嗎？"
+    },
+    {
+      "id": "family_019",
+      "category": "family",
+      "desire": "control",
+      "question": "你能允許原生家庭給你的影響，還沒有完全消化嗎？"
+    },
+    {
+      "id": "family_020",
+      "category": "family",
+      "desire": "approval",
+      "question": "你能允許自己，在家裡是一個外人，也不試圖融入嗎？"
+    }
+  ]
+}

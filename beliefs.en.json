@@ -1,0 +1,894 @@
+{
+  "version": "2.0",
+  "updated": "2026-09-26",
+  "answer_labels": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "release_labels": {
+    "yes": "Allow",
+    "no": "Don't allow"
+  },
+  "categories": {
+    "money": {
+      "name": "Money",
+      "icon": "💰"
+    },
+    "relations": {
+      "name": "Relationships",
+      "icon": "💞"
+    },
+    "career": {
+      "name": "Career",
+      "icon": "💼"
+    },
+    "health": {
+      "name": "Health",
+      "icon": "🏥"
+    },
+    "self": {
+      "name": "Self-Worth",
+      "icon": "🌟"
+    },
+    "family": {
+      "name": "Family of Origin",
+      "icon": "🏠"
+    }
+  },
+  "desires": {
+    "control": {
+      "label": "Wanting control",
+      "cls": "bc"
+    },
+    "approval": {
+      "label": "Wanting approval",
+      "cls": "ba"
+    },
+    "safety": {
+      "label": "Wanting security",
+      "cls": "bs"
+    }
+  },
+  "questions": [
+    {
+      "id": "money_001",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to ask your boss for a raise, do you feel you can't even bring it up because you're afraid of hearing \"no\"?"
+    },
+    {
+      "id": "money_002",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to spend money on yourself, do you feel you're not worth it?"
+    },
+    {
+      "id": "money_003",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When someone owes you money, do you feel you'll just let it go because you can't bring yourself to ask?"
+    },
+    {
+      "id": "money_004",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you set your own price, do you feel you don't dare ask for that number because you don't deserve it?"
+    },
+    {
+      "id": "money_005",
+      "category": "money",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When you want to take a risk and change paths, do you feel you can't afford to lose, so you hold on to what little you have?"
+    },
+    {
+      "id": "money_006",
+      "category": "money",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When unexpected money comes in, do you feel it isn't really yours and you won't be able to keep it?"
+    },
+    {
+      "id": "money_007",
+      "category": "money",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that when you have more money, you panic, as if it shouldn't belong to you?"
+    },
+    {
+      "id": "money_008",
+      "category": "money",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you're generous with everyone except yourself?"
+    },
+    {
+      "id": "money_009",
+      "category": "money",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that when you earn money, you don't feel happy, only afraid it will disappear?"
+    },
+    {
+      "id": "money_010",
+      "category": "money",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you only know how to save, and never dare to think \"I could have more\"?"
+    },
+    {
+      "id": "money_011",
+      "category": "money",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you want to hide whenever money comes up, as if wanting money were shameful?"
+    },
+    {
+      "id": "money_012",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that someone with a background like yours can only go so far in life?"
+    },
+    {
+      "id": "money_013",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that even if money fell from the sky, you couldn't hold on to it?"
+    },
+    {
+      "id": "money_014",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you're destined to live paycheck to paycheck, and abundance is someone else's fate?"
+    },
+    {
+      "id": "money_015",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe people who make money are born with something you don't have?"
+    },
+    {
+      "id": "money_016",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you don't deserve an easy, abundant life?"
+    },
+    {
+      "id": "money_017",
+      "category": "money",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "Do you believe you simply don't have the kind of luck where things suddenly get better, and good things never come your way?"
+    },
+    {
+      "id": "money_018",
+      "category": "money",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that if you really became wealthy, someone or something you love would leave you?"
+    },
+    {
+      "id": "money_019",
+      "category": "money",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe the only way you'll ever earn money is by working yourself to the bone, and ease and abundance are for other people?"
+    },
+    {
+      "id": "money_020",
+      "category": "money",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "Do you believe that having a little more means taking from someone else, and you have no right to it?"
+    },
+    {
+      "id": "relations_001",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to say \"no,\" do you feel that if you refuse, they won't want you anymore?"
+    },
+    {
+      "id": "relations_002",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When someone hasn't replied in a long time, do you feel you must have done something wrong and they're angry with you?"
+    },
+    {
+      "id": "relations_003",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to speak from the heart, do you feel the real you will scare people away?"
+    },
+    {
+      "id": "relations_004",
+      "category": "relations",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When you have a conflict, do you feel you have to give in first, or they'll leave?"
+    },
+    {
+      "id": "relations_005",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you need help, do you feel that asking makes you less than others?"
+    },
+    {
+      "id": "relations_006",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When someone is cold to you, do you feel it's because you're not good enough to keep their warmth?"
+    },
+    {
+      "id": "relations_007",
+      "category": "relations",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you keep giving because you're afraid that if you stop, they'll realize they don't need you?"
+    },
+    {
+      "id": "relations_008",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you never let anyone see you fall apart, for fear of being rejected?"
+    },
+    {
+      "id": "relations_009",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you're always reading other people's moods and making yourself small?"
+    },
+    {
+      "id": "relations_010",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you'd rather suffer yourself than let the other person feel even slightly upset?"
+    },
+    {
+      "id": "relations_011",
+      "category": "relations",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that when someone turns cold, you fall apart and can't do anything?"
+    },
+    {
+      "id": "relations_012",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you have to keep being useful, or people won't stay?"
+    },
+    {
+      "id": "relations_013",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe no one could love the real you, only the version you pretend to be?"
+    },
+    {
+      "id": "relations_014",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that in every relationship, you're the one who gives more and gets hurt more?"
+    },
+    {
+      "id": "relations_015",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you don't deserve unconditional love, that there has to be a reason to love you?"
+    },
+    {
+      "id": "relations_016",
+      "category": "relations",
+      "desire": "control",
+      "layer": "identity",
+      "question": "Do you believe that if you don't hold on tight, everyone around you will leave one by one?"
+    },
+    {
+      "id": "relations_017",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that even the best relationships fade in the end, and you can't keep them?"
+    },
+    {
+      "id": "relations_018",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that if you give your heart, sooner or later it will be badly betrayed?"
+    },
+    {
+      "id": "relations_019",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that in the end, relationships are all about self-interest, not real care?"
+    },
+    {
+      "id": "relations_020",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that the more you love someone, the more deeply they'll hurt you?"
+    },
+    {
+      "id": "career_001",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When your manager asks to talk, do you feel \"that's it, I must have messed something up\"?"
+    },
+    {
+      "id": "career_002",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to speak up, do you feel your ideas aren't worth mentioning and you'll embarrass yourself?"
+    },
+    {
+      "id": "career_003",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you're praised, do you feel they're just being polite, and if they really saw you, they wouldn't say that?"
+    },
+    {
+      "id": "career_004",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When a coworker asks for help, do you feel you can't refuse, for fear they'll hold it against you?"
+    },
+    {
+      "id": "career_005",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When an opportunity comes, do you feel you're not qualified yet, and should wait until you're better?"
+    },
+    {
+      "id": "career_006",
+      "category": "career",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When you want to rest, do you feel that if you stop, someone will catch up and replace you?"
+    },
+    {
+      "id": "career_007",
+      "category": "career",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you never truly relax, always feeling disaster is a moment away?"
+    },
+    {
+      "id": "career_008",
+      "category": "career",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that when something goes wrong, you blame yourself first, even when it isn't your fault?"
+    },
+    {
+      "id": "career_009",
+      "category": "career",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you keep comparing yourself to others and end up feeling worthless?"
+    },
+    {
+      "id": "career_010",
+      "category": "career",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you'd rather push until you collapse than ask for help, for fear of looking useless?"
+    },
+    {
+      "id": "career_011",
+      "category": "career",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you always focus on what you did wrong and never see what you did right?"
+    },
+    {
+      "id": "career_012",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you got where you are by luck, and sooner or later you'll be knocked back down?"
+    },
+    {
+      "id": "career_013",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that one day everyone will find out you're a fraud?"
+    },
+    {
+      "id": "career_014",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you were born ordinary and will never do anything great?"
+    },
+    {
+      "id": "career_015",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you have to work yourself to exhaustion just to barely deserve your position?"
+    },
+    {
+      "id": "career_016",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that if any part of you is imperfect, your whole self is rejected?"
+    },
+    {
+      "id": "career_017",
+      "category": "career",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that everyone who succeeds has sacrificed their health or their family?"
+    },
+    {
+      "id": "career_018",
+      "category": "career",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that in this world, if you don't push yourself to the limit, you'll be left behind?"
+    },
+    {
+      "id": "career_019",
+      "category": "career",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe there are only a few good opportunities, and if someone else takes them, there's nothing left for you?"
+    },
+    {
+      "id": "career_020",
+      "category": "career",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "Do you believe the higher you climb, the harder you fall, so you don't dare go higher?"
+    },
+    {
+      "id": "health_001",
+      "category": "health",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When something small goes wrong with your body, do you feel it's because you're not disciplined enough, and you deserve it?"
+    },
+    {
+      "id": "health_002",
+      "category": "health",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you look in the mirror, do you feel that the way you look doesn't deserve love?"
+    },
+    {
+      "id": "health_003",
+      "category": "health",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When someone says you've gained weight or aged, do you feel that comment pins you in place and ruins your whole day?"
+    },
+    {
+      "id": "health_004",
+      "category": "health",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to rest, do you feel that lying down makes you worthless?"
+    },
+    {
+      "id": "health_005",
+      "category": "health",
+      "desire": "safety",
+      "layer": "scene",
+      "question": "When you feel unwell, do you feel \"oh no, what if it's something serious\"?"
+    },
+    {
+      "id": "health_006",
+      "category": "health",
+      "desire": "safety",
+      "layer": "scene",
+      "question": "When you think about getting checked, do you feel you don't dare go, for fear of a result you couldn't handle?"
+    },
+    {
+      "id": "health_007",
+      "category": "health",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you can't truly relax, feeling your body will betray you the moment you let go?"
+    },
+    {
+      "id": "health_008",
+      "category": "health",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that when you eat a little more, you start blaming yourself as if you'd done something terrible?"
+    },
+    {
+      "id": "health_009",
+      "category": "health",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that in the mirror you always see your flaws first, and have never felt good-looking?"
+    },
+    {
+      "id": "health_010",
+      "category": "health",
+      "desire": "safety",
+      "layer": "pattern",
+      "question": "Do you notice that you push through instead of seeing a doctor, as if it isn't an illness until it's diagnosed?"
+    },
+    {
+      "id": "health_011",
+      "category": "health",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that the way you talk to your body is as harsh as cursing an enemy?"
+    },
+    {
+      "id": "health_012",
+      "category": "health",
+      "desire": "safety",
+      "layer": "identity",
+      "question": "Do you believe your body is weak by nature and bound to have problems?"
+    },
+    {
+      "id": "health_013",
+      "category": "health",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you have to be thin and attractive to deserve the life you want?"
+    },
+    {
+      "id": "health_014",
+      "category": "health",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you only have value when you look full of energy?"
+    },
+    {
+      "id": "health_015",
+      "category": "health",
+      "desire": "control",
+      "layer": "identity",
+      "question": "Do you believe your body is for pushing hard, not for being treated kindly?"
+    },
+    {
+      "id": "health_016",
+      "category": "health",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that once you're old and no longer attractive, no one will want you?"
+    },
+    {
+      "id": "health_017",
+      "category": "health",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "Do you believe that getting old means nothing but decline and being unwanted?"
+    },
+    {
+      "id": "health_018",
+      "category": "health",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe health only comes from strict self-control, and the moment you let go, it's over?"
+    },
+    {
+      "id": "health_019",
+      "category": "health",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe only healthy people deserve success, and in your condition you'll never get far?"
+    },
+    {
+      "id": "health_020",
+      "category": "health",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "Do you believe death could come at any moment and take everything you care about?"
+    },
+    {
+      "id": "self_001",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When someone reaches out to you, do you feel they must want something, because no one would be nice to you for no reason?"
+    },
+    {
+      "id": "self_002",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to do something for yourself, do you feel that putting yourself first is selfish?"
+    },
+    {
+      "id": "self_003",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you're praised, do you feel they don't really know you, and wouldn't praise you if they knew the truth?"
+    },
+    {
+      "id": "self_004",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to share a different opinion, do you feel that people will dislike you the moment you speak?"
+    },
+    {
+      "id": "self_005",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you do something that makes you happy, do you feel you don't deserve joy and are wasting time?"
+    },
+    {
+      "id": "self_006",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you need someone, do you feel your needs are a burden and better left unsaid?"
+    },
+    {
+      "id": "self_007",
+      "category": "self",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you have to keep being useful and productive to feel you have the right to exist?"
+    },
+    {
+      "id": "self_008",
+      "category": "self",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you can't stop, because the moment you do, you feel intense guilt?"
+    },
+    {
+      "id": "self_009",
+      "category": "self",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that after ten compliments and one criticism, you only remember the criticism?"
+    },
+    {
+      "id": "self_010",
+      "category": "self",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you keep replaying things you said wrong and blaming yourself for a long time?"
+    },
+    {
+      "id": "self_011",
+      "category": "self",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you always put others first and yourself last, if at all?"
+    },
+    {
+      "id": "self_012",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that when you're not useful, you don't deserve love?"
+    },
+    {
+      "id": "self_013",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe the real you can't be seen, and you have to keep playing a better person?"
+    },
+    {
+      "id": "self_014",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe your very existence is a burden to others?"
+    },
+    {
+      "id": "self_015",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you have to be better than others to barely have the right to live?"
+    },
+    {
+      "id": "self_016",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you were born missing something, destined to be ordinary and unseen?"
+    },
+    {
+      "id": "self_017",
+      "category": "self",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "Do you believe that in this world, only useful people are loved and kept around?"
+    },
+    {
+      "id": "self_018",
+      "category": "self",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that if you make one big mistake, you're completely finished as a person?"
+    },
+    {
+      "id": "self_019",
+      "category": "self",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that if you don't keep improving, everyone will leave you behind?"
+    },
+    {
+      "id": "self_020",
+      "category": "self",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "Do you believe your worth has to be earned by constantly proving yourself, without a moment's rest?"
+    },
+    {
+      "id": "family_001",
+      "category": "family",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When you want to say no to your parents, do you feel that refusing makes you an ungrateful, disloyal child?"
+    },
+    {
+      "id": "family_002",
+      "category": "family",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When your parents are disappointed in you, do you feel it's because you're not good enough?"
+    },
+    {
+      "id": "family_003",
+      "category": "family",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "When your parents compare you to others, do you feel their words are like a needle that goes in and never comes out?"
+    },
+    {
+      "id": "family_004",
+      "category": "family",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When you want to be honest with your parents, do you feel there's no point, because they'll never understand you?"
+    },
+    {
+      "id": "family_005",
+      "category": "family",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When your parents call, do you feel you need to take a deep breath before you have the strength to answer?"
+    },
+    {
+      "id": "family_006",
+      "category": "family",
+      "desire": "control",
+      "layer": "scene",
+      "question": "When there's conflict at home, do you feel you have to do something, or the family will fall apart?"
+    },
+    {
+      "id": "family_007",
+      "category": "family",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that your whole life you've been trying just to get one approving look from your parents?"
+    },
+    {
+      "id": "family_008",
+      "category": "family",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that one sentence from your parents can instantly turn you back into that helpless child?"
+    },
+    {
+      "id": "family_009",
+      "category": "family",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "Do you notice that you were so well-behaved as a child it was heartbreaking, because you didn't dare be a burden?"
+    },
+    {
+      "id": "family_010",
+      "category": "family",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that in your close relationships, you're becoming the parent you least wanted to become?"
+    },
+    {
+      "id": "family_011",
+      "category": "family",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "Do you notice that you've been holding in things you want to say to your parents, things you may never say?"
+    },
+    {
+      "id": "family_012",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe that in your family, your feelings have never mattered?"
+    },
+    {
+      "id": "family_013",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you have to be strong and independent because no one will really catch you?"
+    },
+    {
+      "id": "family_014",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe your parents' love is conditional, something you have to earn?"
+    },
+    {
+      "id": "family_015",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "Do you believe you were born to be the one who isn't favored?"
+    },
+    {
+      "id": "family_016",
+      "category": "family",
+      "desire": "control",
+      "layer": "identity",
+      "question": "Do you believe you'll live your whole life inside your parents' expectations, with no way out?"
+    },
+    {
+      "id": "family_017",
+      "category": "family",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "Do you believe that no matter what you do, you can never truly satisfy your parents?"
+    },
+    {
+      "id": "family_018",
+      "category": "family",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe what your family of origin carved into you can never change?"
+    },
+    {
+      "id": "family_019",
+      "category": "family",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe you're destined to repeat your parents' fate, with no way out of the cycle?"
+    },
+    {
+      "id": "family_020",
+      "category": "family",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "Do you believe that in families, hurt is done in the name of love and can never be settled?"
+    }
+  ]
+}
