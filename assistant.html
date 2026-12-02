@@ -4,7 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title>释放助手 · Freed</title>
+<title data-i18n="asst.pageTitle">释放助手 · Freed</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap">
 <style>
@@ -138,6 +142,10 @@ body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',ser
 .asst-result.show { display: flex; }
 .asst-desire-badges { display: flex; gap: 8px; flex-wrap: wrap; }
 .asst-badge { padding: 6px 14px; border-radius: 99px; font-size: 0.85rem; font-family: 'Noto Serif SC', serif; }
+/* 每条分析的类型标签用同样的彩色胶囊，凭颜色就能认出是哪种想要 */
+.asst-point-badge.bc { background: rgba(255,192,210,0.55); color: #7a1030; border: 1.5px solid rgba(192,51,82,0.3); }
+.asst-point-badge.ba { background: rgba(153,251,200,0.45); color: #0a4a28; border: 1.5px solid rgba(24,134,73,0.3); }
+.asst-point-badge.bs { background: rgba(161,202,255,0.45); color: #0a2860; border: 1.5px solid rgba(43,74,219,0.3); }
 .asst-badge.bc { background: rgba(255,192,210,0.55); color: #7a1030; border: 1.5px solid rgba(192,51,82,0.3); }
 .asst-badge.ba { background: rgba(153,251,200,0.45); color: #0a4a28; border: 1.5px solid rgba(24,134,73,0.3); }
 .asst-badge.bs { background: rgba(161,202,255,0.45); color: #0a2860; border: 1.5px solid rgba(43,74,219,0.3); }
@@ -186,9 +194,38 @@ body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',ser
 }
 .back-btn:hover { background: rgba(255,255,255,0.68); }
 .back-btn:active { transform: scale(0.96); }
-</style></head>
+/* 网站版返回胶囊 */
+.back-btn {
+  position: fixed;
+  top: max(22px, calc(env(safe-area-inset-top, 0px) + 8px));
+  left: 16px;
+  z-index: 100;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(3,80,140,0.85);
+  font-size: 0.82rem;
+  font-family: 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 12px rgba(0,60,120,0.12);
+  user-select: none;
+  transition: background 0.2s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.68); }
+.back-btn:active { transform: scale(0.96); }
+html[lang="zh-TW"] .back-btn { font-family: 'Noto Sans TC', sans-serif; }
+html[lang="en"] .back-btn { font-family: 'Quicksand', sans-serif; font-weight: 500; }
+</style><link rel="stylesheet" href="en-fonts.css">
+</head>
 <body>
-
+<!-- 网站版：返回胶囊（id 沿用 nav-orb-btn，原来隐藏/显示 F 球的代码直接作用在它上面） -->
+<button class="back-btn" id="nav-orb-btn" onclick="window.location.href='web.html?nav=main'" data-i18n="common.back">返回</button>
 
 <script>
 (function() {
@@ -324,50 +361,47 @@ draw();
 
 <div id="asst-layer">
 
-  <!-- 上：卡点释放 -->
+  <!-- 2026-12-02：所有语言一样，两列两行 -->
   <div class="asst-orb-wrap" id="wrap-blockpoint"
        style="--bob-dur:3.4s;--bob-delay:0.0s;left:30%;top:38%;"
        onclick="openBlockPoint()">
-    <div class="asst-orb-name">卡点<br>释放</div>
+    <div class="asst-orb-name" data-i18n-html="asst.orbBlockpoint">卡点<br>释放</div>
   </div>
 
-  <!-- 中：限制性信念释放 -->
   <div class="asst-orb-wrap" id="wrap-beliefs"
        style="--bob-dur:3.9s;--bob-delay:0.5s;left:70%;top:38%;"
        onclick="openBeliefs()">
-    <div class="asst-orb-name">限制性信念<br>释放</div>
+    <div class="asst-orb-name" data-i18n-html="asst.orbBeliefs">限制性信念<br>释放</div>
   </div>
 
-  <!-- 下：自我允许释放 -->
   <div class="asst-orb-wrap" id="wrap-allowance"
        style="--bob-dur:3.6s;--bob-delay:1.0s;left:30%;top:60%;"
        onclick="openAllowance()">
-    <div class="asst-orb-name">自我允许<br>释放</div>
+    <div class="asst-orb-name" data-i18n-html="asst.orbAllowance">自我允许<br>释放</div>
   </div>
 
-  <!-- 最下：步骤释放 -->
-  <div class="asst-orb-wrap" id="wrap-steps"
-       style="--bob-dur:3.8s;--bob-delay:1.4s;left:70%;top:60%;"
-       onclick="openSteps()">
-    <div class="asst-orb-name">步骤<br>释放</div>
+  <div class="asst-orb-wrap" id="wrap-steps" data-href="steps.html"
+       style="--bob-dur:3.6s;--bob-delay:0.8s;left:70%;top:60%;"
+       onclick="openSpecial(this)">
+    <div class="asst-orb-name" data-i18n-html="home.tool.steps">步骤<br>释放</div>
   </div>
 
 </div>
 
 <!-- 卡点释放展开面板 -->
 <div id="panel-blockpoint">
-  <div class="panel-back" onclick="closeBlockPoint()">返回</div>
+  <div class="panel-back" onclick="closeBlockPoint()" data-i18n="common.back">返回</div>
   <div style="max-width:480px;margin:0 auto 10px;width:100%;text-align:center;">
-    <span style="font-size:1.05rem;letter-spacing:0.18em;color:rgba(3,80,140,0.85);font-family:'Noto Serif SC',serif;">🫧 卡点释放</span>
+    <span style="font-size:1.05rem;letter-spacing:0.18em;color:rgba(3,80,140,0.85);font-family:'Noto Serif SC',serif;" data-i18n="asst.bpTitle">🫧 卡点释放</span>
   </div>
   <div class="panel-inner">
-    <p class="asst-subtitle">写下你对一件事的感受、担忧或执着，释放助手会帮你看见背后的欲望模式。</p>
-    <textarea class="asst-textarea" id="asstInput" maxlength="500" placeholder="例：我每天都在想她什么时候才能回我消息，吃不下饭睡不着觉……"></textarea>
+    <p class="asst-subtitle" data-i18n="asst.bpSubtitle">写下你对一件事的感受、担忧或执着，释放助手会帮你看见背后的欲望模式。</p>
+    <textarea class="asst-textarea" id="asstInput" maxlength="500" placeholder="例：我每天都在想她什么时候才能回我消息，吃不下饭睡不着觉……" data-i18n-placeholder="asst.bpPlaceholder"></textarea>
     <div style="text-align:right;font-size:0.72rem;color:rgba(100,130,170,0.6);margin-top:4px;font-family:'Noto Sans SC',sans-serif;" id="asstCharCount">0 / 500</div>
-    <button class="asst-submit" id="asstSubmit" onclick="runAssistant()">✨ 分析</button>
+    <button class="asst-submit" id="asstSubmit" onclick="runAssistant()" data-i18n="asst.analyze">✨ 分析</button>
     <div class="asst-loading" id="asstLoading">
       <span class="asst-dot"></span><span class="asst-dot"></span><span class="asst-dot"></span>
-      <span style="font-size:0.85rem;">正在洞察…</span>
+      <span style="font-size:0.85rem;" data-i18n="asst.analyzing">正在洞察…</span>
     </div>
     <div class="asst-result" id="asstResult"></div>
   </div>
@@ -384,12 +418,12 @@ draw();
 </div>
 
 <script src="paywall-web.js"></script>
-<script src="nav-orb.js"></script>
 <script>
+const T = I18N.t;
 const DESIRE_INFO = {
-  control:{label:'想要控制',cls:'bc'},
-  approval:{label:'想要被认同',cls:'ba'},
-  safety:{label:'想要安全',cls:'bs'}
+  control:{label:T('eds.desire.control'),cls:'bc'},
+  approval:{label:T('eds.desire.approval'),cls:'ba'},
+  safety:{label:T('eds.desire.security'),cls:'bs'}
 };
 let asstPoints = [];
 
@@ -398,6 +432,9 @@ const ASST_GLOWS = {
   'wrap-blockpoint': 'rgba(100,200,120,0.36)',   // 嫩绿 — 卡点释放
   'wrap-beliefs':    'rgba(170,140,210,0.34)',    // 薰衣草紫 — 限制性信念释放
   'wrap-allowance':  'rgba(230,155,100,0.34)',    // 淡橘 — 自我允许释放
+  'wrap-financial':  'rgba(225,195,80,0.34)',     // 金 — 财富释放
+  'wrap-relationship':'rgba(255,130,155,0.34)',   // 玫瑰 — 人际关系释放
+  'wrap-body':       'rgba(40,180,190,0.34)',     // 青 — 身体健康释放
   'wrap-steps':      'rgba(90,185,215,0.34)',     // 湖蓝 — 步骤释放
 };
 
@@ -424,14 +461,17 @@ function setAsstBubbleColors() {
 
 window.addEventListener('DOMContentLoaded', function() {
   setAsstBubbleColors();
-  document.querySelectorAll('.asst-orb-wrap').forEach((wrap, i) => {
-    setTimeout(() => wrap.classList.add('visible'), 150 + i * 120);
-  });
-  // 从欲望释放页面返回时，自动重新打开卡点释放输入面板
+  // 从欲望释放页面返回时，直接隐藏三球容器并打开卡点释放面板，
+  // 不触发小球的渐入动画，避免 App 内加载较慢时出现"闪现三球"的现象。
   var params = new URLSearchParams(window.location.search);
   if (params.get('openBlockPoint') === '1') {
     history.replaceState(null, '', window.location.pathname);
-    setTimeout(openBlockPoint, 300);
+    document.getElementById('asst-layer').style.display = 'none';
+    openBlockPoint();
+  } else {
+    document.querySelectorAll('.asst-orb-wrap').forEach((wrap, i) => {
+      setTimeout(() => wrap.classList.add('visible'), 150 + i * 120);
+    });
   }
 });
 
@@ -462,8 +502,6 @@ function openBeliefs() {
     document.getElementById('panel-beliefs').classList.add('open');
     var orb = document.getElementById('nav-orb-btn');
     if (orb) orb.style.display = 'none';
-    var webBack = document.getElementById('webBackBtn');
-    if (webBack) webBack.style.display = 'none';
   });
 }
 function closeBeliefs() {
@@ -471,8 +509,6 @@ function closeBeliefs() {
   document.getElementById('asst-layer').style.display = 'block';
   var orb = document.getElementById('nav-orb-btn');
   if (orb) orb.style.display = '';
-  var webBack = document.getElementById('webBackBtn');
-  if (webBack) webBack.style.display = '';
 }
 function openAllowance() {
   requirePremium(function() {
@@ -482,13 +518,6 @@ function openAllowance() {
     document.getElementById('panel-allowance').classList.add('open');
     var orb = document.getElementById('nav-orb-btn');
     if (orb) orb.style.display = 'none';
-    var webBack = document.getElementById('webBackBtn');
-    if (webBack) webBack.style.display = 'none';
-  });
-}
-function openSteps() {
-  requirePremium(function() {
-    window.location.href = 'steps.html';
   });
 }
 function closeAllowance() {
@@ -496,8 +525,13 @@ function closeAllowance() {
   document.getElementById('asst-layer').style.display = 'block';
   var orb = document.getElementById('nav-orb-btn');
   if (orb) orb.style.display = '';
-  var webBack = document.getElementById('webBackBtn');
-  if (webBack) webBack.style.display = '';
+}
+
+// 步骤释放：会员专属，整页跳转
+function openSpecial(el) {
+  requirePremium(function() {
+    window.location.href = el.dataset.href;
+  }, { navigating: true });
 }
 
 // ── Toast ──
@@ -516,12 +550,13 @@ function showToast(msg) {
 }
 
 function startReleaseQueue() {
-  if (!asstPoints.length) { showToast('没有可释放的结果'); return; }
+  if (!asstPoints.length) { showToast(T('asst.noResults')); return; }
   sessionStorage.setItem('asstReleaseQueue', JSON.stringify(asstPoints));
   window.location.href = 'desire.html';
 }
 
 // ── 深度分析 ──
+// 分析规则用中文写给 AI；最后一行按用户语言告诉 AI 用什么语言输出（简体版这一行为空）
 function getSystemPrompt() {
   return '你是一位深度心理洞察师，精通圣多纳释放法（Sedona Method）。\n\n'
     + '三种核心欲望：\n'
@@ -533,7 +568,8 @@ function getSystemPrompt() {
     + '输出原则：洞察点数量必须随用户输入的字数和信息密度增长，不要设上限。参考：50字以内的简单表达给2-3个精准洞察；100-200字、涉及多个事件或情绪的表达，给5-8个洞察点，确保每一件被提到的事、每一种情绪都至少对应一个洞察，不要遗漏；200字以上、内容层次丰富的表达，可以给到8-12个甚至更多，把用户写下的每一层担忧、每一句自我评判都看见、都回应到。内容越具体越丰富，洞察就应该越多，宁可多覆盖也不要因为怕啰嗦而省略。但同时不要为了凑数量而对同一句话重复解读或牵强附会。每条 quote 不超过 20 字，每条 reason 50-80 字。\n\n'
     + '严格用以下JSON格式回复，不要任何其他内容：\n'
     + '{"points":[{"quote":"短句不超过20字","desire":"control或approval或safety","reason":"深度洞察50-80字"}]}\n\n'
-    + '重要格式要求：quote 和 reason 字段的内容中，只允许出现汉字、数字、英文字母、逗号"，"和句号"。"，禁止出现任何其他标点符号或特殊字符，包括但不限于：中英文引号（"" "" 半角单引号）、书名号《》、分号、冒号、问号、感叹号、破折号、括号、省略号、反斜杠。即使原文或想强调的词是英文单词，也不要给它加任何引号或标记，直接把词写出来即可。这是为了保证JSON格式始终合法。';
+    + '重要格式要求：quote 和 reason 字段的内容中，只允许出现汉字、数字、英文字母、逗号"，"和句号"。"，禁止出现任何其他标点符号或特殊字符，包括但不限于：中英文引号（"" "" 半角单引号）、书名号《》、分号、冒号、问号、感叹号、破折号、括号、省略号、反斜杠。即使原文或想强调的词是英文单词，也不要给它加任何引号或标记，直接把词写出来即可。这是为了保证JSON格式始终合法。'
+    + T('asst.aiLanguage');
 }
 
 function escapeHtml(s) {
@@ -542,7 +578,7 @@ function escapeHtml(s) {
 
 async function runAssistant() {
   const text = document.getElementById('asstInput').value.trim();
-  if (!text) { showToast('请先写下你的感受'); return; }
+  if (!text) { showToast(T('asst.emptyInput')); return; }
   const loadingEl = document.getElementById('asstLoading');
   const resultEl  = document.getElementById('asstResult');
   loadingEl.style.display = 'flex';
@@ -572,7 +608,7 @@ async function runAssistant() {
       } catch(err) { lastErr = err; }
       if (attempt < 2) await new Promise(r => setTimeout(r, (attempt+1)*1000));
     }
-    if (!res || !res.ok) throw lastErr || new Error('网络请求失败，请稍后再试');
+    if (!res || !res.ok) throw lastErr || new Error(T('asst.networkError'));
     const data = await res.json();
     if (data.error) throw new Error(data.error.message);
     const raw = data.choices?.[0]?.message?.content || '';
@@ -608,8 +644,8 @@ async function runAssistant() {
     asstPoints = rawPoints.map(p => {
       let desire = String(p.desire||p.type||p.category||'').toLowerCase().trim();
       if (desire.includes('control')||desire.includes('控制')) desire='control';
-      else if (desire.includes('approval')||desire.includes('认同')||desire.includes('被爱')) desire='approval';
-      else if (desire.includes('safety')||desire.includes('安全')) desire='safety';
+      else if (desire.includes('approval')||desire.includes('认同')||desire.includes('認同')||desire.includes('認可')||desire.includes('被爱')||desire.includes('被愛')) desire='approval';
+      else if (desire.includes('safety')||desire.includes('security')||desire.includes('安全')) desire='safety';
       else if (desire === 'control' || desire === 'approval' || desire === 'safety') {}
       return { desire, quote:p.quote||p.text||p.phrase||'', reason:p.reason||p.explanation||p.analysis||'' };
     }).filter(p => DESIRE_INFO[p.desire]);
@@ -621,19 +657,14 @@ async function runAssistant() {
         return { desire, quote:p.quote||p.text||'', reason:p.reason||p.explanation||'' };
       }).filter(p => p.quote);
     }
-    if (!asstPoints.length) throw new Error('AI 返回格式异常（解析错误：' + (parseErrorMsg || '未知') + '）。原始内容：' + raw);
-    resultEl.innerHTML = '<div class="asst-desire-badges" id="asstBadges"></div>'
-      + '<div class="asst-analysis" id="asstAnalysis"></div>'
-      + '<button class="asst-go-btn" onclick="startReleaseQueue()">🫧 去释放这些想要</button>';
-    const seenBadge = new Set();
-    document.getElementById('asstBadges').innerHTML = asstPoints
-      .filter(p => !seenBadge.has(p.desire) && seenBadge.add(p.desire))
-      .map(p => `<span class="asst-badge ${DESIRE_INFO[p.desire].cls}">${DESIRE_INFO[p.desire].label}</span>`).join('');
+    if (!asstPoints.length) throw new Error(T('asst.formatError', { detail: parseErrorMsg || '?' }) + raw);
+    resultEl.innerHTML = '<div class="asst-analysis" id="asstAnalysis"></div>'
+      + '<button class="asst-go-btn" onclick="startReleaseQueue()">' + T('asst.goRelease') + '</button>';
     document.getElementById('asstAnalysis').innerHTML = asstPoints.map(p => `
       <div class="asst-point">
         <span class="asst-point-badge ${DESIRE_INFO[p.desire].cls}">${DESIRE_INFO[p.desire].label}</span>
         <div class="asst-point-body">
-          <span class="asst-point-quote">「${escapeHtml(p.quote)}」</span>
+          <span class="asst-point-quote">${T('asst.quote', { q: escapeHtml(p.quote) })}</span>
           <span class="asst-point-reason">${escapeHtml(p.reason)}</span>
         </div>
       </div>`).join('');
@@ -641,7 +672,7 @@ async function runAssistant() {
   } catch(e) {
     const msg = (e&&e.message)?e.message:String(e);
     showToast('❌ ' + msg.slice(0,80));
-    resultEl.innerHTML = `<div style="padding:12px;color:#c04040;font-size:0.78rem;line-height:1.6;font-family:monospace;word-break:break-all;">错误：${msg}</div>`;
+    resultEl.innerHTML = `<div style="padding:12px;color:#c04040;font-size:0.78rem;line-height:1.6;font-family:monospace;word-break:break-all;">${T('asst.errorPrefix')}${escapeHtml(msg)}</div>`;
     resultEl.classList.add('show');
     console.error('Assistant error:', e);
   } finally {

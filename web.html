@@ -1,12 +1,19 @@
-<!-- index v9 - direct localStorage read -->
+<!-- index v10 - fonts replaced by SVG, i18n -->
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-<script src="supabase-client.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>Freed</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
 <style>
+/* 字体：繁体版换成 TC 字体 */
+:root { --font-serif: 'Noto Serif SC', serif; --font-sans: 'Noto Sans SC', sans-serif; }
+html[lang="zh-TW"] { --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif; }
+
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:100%; height:100%; overflow:hidden; }
 canvas { position:fixed; inset:0; display:block; }
@@ -17,8 +24,6 @@ canvas { position:fixed; inset:0; display:block; }
   display:flex; justify-content:center;
   z-index:10; pointer-events:none;
 }
-
-
 
 
 
@@ -53,11 +58,13 @@ canvas { position:fixed; inset:0; display:block; }
     0 6px 40px rgba(80,160,220,0.20);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  animation: heroBob 3.8s ease-in-out infinite;
+  /* 用 transform 浮动（不触发重新排版），Freed 字样跟着球一起顺滑地漂，不会一顿一顿地跳 */
+  animation: heroBob 5.2s ease-in-out infinite;
+  will-change: transform;
 }
 @keyframes heroBob {
-  0%,100% { margin-top:0px; }
-  50%      { margin-top:-10px; }
+  0%,100% { transform:translate(-50%,-50%); }
+  50%      { transform:translate(-50%,calc(-50% - 10px)); }
 }
 #hero-bubble .text-wrap {
   display:flex; flex-direction:column; align-items:center; gap:min(0.5vw,0.5vh);
@@ -94,6 +101,9 @@ canvas { position:fixed; inset:0; display:block; }
   animation-fill-mode: both;
 }
 .nav-bubble:active { transform:translate(-50%,-50%) scale(0.92); }
+/* 英文字长，气泡里字号稍小、字距收紧 */
+html[lang="en"] .nav-bubble { letter-spacing:0.02em; }
+html[lang="en"] #nav-tools .nav-bubble { font-size:0.54rem !important; }
 
 @keyframes navBob {
   0%,100% { margin-top: 0px; }
@@ -115,7 +125,7 @@ canvas { position:fixed; inset:0; display:block; }
   border-radius: 50%;
   border: none;
   cursor: pointer;
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--font-serif);
   font-size: 0.95rem;
   font-weight: 500;
   color: rgba(235, 250, 255, 0.98);
@@ -174,7 +184,7 @@ canvas { position:fixed; inset:0; display:block; }
   padding: 8px 14px;
   border: none;
   background: transparent;
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--font-serif);
   font-size: 0.78rem;
   color: #2a5080;
   cursor: pointer;
@@ -182,6 +192,23 @@ canvas { position:fixed; inset:0; display:block; }
   text-align: left;
 }
 #auth-menu button:active { background: rgba(74,159,212,0.15); }
+
+/* 语言选项（登出菜单 + 登录弹窗） */
+#auth-menu .menu-divider { height: 1px; margin: 4px 8px; background: rgba(42,80,128,0.12); }
+#auth-menu .menu-label {
+  padding: 4px 14px 2px; font-family: var(--font-sans);
+  font-size: 0.66rem; color: #7a9ab0; letter-spacing: 0.04em;
+}
+#auth-menu button.lang-opt.current { color: #2a7abf; font-weight: 600; }
+.auth-lang-row {
+  display: flex; justify-content: center; gap: 6px; margin-top: 14px; flex-wrap: wrap;
+}
+.auth-lang-row button {
+  border: none; background: transparent; cursor: pointer;
+  font-family: var(--font-sans); font-size: 0.72rem;
+  color: rgba(42,80,128,0.6); padding: 4px 8px; border-radius: 999px;
+}
+.auth-lang-row button.current { color: #2a7abf; background: rgba(74,159,212,0.12); }
 
 /* 登录/注册弹窗遮罩 */
 #auth-overlay {
@@ -241,7 +268,7 @@ canvas { position:fixed; inset:0; display:block; }
 
 .auth-title {
   text-align: center;
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 400;
   color: #0e3560;
@@ -250,7 +277,7 @@ canvas { position:fixed; inset:0; display:block; }
 }
 .auth-subtitle {
   text-align: center;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   color: rgba(20, 60, 110, 0.62);
   margin-bottom: 22px;
@@ -271,7 +298,7 @@ canvas { position:fixed; inset:0; display:block; }
   padding: 8px 0;
   border: none;
   background: transparent;
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--font-serif);
   font-size: 0.78rem;
   color: rgba(20, 60, 110, 0.65);
   cursor: pointer;
@@ -292,7 +319,7 @@ canvas { position:fixed; inset:0; display:block; }
   border: 1.5px solid rgba(120,170,220,0.40);
   border-radius: 12px;
   background: rgba(255,255,255,0.75);
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   color: #0e2840;
   outline: none;
@@ -313,7 +340,7 @@ canvas { position:fixed; inset:0; display:block; }
   border-radius: 14px;
   background: linear-gradient(135deg, #4a9fd4, #2a7abf);
   color: #fff;
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--font-serif);
   font-size: 0.92rem;
   letter-spacing: 0.1em;
   cursor: pointer;
@@ -328,7 +355,7 @@ canvas { position:fixed; inset:0; display:block; }
   margin-top: 12px;
   padding: 8px 12px;
   border-radius: 10px;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   text-align: center;
   display: none;
@@ -346,38 +373,40 @@ canvas { position:fixed; inset:0; display:block; }
   border: 1px solid rgba(80, 180, 130, 0.35);
 }
 
-/* ── 返回（F 球样式）── */
+/* ── 返回胶囊（回主页）── */
 #back-to-home {
   position: fixed;
-  top: 18px; left: 18px;
-  width: 68px; height: 68px;
-  border-radius: 50%;
+  top: max(22px, calc(env(safe-area-inset-top, 0px) + 8px));
+  left: 16px;
   z-index: 200;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: none;
   cursor: pointer;
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle at 28% 12%,
-    rgba(255,255,255,0.82) 0%,
-    rgba(255,255,255,0.30) 8%,
-    rgba(255,255,255,0.04) 22%,
-    rgba(140,210,255,0.08) 55%,
-    rgba(100,180,240,0.12) 85%,
-    rgba(100,180,240,0) 100%
-  );
-  border: 1px solid rgba(255,255,255,0.60);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.45),
-    0 4px 20px rgba(60,140,220,0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: rgba(3,80,140,0.85);
+  font-size: 0.82rem;
+  font-family: 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 12px rgba(0,60,120,0.12);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s;
+  transition: background 0.2s, transform 0.15s;
 }
-#back-to-home:active { transform: scale(0.92); }
+#back-to-home:hover { background: rgba(255,255,255,0.68); }
+#back-to-home:active { transform: scale(0.96); }
+html[lang="zh-TW"] #back-to-home, html[lang="zh-TW"] #forgot-link { font-family: 'Noto Sans TC', sans-serif !important; }
+html[lang="en"] #back-to-home, html[lang="en"] #forgot-link { font-family: 'Quicksand', sans-serif !important; font-weight: 500; }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Josefin+Sans:ital,wght@0,700;0,900;1,700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400&family=Josefin+Sans:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <!-- Supabase JS SDK（用于登录/注册/会话管理） -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="supabase-client.js"></script>
+<link rel="stylesheet" href="en-fonts.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -391,21 +420,21 @@ canvas { position:fixed; inset:0; display:block; }
 <div id="nav-layer" style="position:fixed;inset:0;z-index:14;pointer-events:none;display:none;">
   <!-- layer 1: main nav — 2x2 grid center -->
   <div id="nav-main">
-    <div class="nav-bubble" id="nb-tools" style="--bob-dur:3.2s;--bob-delay:0.0s;width:88px;height:88px;font-size:0.72rem;left:30%;top:38%;">释放<br>工具</div>
-    <div class="nav-bubble" id="nb-ai" style="--bob-dur:3.8s;--bob-delay:0.5s;width:88px;height:88px;font-size:0.72rem;left:70%;top:38%;">释放<br>助手</div>
-    <div class="nav-bubble" id="nb-goals" style="--bob-dur:3.5s;--bob-delay:1.0s;width:88px;height:88px;font-size:0.72rem;left:30%;top:60%;">目标表</div>
-    <div class="nav-bubble" id="nb-gains" style="--bob-dur:4.1s;--bob-delay:0.3s;width:88px;height:88px;font-size:0.72rem;left:70%;top:60%;">收获本</div>
+    <div class="nav-bubble" id="nb-tools" data-i18n-html="home.nav.tools" style="--bob-dur:3.2s;--bob-delay:0.0s;width:88px;height:88px;font-size:0.72rem;left:30%;top:38%;">释放<br>工具</div>
+    <div class="nav-bubble" id="nb-ai" data-i18n-html="home.nav.assistant" style="--bob-dur:3.8s;--bob-delay:0.5s;width:88px;height:88px;font-size:0.72rem;left:70%;top:38%;">释放<br>助手</div>
+    <div class="nav-bubble" id="nb-goals" data-i18n-html="home.nav.goals" style="--bob-dur:3.5s;--bob-delay:1.0s;width:88px;height:88px;font-size:0.72rem;left:30%;top:60%;">目标表</div>
+    <div class="nav-bubble" id="nb-gains" data-i18n-html="home.nav.gains" style="--bob-dur:4.1s;--bob-delay:0.3s;width:88px;height:88px;font-size:0.72rem;left:70%;top:60%;">收获本</div>
   </div>
   <!-- layer 2: tools — strict 2x4 grid center -->
   <div id="nav-tools" style="display:none;">
-    <div class="nav-bubble" id="tool-emotions" data-href="Emotions.html" style="--bob-dur:4.0s;--bob-delay:0.0s;--glow-idx:1;width:80px;height:80px;font-size:0.60rem;left:30%;top:20%;">情绪<br>释放</div>
-    <div class="nav-bubble" data-href="desire.html"               style="--bob-dur:3.4s;--bob-delay:0.3s;--glow-idx:0;width:80px;height:80px;font-size:0.60rem;left:70%;top:20%;">欲望<br>释放</div>
-    <div class="nav-bubble" id="tool-whole" data-href="Sedona2.html" style="--bob-dur:3.5s;--bob-delay:0.6s;--glow-idx:4;width:80px;height:80px;font-size:0.60rem;left:30%;top:38%;">识别即<br>释放</div>
-    <div class="nav-bubble" id="tool-sedona" data-href="Whole_process.html" style="--bob-dur:3.7s;--bob-delay:0.9s;--glow-idx:5;width:80px;height:80px;font-size:0.60rem;left:70%;top:38%;">情绪欲望<br>释放</div>
-    <div class="nav-bubble" id="tool-doublesides" data-href="Doublesides.html" style="--bob-dur:3.9s;--bob-delay:0.2s;--glow-idx:5;width:80px;height:80px;font-size:0.60rem;left:30%;top:56%;">好处坏处<br>释放</div>
-    <div class="nav-bubble" id="tool-financial" data-href="financial-freedom.html" style="--bob-dur:4.2s;--bob-delay:0.7s;--glow-idx:6;width:80px;height:80px;font-size:0.60rem;left:70%;top:56%;">财富<br>释放</div>
-    <div class="nav-bubble" id="tool-relationship" data-href="Relationship.html" style="--bob-dur:3.6s;--bob-delay:0.4s;--glow-idx:3;width:80px;height:80px;font-size:0.60rem;left:30%;top:74%;">人际关系<br>释放</div>
-    <div class="nav-bubble" id="tool-body" data-href="body_release.html" style="--bob-dur:3.3s;--bob-delay:1.0s;--glow-idx:2;width:80px;height:80px;font-size:0.60rem;left:70%;top:74%;">身体健康<br>释放</div>
+    <div class="nav-bubble" id="tool-emotions" data-href="Emotions.html" data-i18n-html="home.tool.emotions" style="--bob-dur:4.0s;--bob-delay:0.0s;--glow-idx:1;width:80px;height:80px;font-size:0.60rem;left:30%;top:20%;">情绪<br>释放</div>
+    <div class="nav-bubble" data-href="desire.html" data-i18n-html="home.tool.desire" style="--bob-dur:3.4s;--bob-delay:0.3s;--glow-idx:0;width:80px;height:80px;font-size:0.60rem;left:70%;top:20%;">欲望<br>释放</div>
+    <div class="nav-bubble" id="tool-whole" data-href="Sedona2.html" data-i18n-html="home.tool.identify" style="--bob-dur:3.5s;--bob-delay:0.6s;--glow-idx:4;width:80px;height:80px;font-size:0.60rem;left:30%;top:38%;">识别即<br>释放</div>
+    <div class="nav-bubble" id="tool-sedona" data-href="Whole_process.html" data-i18n-html="home.tool.emotionDesire" style="--bob-dur:3.7s;--bob-delay:0.9s;--glow-idx:5;width:80px;height:80px;font-size:0.60rem;left:70%;top:38%;">情绪欲望<br>释放</div>
+    <div class="nav-bubble" id="tool-doublesides" data-href="Doublesides.html" data-i18n-html="home.tool.doublesides" style="--bob-dur:3.9s;--bob-delay:0.2s;--glow-idx:5;width:80px;height:80px;font-size:0.60rem;left:30%;top:56%;">好处坏处<br>释放</div>
+    <div class="nav-bubble" id="tool-financial" data-href="financial-freedom.html" data-i18n-html="home.tool.wealth" style="--bob-dur:4.2s;--bob-delay:0.7s;--glow-idx:6;width:80px;height:80px;font-size:0.60rem;left:70%;top:56%;">财富<br>释放</div>
+    <div class="nav-bubble" id="tool-relationship" data-href="Relationship.html" data-i18n-html="home.tool.relationship" style="--bob-dur:3.6s;--bob-delay:0.4s;--glow-idx:3;width:80px;height:80px;font-size:0.60rem;left:30%;top:74%;">人际关系<br>释放</div>
+    <div class="nav-bubble" id="tool-body" data-href="body_release.html" data-i18n-html="home.tool.body" style="--bob-dur:3.3s;--bob-delay:1.0s;--glow-idx:2;width:80px;height:80px;font-size:0.60rem;left:70%;top:74%;">身体健康<br>释放</div>
   </div>
 </div>
 
@@ -699,6 +728,7 @@ const NAV_MAIN_COLORS = {
   'tool-relationship':'rgba(255,130,155,0.40)',   // 人际关系 中玫瑰
   'tool-emotions':    'rgba(190,140,255,0.35)',   // 情绪释放 更浅紫
   'tool-financial':   'rgba(225,195,80,0.35)',    // 财富释放 更浅金
+  'tool-steps':       'rgba(90,185,215,0.35)',    // 步骤释放 湖蓝
   'nb-tools': 'rgba(80,150,255,0.55)',   // 释放工具 蓝
   'nb-ai':    'rgba(60,200,120,0.50)',   // 释放助手 绿
   'nb-goals': 'rgba(220,80,80,0.48)',    // 目标表 红
@@ -835,7 +865,7 @@ document.getElementById('nb-gains').addEventListener('click', async function() {
 });
 
 // 付费工具 ID
-const PAID_TOOL_IDS = ['tool-whole','tool-sedona','tool-doublesides','tool-financial','tool-relationship','tool-body'];
+const PAID_TOOL_IDS = ['tool-whole','tool-sedona','tool-doublesides','tool-financial','tool-relationship','tool-body','tool-steps'];
 
 // tool links
 document.querySelectorAll('#nav-tools .nav-bubble[data-href]').forEach(b => {
@@ -867,10 +897,10 @@ const _origDraw = draw;
      登录系统 — HTML 元素
      ════════════════════════════════════════ -->
 
-<button id="back-to-home" onclick="handleBackClick()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40.90 70.00" style="display:block;width:9px;height:auto"><path d="M26.2 0.0H40.9V19.599999999999994H27.3Q21.8 19.599999999999994 21.8 28.099999999999994H40.9V46.099999999999994H21.8V70.0H0.0V27.099999999999994Q0.0 9.599999999999994 9.0 3.799999999999997Q14.8 0.0 26.2 0.0Z" fill="rgba(255,255,255,0.92)"/></svg></button>
+<button id="back-to-home" onclick="handleBackClick()" data-i18n="common.back">返回</button>
 
 <!-- 右上角登录气泡按钮 -->
-<button id="auth-btn" onclick="onAuthBtnClick()" aria-label="登录">
+<button id="auth-btn" onclick="onAuthBtnClick()" aria-label="登录" data-i18n-aria="auth.ariaLogin">
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <circle cx="12" cy="8" r="3.6"/>
     <path d="M5 19c0-3.6 3.2-6 7-6s7 2.4 7 6"/>
@@ -879,41 +909,75 @@ const _origDraw = draw;
 
 <!-- 登出菜单 -->
 <div id="auth-menu">
-  <button onclick="doLogout()">登出</button>
-  <button onclick="openManageSubscription()">管理订阅</button>
-  <button onclick="window.location.href='billing.html'">付款记录</button>
-  <button onclick="openDeleteAccountModal()">删除账号</button>
+  <button onclick="doLogout()" data-i18n="auth.logout">登出</button>
+  <button onclick="openManageSubscription()" data-i18n="auth.manageSub">管理订阅</button>
+  <button onclick="window.location.href='billing.html'" data-i18n="auth.billing">付款记录</button>
+  <button onclick="openDeleteAccountModal()" style="color:#5a7aa0;" data-i18n="auth.deleteAccount">删除账号</button>
+  <div class="menu-divider"></div>
+  <div class="menu-label" data-i18n="auth.language">语言</div>
+  <button class="lang-opt" data-lang="zh" onclick="chooseLang('zh')">简体中文</button>
+  <button class="lang-opt" data-lang="zh-TW" onclick="chooseLang('zh-TW')">繁體中文</button>
+  <button class="lang-opt" data-lang="en" onclick="chooseLang('en')">English</button>
 </div>
 
 <!-- 登录/注册弹窗 -->
 <div id="auth-overlay" onclick="if(event.target===this)closeAuth()">
   <div class="auth-card">
     <button class="auth-close" onclick="closeAuth()">✕</button>
-    <div class="auth-title">Freed</div>
-    <div class="auth-subtitle" id="auth-subtitle">登录以跨设备同步你的目标与收获</div>
+    <div class="auth-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.32 80.00" role="img" aria-label="Freed" style="display:inline-block;height:1.3em;width:auto;vertical-align:middle"><path d="M24.64 24.0H36.4V39.68H25.52Q21.12 39.68 21.12 46.48H36.4V60.879999999999995H21.12V80.0H3.68V45.68Q3.68 31.68 10.88 27.04Q15.52 24.0 24.64 24.0Z M71.92 39.04V52.8H70.64000000000001Q63.2 52.8 60.24 55.48Q57.28 58.16 57.28 64.72V80.0H41.36000000000001V40.0H56.56V44.72H56.720000000000006Q58.96000000000001 41.36 61.400000000000006 40.2Q63.84 39.04 70.08000000000001 39.04Z M117.2 54.56 97.28 65.52 92.72 57.44 100.72 53.04Q98.96000000000001 51.36 96.4 51.36Q93.68 51.36 91.76 53.84Q89.92 56.239999999999995 89.92 58.72Q89.92 62.72 92.0 65.2Q94.08 67.68 97.92 67.68Q101.04 67.68 103.36000000000001 66.36Q105.68 65.03999999999999 108.16 62.32L117.2 71.44Q113.28 75.76 107.84 78.36Q102.4 80.96 96.4 80.96Q87.2 80.96 81.28 74.88Q75.36 68.8 75.36 59.44Q75.36 51.2 81.4 45.120000000000005Q87.44 39.04 95.68 39.04Q103.68 39.04 109.28 43.04Q114.88 47.04 117.2 54.56Z M164.64 54.56 144.72 65.52 140.16 57.44 148.16 53.04Q146.4 51.36 143.84 51.36Q141.12 51.36 139.2 53.84Q137.36 56.239999999999995 137.36 58.72Q137.36 62.72 139.44 65.2Q141.52 67.68 145.36 67.68Q148.48 67.68 150.8 66.36Q153.12 65.03999999999999 155.6 62.32L164.64 71.44Q160.72 75.76 155.28 78.36Q149.84 80.96 143.84 80.96Q134.64 80.96 128.72 74.88Q122.8 68.8 122.8 59.44Q122.8 51.2 128.84 45.120000000000005Q134.88 39.04 143.12 39.04Q151.12 39.04 156.72 43.04Q162.32 47.04 164.64 54.56Z M197.28 24.0H213.28V56.0Q213.28 67.44 207.44 74.19999999999999Q201.6 80.96 191.28 80.96Q182.4 80.96 176.48000000000002 74.84Q170.56 68.72 170.56 59.519999999999996Q170.56 50.64 176.04000000000002 44.84Q181.52 39.04 190.16 39.04Q193.04 39.04 195.52 39.36V55.120000000000005Q193.36 54.239999999999995 191.6 54.239999999999995Q189.28 54.239999999999995 187.51999999999998 55.879999999999995Q185.76 57.519999999999996 185.76 60.0Q185.76 62.56 187.36 64.16Q188.96 65.76 191.36 65.76Q194.07999999999998 65.76 195.68 63.96Q197.28 62.16 197.28 58.96Z" fill="currentColor"/></svg></div>
+    <div class="auth-subtitle" id="auth-subtitle" data-i18n="auth.subtitle">登录以跨设备同步你的目标与收获</div>
 
     <div class="auth-tabs">
-      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">登录</button>
-      <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">注册</button>
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')" data-i18n="auth.tabLogin">登录</button>
+      <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')" data-i18n="auth.tabSignup">注册</button>
     </div>
 
     <!-- 注册时才显示昵称输入 -->
-    <input type="text" id="auth-nickname" class="auth-input" placeholder="昵称" maxlength="20" style="display:none;" />
-    <input type="email" id="auth-email" class="auth-input" placeholder="邮箱" autocomplete="email" />
-    <input type="password" id="auth-password" class="auth-input" placeholder="密码（至少 6 位）" autocomplete="current-password" />
+    <input type="text" id="auth-nickname" class="auth-input" placeholder="昵称" data-i18n-placeholder="auth.nicknamePh" maxlength="20" style="display:none;" />
+    <input type="email" id="auth-email" class="auth-input" placeholder="邮箱" data-i18n-placeholder="auth.emailPh" autocomplete="email" />
+    <input type="password" id="auth-password" class="auth-input" placeholder="密码（至少 6 位）" data-i18n-placeholder="auth.passwordPh" autocomplete="current-password" />
 
-    <div id="forgot-link-wrap" style="text-align:right;margin-bottom:2px;margin-top:-6px;"><span id="forgot-link" onclick="switchAuthTab('forgot')" style="font-family:'Noto Sans SC',sans-serif;font-size:0.70rem;color:rgba(20,60,110,0.50);cursor:pointer;letter-spacing:0.03em;">忘记密码？</span></div>
+    <!-- 按钮文字由 switchAuthTab 设置 -->
+    <div id="forgot-link-wrap" style="text-align:right;margin-bottom:2px;margin-top:-6px;"><span id="forgot-link" onclick="switchAuthTab('forgot')" style="font-family:'Noto Sans SC',sans-serif;font-size:0.70rem;color:rgba(20,60,110,0.50);cursor:pointer;letter-spacing:0.03em;" data-i18n="auth.forgot">忘记密码？</span></div>
     <button class="auth-submit" id="auth-submit-btn" onclick="doAuthSubmit()">登 录</button>
 
     <div class="auth-msg" id="auth-msg"></div>
+
+    <!-- 语言选项（未登录也能切换） -->
+    <div class="auth-lang-row">
+      <button data-lang="zh" onclick="chooseLang('zh')">简体中文</button>
+      <button data-lang="zh-TW" onclick="chooseLang('zh-TW')">繁體中文</button>
+      <button data-lang="en" onclick="chooseLang('en')">English</button>
+    </div>
   </div>
 </div>
+<script>
+// 语言切换：只显示已开放的语言，当前语言高亮；切换后页面会重新加载
+window.chooseLang = function(l) {
+  if (l === I18N.lang) return;
+  I18N.setLang(l);
+};
+(function() {
+  document.querySelectorAll('[data-lang]').forEach(function(b) {
+    var l = b.getAttribute('data-lang');
+    if (I18N.enabled.indexOf(l) === -1) { b.style.display = 'none'; return; }
+    if (l === I18N.lang) b.classList.add('current');
+  });
+  // 只开放一种语言时，整个语言区都不显示
+  if (I18N.enabled.length < 2) {
+    document.querySelectorAll('#auth-menu .menu-divider, #auth-menu .menu-label, .auth-lang-row').forEach(function(el) { el.style.display = 'none'; });
+  }
+})();
+</script>
 
 <!-- ════════════════════════════════════════
      登录系统 — JavaScript 逻辑
      ════════════════════════════════════════ -->
 <script>
 (function(){
+  const T = I18N.t;
+  document.getElementById('auth-submit-btn').textContent = T('auth.submitLogin');
+
   // —— Supabase 配置 ——
   const SUPABASE_URL = 'https://ryoaxziysgdkjcjiuqti.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5b2F4eml5c2dka2pjaml1cXRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDg2MDAsImV4cCI6MjA4OTA4NDYwMH0.ORG_8Ue8LjYfReMvKo1iQOFNGN7fcTz1_fMs8Gq1Kds';
@@ -933,7 +997,7 @@ const _origDraw = draw;
   // 创建 Supabase 客户端，挂在全局便于其他页面（goals.html/gains.html）共用
   // 注意：storageKey 必须三个文件保持一致，这样登录态才能跨页面共享
   const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  global: { fetch: window.freedFetch },
+    global: { fetch: window.freedFetch || window.fetch.bind(window) },
     auth: {
       persistSession: true,
       autoRefreshToken: true,
@@ -962,7 +1026,7 @@ const _origDraw = draw;
     btn.disabled = loading;
     if (loading) {
       btn.dataset.original = btn.textContent;
-      btn.textContent = '请稍候…';
+      btn.textContent = T('auth.wait');
     } else if (btn.dataset.original) {
       btn.textContent = btn.dataset.original;
     }
@@ -993,13 +1057,13 @@ const _origDraw = draw;
       $('auth-email').style.display = 'block';
       $('auth-password').style.display = 'none';
       if (fw) fw.style.display = 'none';
-      $('auth-submit-btn').textContent = '发送重置邮件';
-      $('auth-subtitle').textContent = '输入注册邮箱，我们将发送重置链接';
+      $('auth-submit-btn').textContent = T('auth.forgotSend');
+      $('auth-subtitle').textContent = T('auth.forgotSubtitle');
     } else {
       $('auth-email').style.display = 'block';
       $('auth-password').style.display = 'block';
-      $('auth-subtitle').textContent = '登录以跨设备同步你的目标与收获';
-      $('auth-submit-btn').textContent = (tab === 'signup') ? '注 册' : '登 录';
+      $('auth-subtitle').textContent = T('auth.subtitle');
+      $('auth-submit-btn').textContent = (tab === 'signup') ? T('auth.submitSignup') : T('auth.submitLogin');
       $('auth-password').setAttribute('autocomplete', tab === 'signup' ? 'new-password' : 'current-password');
     }
   };
@@ -1008,15 +1072,15 @@ const _origDraw = draw;
   window.doAuthSubmit = async function() {
     if (currentTab === 'forgot') {
       const email = $('auth-email').value.trim();
-      if (!email) { showMsg('请输入邮箱', 'error'); return; }
+      if (!email) { showMsg(T('auth.forgotNeedEmail'), 'error'); return; }
       setBtnLoading(true); clearMsg();
       try {
         const { error } = await supa.auth.resetPasswordForEmail(email, {
           redirectTo: 'https://freedreleasing.com/reset-password.html'
         });
         if (error) throw error;
-        showMsg('重置邮件已发送，请查收 📬', 'success');
-      } catch(err) { showMsg(err.message || '发送失败', 'error'); }
+        showMsg(T('auth.forgotSent'), 'success');
+      } catch(err) { showMsg(err.message || T('auth.forgotFailed'), 'error'); }
       finally { setBtnLoading(false); }
       return;
     }
@@ -1026,16 +1090,16 @@ const _origDraw = draw;
 
     // 简单校验
     if (!email || !password) {
-      showMsg('请填写邮箱和密码', 'error'); return;
+      showMsg(T('auth.errEmpty'), 'error'); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showMsg('邮箱格式不正确', 'error'); return;
+      showMsg(T('auth.errEmailFormat'), 'error'); return;
     }
     if (password.length < 6) {
-      showMsg('密码至少 6 位', 'error'); return;
+      showMsg(T('auth.errPasswordShort'), 'error'); return;
     }
     if (currentTab === 'signup' && !nickname) {
-      showMsg('请填写昵称', 'error'); return;
+      showMsg(T('auth.errNickname'), 'error'); return;
     }
 
     setBtnLoading(true);
@@ -1058,38 +1122,36 @@ const _origDraw = draw;
           }
         }
 
-showMsg('注册成功 🌊', 'success');
-setTimeout(() => {
-  closeAuth();
-  refreshAuthUI();
-  var params = new URLSearchParams(window.location.search);
-  var redirectTo = params.get('redirect');
-  if (redirectTo) { window.location.href = decodeURIComponent(redirectTo); }
-}, 800);
-
+        showMsg(T('auth.signupOk'), 'success');
+        setTimeout(() => {
+          closeAuth();
+          refreshAuthUI();
+          var params = new URLSearchParams(window.location.search);
+          var redirectTo = params.get('redirect');
+          if (redirectTo) { window.location.href = decodeURIComponent(redirectTo); }
+        }, 800);
 
       } else {
         // 登录
         const { error } = await supa.auth.signInWithPassword({ email, password });
         if (error) throw error;
 
-showMsg('登录成功 ✨', 'success');
-      setTimeout(() => {
-        closeAuth();
-        refreshAuthUI();
-        var params = new URLSearchParams(window.location.search);
-        var redirectTo = params.get('redirect');
-        if (redirectTo) { window.location.href = decodeURIComponent(redirectTo); }
-      }, 600);
-
+        showMsg(T('auth.loginOk'), 'success');
+        setTimeout(() => {
+          closeAuth();
+          refreshAuthUI();
+          var params = new URLSearchParams(window.location.search);
+          var redirectTo = params.get('redirect');
+          if (redirectTo) { window.location.href = decodeURIComponent(redirectTo); }
+        }, 600);
       }
     } catch (err) {
       // 友好错误信息
-      let msg = err.message || '操作失败';
-      if (msg.includes('Invalid login credentials')) msg = '邮箱或密码错误';
-      else if (msg.includes('User already registered')) msg = '该邮箱已注册，请直接登录';
-      else if (msg.includes('Password should be')) msg = '密码至少 6 位';
-      else if (msg.includes('Email rate limit')) msg = '请求过于频繁，请稍后再试';
+      let msg = err.message || T('auth.errGeneric');
+      if (msg.includes('Invalid login credentials')) msg = T('auth.errInvalid');
+      else if (msg.includes('User already registered')) msg = T('auth.errRegistered');
+      else if (msg.includes('Password should be')) msg = T('auth.errPasswordShort');
+      else if (msg.includes('Email rate limit')) msg = T('auth.errRateLimit');
       showMsg(msg, 'error');
     } finally {
       setBtnLoading(false);
@@ -1180,11 +1242,11 @@ showMsg('登录成功 ✨', 'success');
         if (/[a-zA-Z]/.test(firstChar)) firstChar = firstChar.toUpperCase();
       }
       btn.textContent = firstChar || '·';
-      btn.setAttribute('aria-label', '账户');
+      btn.setAttribute('aria-label', T('auth.ariaAccount'));
     } else {
       // 未登录：显示 SVG 小人
       btn.innerHTML = SVG_HUMAN;
-      btn.setAttribute('aria-label', '登录');
+      btn.setAttribute('aria-label', T('auth.ariaLogin'));
       $('auth-menu').classList.remove('show');
     }
   }
@@ -1219,13 +1281,13 @@ showMsg('登录成功 ✨', 'success');
   box-shadow: 0 8px 32px rgba(20,60,110,0.25);
 }
 .delete-title {
-  font-family:'Noto Serif SC',serif;
+  font-family:var(--font-serif);
   font-size: 1.0rem; color:#c43a3a;
   font-weight:600; margin-bottom: 12px;
   text-align: center;
 }
 .delete-body {
-  font-family:'Noto Sans SC',sans-serif;
+  font-family:var(--font-sans);
   font-size: 0.82rem; color: rgba(20,60,110,0.85);
   line-height: 1.7; margin-bottom: 16px;
 }
@@ -1235,7 +1297,7 @@ showMsg('登录成功 ✨', 'success');
   width: 100%; padding: 10px 14px; margin: 8px 0 14px;
   border: 1.5px solid rgba(196,58,58,0.40); border-radius: 10px;
   background: rgba(255,255,255,0.85);
-  font-family:'Noto Sans SC',sans-serif;
+  font-family:var(--font-sans);
   font-size: 0.85rem; outline: none;
 }
 .delete-input:focus { border-color: rgba(196,58,58,0.85); }
@@ -1244,7 +1306,7 @@ showMsg('登录成功 ✨', 'success');
 }
 .delete-btn {
   flex: 1; padding: 11px 0; border: none; border-radius: 12px;
-  font-family:'Noto Serif SC',serif;
+  font-family:var(--font-serif);
   font-size: 0.88rem; cursor: pointer;
   transition: opacity 0.2s, transform 0.15s;
 }
@@ -1258,7 +1320,7 @@ showMsg('登录成功 ✨', 'success');
 .delete-btn-confirm:disabled { opacity: 0.45; cursor: not-allowed; }
 .delete-msg {
   margin-top: 12px; padding: 8px 12px; border-radius: 10px;
-  font-family:'Noto Sans SC',sans-serif;
+  font-family:var(--font-sans);
   font-size: 0.78rem; text-align: center; display: none;
 }
 .delete-msg.error {
@@ -1275,8 +1337,8 @@ showMsg('登录成功 ✨', 'success');
   <div class="delete-card">
     <!-- 第一步:警告 -->
     <div id="delete-step-1">
-      <div class="delete-title">⚠️ 删除账号</div>
-      <div class="delete-body">
+      <div class="delete-title" data-i18n="del.title">⚠️ 删除账号</div>
+      <div class="delete-body" data-i18n-html="del.body">
         删除账号后，以下数据将<strong>永久删除，无法恢复</strong>:
         <ul>
           <li>你的账号信息</li>
@@ -1286,22 +1348,22 @@ showMsg('登录成功 ✨', 'success');
         请确认你真的想这么做。
       </div>
       <div class="delete-actions">
-        <button class="delete-btn delete-btn-cancel" onclick="closeDeleteModal()">取消</button>
-        <button class="delete-btn delete-btn-confirm" onclick="goToDeleteStep2()">继续删除</button>
+        <button class="delete-btn delete-btn-cancel" onclick="closeDeleteModal()" data-i18n="del.cancel">取消</button>
+        <button class="delete-btn delete-btn-confirm" onclick="goToDeleteStep2()" data-i18n="del.continue">继续删除</button>
       </div>
     </div>
 
     <!-- 第二步:输入邮箱确认 -->
     <div id="delete-step-2" style="display:none;">
-      <div class="delete-title">最后确认</div>
+      <div class="delete-title" data-i18n="del.finalTitle">最后确认</div>
       <div class="delete-body">
-        请输入你的邮箱地址以确认删除:<br>
-        <span style="color:rgba(20,60,110,0.55);font-size:0.75rem;" id="delete-email-hint">(你登录时使用的邮箱)</span>
+        <span data-i18n="del.enterEmail">请输入你的邮箱地址以确认删除:</span><br>
+        <span style="color:rgba(20,60,110,0.55);font-size:0.75rem;" id="delete-email-hint" data-i18n="del.emailHint">(你登录时使用的邮箱)</span>
       </div>
-      <input type="email" id="delete-email-input" class="delete-input" placeholder="邮箱地址" autocomplete="off" oninput="updateDeleteBtnState()" />
+      <input type="email" id="delete-email-input" class="delete-input" placeholder="邮箱地址" data-i18n-placeholder="del.emailPh" autocomplete="off" oninput="updateDeleteBtnState()" />
       <div class="delete-actions">
-        <button class="delete-btn delete-btn-cancel" onclick="closeDeleteModal()">取消</button>
-        <button class="delete-btn delete-btn-confirm" id="delete-confirm-btn" onclick="doDeleteAccount()" disabled>确认删除</button>
+        <button class="delete-btn delete-btn-cancel" onclick="closeDeleteModal()" data-i18n="del.cancel">取消</button>
+        <button class="delete-btn delete-btn-confirm" id="delete-confirm-btn" onclick="doDeleteAccount()" disabled data-i18n="del.confirm">确认删除</button>
       </div>
       <div class="delete-msg" id="delete-msg"></div>
     </div>
@@ -1310,6 +1372,7 @@ showMsg('登录成功 ✨', 'success');
 
 <script>
 (function(){
+  const T = I18N.t;
   let currentUserEmail = '';
 
   window.openDeleteAccountModal = async function() {
@@ -1319,12 +1382,12 @@ showMsg('登录成功 ✨', 'success');
     try {
       const { data: { session } } = await window.freedSupa.auth.getSession();
       if (!session) {
-        alert('请先登录');
+        alert(T('del.loginFirst'));
         return;
       }
       currentUserEmail = session.user.email || '';
     } catch(e) {
-      alert('无法读取登录信息');
+      alert(T('del.cantRead'));
       return;
     }
 
@@ -1359,12 +1422,12 @@ showMsg('登录成功 ✨', 'success');
     const btn = document.getElementById('delete-confirm-btn');
     const msg = document.getElementById('delete-msg');
     btn.disabled = true;
-    btn.textContent = '删除中…';
+    btn.textContent = T('del.deleting');
     msg.textContent = ''; msg.className = 'delete-msg';
 
     try {
       const { data: { session } } = await window.freedSupa.auth.getSession();
-      if (!session) throw new Error('登录已过期，请重新登录');
+      if (!session) throw new Error(T('del.expired'));
 
       const res = await fetch('https://api.freedreleasing.com/delete-account', {
         method: 'POST',
@@ -1377,10 +1440,10 @@ showMsg('登录成功 ✨', 'success');
 
       const result = await res.json();
       if (!res.ok || !result.success) {
-        throw new Error(result.error || '删除失败');
+        throw new Error(result.error || T('del.failed'));
       }
 
-      msg.textContent = '账号已删除，再见 🌊';
+      msg.textContent = T('del.done');
       msg.className = 'delete-msg success';
 
       // 登出 + 清理本地 + 刷新
@@ -1395,10 +1458,10 @@ showMsg('登录成功 ✨', 'success');
       }, 1500);
 
     } catch (err) {
-      msg.textContent = '删除失败: ' + (err.message || '未知错误');
+      msg.textContent = T('del.failedMsg', { msg: err.message || T('del.unknown') });
       msg.className = 'delete-msg error';
       btn.disabled = false;
-      btn.textContent = '确认删除';
+      btn.textContent = T('del.confirm');
     }
   };
 })();
@@ -1435,19 +1498,6 @@ document.addEventListener('DOMContentLoaded', function() {
         clearInterval(tryOpen);
         switchAuthTab('login');
         openAuth();
-      }
-    }, 100);
-  }
-})();
-</script>
-<script>
-(function() {
-  var params = new URLSearchParams(location.search);
-  if (location.hash === '#nav-main' || params.get('nav') === 'main') {
-    var tryOpen = setInterval(function() {
-      if (typeof showNavMain === 'function') {
-        clearInterval(tryOpen);
-        showNavMain();
       }
     }, 100);
   }
