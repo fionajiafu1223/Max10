@@ -1,42 +1,52 @@
-<!-- gains v11 - emotion chart added -->
+<!-- gains v11 - empty emotion chart frame + hint -->
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-<script src="supabase-client.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>收获本 · Freed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title data-i18n="gains.pageTitle">收获本 · Freed</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap">
+<script src="supabase.js"></script>
+<script src="supabase-client.js"></script>
 <style>
+/* 字体：繁体版换成 TC 字体 */
+:root { --font-serif: 'Noto Serif SC', serif; --font-sans: 'Noto Sans SC', sans-serif; }
+html[lang="zh-TW"] { --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',serif; padding:80px 16px 32px; }
+body { min-height:100vh; background:transparent; font-family:var(--font-serif); padding:80px 16px 32px; }
 .page-title { text-align:center; font-size:1.1rem; letter-spacing:0.2em; color:rgba(3,80,140,0.85); margin-bottom:24px; }
 .page-wrap { max-width:480px; margin:0 auto; background:rgba(255,255,255,0.78); border-radius:20px; padding:20px 16px; box-shadow:0 8px 32px rgba(0,60,120,0.10); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.85); }
-.gain-input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.gain-input-row { display: flex; margin-bottom: 16px; }
+.gain-input-row > * + * { margin-left: 8px; }
   .gain-input-row input {
     flex: 1; padding: 9px 14px;
     border: 1.5px solid rgba(100,160,220,0.4); border-radius: 12px;
     background: rgba(255,255,255,0.7);
-    font-family: 'Noto Sans SC', sans-serif; font-size: 0.88rem; color: #0e2840;
+    font-family: var(--font-sans); font-size: 0.88rem; color: #0e2840;
     outline: none; transition: border-color 0.2s;
   }
   .gain-input-row input:focus { border-color: rgba(80,140,220,0.8); }
   .gain-input-row button {
     padding: 9px 16px; border-radius: 12px; border: none;
     background: linear-gradient(135deg, #4a9fd4, #2a7abf); color: #fff;
-    font-family: 'Noto Serif SC', serif; font-size: 0.84rem;
+    font-family: var(--font-serif); font-size: 0.84rem;
     cursor: pointer; white-space: nowrap;
     transition: opacity 0.2s, transform 0.15s;
   }
   .gain-input-row button:hover { opacity: 0.88; transform: scale(1.04); }
-  .gain-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .gain-cats { display: flex; flex-wrap: wrap; margin-bottom: 6px; }
+  .gain-cats > * { margin: 0 6px 6px 0; }
   .gain-cat {
     padding: 4px 10px; border-radius: 20px;
     border: 1.5px solid rgba(100,160,220,0.4);
     background: rgba(255,255,255,0.55);
-    font-family: 'Noto Sans SC', sans-serif; font-size: 0.72rem;
+    font-family: var(--font-sans); font-size: 0.72rem;
     color: #2a5080; cursor: pointer;
     transition: all 0.18s ease;
   }
@@ -46,10 +56,12 @@ body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',ser
     border-color: rgba(74,159,212,0.6); color: #fff;
   }
   .gain-filter-row {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-    margin-bottom: 14px;
+    display: flex; align-items: center; flex-wrap: wrap;
+    margin-bottom: 8px;
   }
-  .gain-filter-label { font-size: 0.72rem; color: #5a7aa0; font-family: 'Noto Sans SC', sans-serif; }
+  .gain-filter-row > * { margin: 0 6px 6px 0;
+  }
+  .gain-filter-label { font-size: 0.72rem; color: #5a7aa0; font-family: var(--font-sans); }
   .gain-filter {
     width: 32px; height: 32px; border-radius: 50%;
     border: 1.5px solid rgba(100,160,220,0.4);
@@ -58,7 +70,7 @@ body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',ser
     align-items: center; justify-content: center;
     transition: all 0.18s ease;
   }
-  .gain-filter[data-filter="all"] { width: auto; padding: 0 10px; font-size: 0.72rem; font-family: 'Noto Sans SC', sans-serif; color: #5a7aa0; }
+  .gain-filter[data-filter="all"] { width: auto; padding: 0 10px; font-size: 0.72rem; font-family: var(--font-sans); color: #5a7aa0; }
   .gain-filter:hover { background: rgba(200,230,255,0.7); }
   .gain-filter.active {
     background: linear-gradient(135deg, rgba(74,159,212,0.85), rgba(42,122,191,0.85));
@@ -68,100 +80,43 @@ body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',ser
     font-size: 0.78rem; color: #2a5080; letter-spacing: 0.08em;
     margin: 14px 0 8px; font-weight: 600;
   }
-  .gain-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .gain-list { list-style: none; display: flex; flex-direction: column; margin-bottom: 14px; }
+  .gain-list > li + li { margin-top: 10px; } /* 旧版安卓 WebView 不支持 flex gap，统一用 margin */
+  .no-gap-row > * { margin: 0 6px 6px 0; }
+  .legend-row > * + * { margin-left: 10px; }
+  .footer-left > * + * { margin-left: 6px; }
   .gain-item {
     background: rgba(255,255,255,0.62); border-radius: 12px;
-    padding: 10px 14px; border: 1px solid rgba(100,160,220,0.2);
-    display: flex; flex-direction: column; gap: 5px;
+    padding: 14px 16px; border: 1px solid rgba(100,160,220,0.2);
+    display: flex; flex-direction: column;
   }
+  .gain-item > * + * { margin-top: 8px; }
+  .gain-item > .gain-footer { margin-top: 10px; }
   .gain-text { font-size: 0.84rem; color: #0e2840; line-height: 1.5; }
   .gain-badge {
-    display: inline-flex; align-items: center; gap: 3px;
+    display: inline-flex; align-items: center;
     background: rgba(74,159,212,0.15); border-radius: 10px;
     padding: 2px 8px; font-size: 0.68rem; color: #2a6090;
-    font-family: 'Noto Sans SC', sans-serif; align-self: flex-start;
+    font-family: var(--font-sans); align-self: flex-start;
   }
   .gain-footer {
     display: flex; align-items: center; justify-content: space-between;
-    margin-top: 2px;
   }
-  .gain-meta { font-size: 0.64rem; color: #7a9ab0; font-family: 'Noto Sans SC', sans-serif; }
-  .gain-like-btn {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: none; border: 1px solid rgba(100,160,220,0.25);
-    border-radius: 20px; padding: 3px 10px;
-    font-size: 0.7rem; color: #7a9ab0;
-    font-family: 'Noto Sans SC', sans-serif;
-    cursor: pointer; transition: all 0.18s ease;
-    line-height: 1;
+  .gain-meta { font-size: 0.64rem; color: #7a9ab0; font-family: var(--font-sans); }
+  .gain-loading { font-size: 0.78rem; color: #8aaac0; text-align: center; padding: 10px 0; }
+  .gain-close-btn {
+    position: absolute; top: 14px; right: 16px;
+    background: none; border: none; font-size: 1.1rem;
+    color: #5a7aa0; cursor: pointer; line-height: 1;
+    transition: color 0.15s, transform 0.15s;
   }
-  .gain-like-btn:hover { background: rgba(255,100,130,0.08); border-color: rgba(255,100,130,0.4); color: #e05080; }
-  .gain-like-btn.liked { background: rgba(255,100,130,0.12); border-color: rgba(255,100,130,0.5); color: #e05080; }
-  .gain-like-count { font-weight: 600; }
-  .gain-share-btn {
-    padding: 3px 10px; border-radius: 14px;
-    border: 1.5px solid rgba(74,159,212,0.45);
-    background: rgba(255,255,255,0.6);
-    font-size: 0.68rem; color: #2a7abf;
-    font-family: 'Noto Sans SC', sans-serif;
-    cursor: pointer; transition: all 0.18s ease;
-  }
-  .gain-share-btn:hover { background: rgba(200,230,255,0.8); }
-  .gain-share-btn.shared {
-    border-color: rgba(74,159,212,0.45);
-    color: #2a7abf; background: rgba(255,255,255,0.6);
-    cursor: not-allowed;
-  }
-  .gain-shared-tag {
-    font-size: 0.68rem; color: #5a9a6a;
-    font-family: 'Noto Sans SC', sans-serif;
-    padding: 2px 8px; border-radius: 10px;
-    background: rgba(200,240,210,0.45);
-    border: 1px solid rgba(100,160,100,0.30);
-  }
-  .gain-warn-btn {
-    padding: 3px 10px; border-radius: 14px;
-    border: 1px solid rgba(100,160,220,0.25);
-    background: none; font-size: 0.9rem; color: #7a9ab0;
-    cursor: pointer; transition: all 0.18s ease;
-    line-height: 1; margin-left: 4px;
-    letter-spacing: 1px; font-weight: 600;
-  }
-  .gain-warn-btn:hover { background: rgba(200,230,255,0.7); border-color: rgba(100,160,220,0.5); }
-  #warn-menu-overlay {
-    position: fixed; inset: 0; z-index: 9000;
-    background: rgba(20,60,110,0.30);
-    display: none; align-items: center; justify-content: center;
-  }
-  #warn-menu-overlay.show { display: flex; }
-  #my-public-menu-overlay {
-    position: fixed; inset: 0; z-index: 9000;
-    background: rgba(20,60,110,0.30);
-    display: none; align-items: center; justify-content: center;
-  }
-  #my-public-menu-overlay.show { display: flex; }
-  .warn-menu {
-    background: rgba(255,255,255,0.96); border-radius: 18px; padding: 8px;
-    min-width: 220px; box-shadow: 0 6px 24px rgba(20,60,110,0.18);
-    font-family: 'Noto Sans SC', sans-serif;
-    border: 1px solid rgba(100,160,220,0.18);
-  }
-  .warn-menu button {
-    display: block; width: 100%; padding: 13px 16px; margin: 2px 0;
-    border: none; border-radius: 12px; background: transparent;
-    text-align: center; font-size: 0.88rem; color: #3a5a80;
-    cursor: pointer; transition: background 0.15s; font-family: inherit;
-    letter-spacing: 0.5px;
-  }
-  .warn-menu button:hover { background: rgba(200,230,255,0.6); }
-  .warn-menu .warn-divider { height: 1px; background: rgba(100,160,220,0.15); margin: 4px 8px; }
-  .warn-menu button.cancel { color: #8aaac0; font-size: 0.82rem; }
+  .gain-close-btn:hover { color: #0e2840; transform: scale(1.2); }
   .gain-sort-btn {
-    padding: 4px 10px; border-radius: 14px;
+    padding: 4px 10px; border-radius: 999px;
     border: 1.5px solid rgba(100,160,220,0.35);
     background: rgba(255,255,255,0.5);
-    font-size: 0.68rem; color: #5a7aa0;
-    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.72rem; color: #5a7aa0;
+    font-family: var(--font-sans);
     cursor: pointer; transition: all 0.18s ease;
   }
   .gain-sort-btn:hover { background: rgba(200,230,255,0.7); }
@@ -169,100 +124,174 @@ body { min-height:100vh; background:transparent; font-family:'Noto Serif SC',ser
     background: linear-gradient(135deg, rgba(74,159,212,0.85), rgba(42,122,191,0.85));
     border-color: rgba(74,159,212,0.6); color: #fff;
   }
-  .gain-loading { font-size: 0.78rem; color: #8aaac0; text-align: center; padding: 10px 0; }
-.tabs-bar {
-  display: flex; gap: 4px; padding: 3px;
-  background: rgba(220, 235, 250, 0.55);
-  border-radius: 14px; margin-bottom: 16px;
-}
-.tab-btn {
-  flex: 1; padding: 9px 0; border: none; background: transparent;
-  font-family: 'Noto Serif SC', serif; font-size: 0.85rem;
-  color: #5a7aa0; cursor: pointer; border-radius: 11px;
-  transition: all 0.2s ease; letter-spacing: 0.05em;
-}
-.tab-btn.active {
-  background: linear-gradient(135deg, #4a9fd4, #2a7abf);
-  color: #fff; box-shadow: 0 2px 8px rgba(42,122,191,0.25);
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+
+
+/* ════════════════════════════════════════
+   我的释放数据 — 折叠卡片
+   ════════════════════════════════════════ */
 .stats-card {
-  background: rgba(245, 250, 255, 0.7); border-radius: 14px;
-  padding: 12px 14px; margin-bottom: 16px;
+  background: rgba(245, 250, 255, 0.7);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
   border: 1px solid rgba(120, 175, 220, 0.18);
 }
 .stats-header {
-  display: flex; align-items: center; justify-content: space-between;
-  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.stats-title { font-size: 0.78rem; color: #2a5080; font-weight: 600; letter-spacing: 0.06em; }
-.stats-toggle { font-size: 0.7rem; color: #5a7aa0; transition: transform 0.25s ease; }
+.stats-title {
+  font-size: 0.78rem;
+  color: #2a5080;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.stats-toggle {
+  font-size: 0.7rem;
+  color: #5a7aa0;
+  transition: transform 0.25s ease;
+}
 .stats-card.collapsed .stats-toggle { transform: rotate(-90deg); }
 .stats-body {
-  margin-top: 10px; overflow: hidden;
+  margin-top: 10px;
+  overflow: hidden;
   transition: max-height 0.3s ease, opacity 0.25s ease;
-  max-height: 600px; opacity: 1;
+  max-height: 600px;
+  opacity: 1;
 }
-.stats-card.collapsed .stats-body { max-height: 0; opacity: 0; margin-top: 0; }
-.stats-line { font-size: 0.78rem; color: #2a5080; font-family: 'Noto Sans SC', sans-serif; line-height: 1.85; letter-spacing: 0.02em; }
-.stats-line strong { font-weight: 600; color: #0e3560; font-size: 0.86rem; }
-.stats-empty { font-size: 0.78rem; color: #8aaac0; font-family: 'Noto Sans SC', sans-serif; text-align: center; padding: 6px 0; }
-.login-hint {
-  margin-top: 10px; padding: 9px 12px;
-  background: rgba(180, 220, 255, 0.30); border-radius: 10px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+.stats-card.collapsed .stats-body {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
 }
-.login-hint-text { font-size: 0.72rem; color: #2a5080; font-family: 'Noto Sans SC', sans-serif; flex: 1; line-height: 1.4; }
-.login-hint-btn {
-  padding: 5px 14px; border: none; border-radius: 14px;
-  background: linear-gradient(135deg, #4a9fd4, #2a7abf); color: #fff;
-  font-family: 'Noto Serif SC', serif; font-size: 0.74rem;
-  cursor: pointer; white-space: nowrap; letter-spacing: 0.05em;
+.stats-line {
+  font-size: 0.78rem;
+  color: #2a5080;
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
 }
-#auth-overlay-gains {
-  position: fixed; inset: 0; z-index: 200;
-  background: rgba(10, 40, 75, 0.55); backdrop-filter: blur(8px);
-  display: none; align-items: center; justify-content: center;
-  padding: 20px; opacity: 0; transition: opacity 0.3s ease;
+.stats-line strong {
+  font-weight: 600;
+  color: #0e3560;
+  font-size: 0.86rem;
 }
-#auth-overlay-gains.show { display: flex; opacity: 1; }
-.auth-card-g {
-  position: relative; width: 100%; max-width: 340px;
-  padding: 32px 26px 26px; border-radius: 28px;
-  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.88) 0%, rgba(230,245,255,0.72) 30%, rgba(180,220,250,0.60) 60%, rgba(140,200,240,0.55) 100%);
-  box-shadow: inset 0 0 30px rgba(180,220,255,0.55), inset 0 0 8px rgba(255,255,255,0.60), 0 12px 40px rgba(10,50,100,0.35), 0 0 50px rgba(140,200,240,0.30);
-  backdrop-filter: blur(6px); transform: scale(0.92);
-  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+.stats-milestone {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(255,200,80,0.18), rgba(255,170,60,0.12));
+  border-radius: 10px;
+  border: 1px solid rgba(220, 160, 50, 0.20);
+  font-size: 0.78rem;
+  color: #8a5a10;
+  text-align: center;
+  font-family: var(--font-sans);
 }
-#auth-overlay-gains.show .auth-card-g { transform: scale(1); }
-.auth-card-g .auth-close-g { position: absolute; top: 12px; right: 14px; width: 28px; height: 28px; border: none; background: transparent; font-size: 1.1rem; color: rgba(20,60,110,0.55); cursor: pointer; line-height: 1; }
-.auth-card-g .auth-title-g { text-align: center; font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 400; color: #0e3560; letter-spacing: 0.15em; margin-bottom: 4px; }
-.auth-card-g .auth-subtitle-g { text-align: center; font-family: 'Noto Sans SC', sans-serif; font-size: 0.68rem; color: rgba(20,60,110,0.62); margin-bottom: 22px; letter-spacing: 0.04em; }
-.auth-card-g .auth-tabs-g { display: flex; gap: 4px; margin-bottom: 18px; padding: 3px; background: rgba(255,255,255,0.40); border-radius: 12px; }
-.auth-card-g .auth-tab-g { flex: 1; padding: 8px 0; border: none; background: transparent; font-family: 'Noto Serif SC', serif; font-size: 0.78rem; color: rgba(20,60,110,0.65); cursor: pointer; border-radius: 9px; transition: all 0.2s ease; }
-.auth-card-g .auth-tab-g.active { background: linear-gradient(135deg, #4a9fd4, #2a7abf); color: #fff; box-shadow: 0 2px 8px rgba(42,122,191,0.30); }
-.auth-card-g .auth-input-g { width: 100%; padding: 11px 14px; margin-bottom: 12px; border: 1.5px solid rgba(120,170,220,0.40); border-radius: 12px; background: rgba(255,255,255,0.75); font-family: 'Noto Sans SC', sans-serif; font-size: 0.85rem; color: #0e2840; outline: none; transition: border-color 0.2s, background 0.2s; }
-.auth-card-g .auth-input-g:focus { border-color: rgba(80,140,210,0.85); background: rgba(255,255,255,0.92); }
-.auth-card-g .auth-submit-g { width: 100%; padding: 12px 0; margin-top: 6px; border: none; border-radius: 14px; background: linear-gradient(135deg, #4a9fd4, #2a7abf); color: #fff; font-family: 'Noto Serif SC', serif; font-size: 0.92rem; letter-spacing: 0.1em; cursor: pointer; box-shadow: 0 4px 16px rgba(42,122,191,0.35); transition: transform 0.15s ease, opacity 0.2s ease; }
-.auth-card-g .auth-submit-g:active { transform: scale(0.97); }
-.auth-card-g .auth-submit-g:disabled { opacity: 0.55; cursor: not-allowed; }
-.auth-card-g .auth-msg-g { margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-family: 'Noto Sans SC', sans-serif; font-size: 0.75rem; text-align: center; display: none; }
-.auth-card-g .auth-msg-g.error { display: block; background: rgba(220,80,80,0.15); color: #a02020; border: 1px solid rgba(220,80,80,0.30); }
-.auth-card-g .auth-msg-g.success { display: block; background: rgba(80,180,130,0.18); color: #1a6f48; border: 1px solid rgba(80,180,130,0.35); }
+.stats-quote {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.45);
+  border-left: 3px solid rgba(74,159,212,0.45);
+  border-radius: 8px;
+  font-size: 0.76rem;
+  color: #4a6580;
+  font-style: italic;
+  line-height: 1.6;
+  font-family: var(--font-sans);
+}
+.stats-empty {
+  font-size: 0.78rem;
+  color: #8aaac0;
+  font-family: var(--font-sans);
+  text-align: center;
+  padding: 6px 0;
+}
+
+/* 情绪趋势图：无数据时叠在空图表上的提示 */
+.emotion-empty-hint {
+  position: absolute;
+  top: 12px; left: 54px; right: 12px; bottom: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.emotion-empty-hint span {
+  background: rgba(255,255,255,0.82);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.74rem;
+  color: #5a7aa0;
+  font-family: var(--font-sans);
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,60,120,0.08);
+}
+
+
+
+/* ════════ 网站版：收获墙 ════════ */
+.tabs-bar { display:flex; gap:4px; padding:3px; background:rgba(220,235,250,0.55); border-radius:14px; margin-bottom:16px; }
+.tab-btn { flex:1; padding:9px 0; border:none; background:transparent; font-family:var(--font-display, 'Noto Serif SC', serif); font-size:0.85rem; color:#5a7aa0; cursor:pointer; border-radius:11px; transition:all 0.2s ease; letter-spacing:0.05em; }
+.tab-btn.active { background:linear-gradient(135deg, #4a9fd4, #2a7abf); color:#fff; box-shadow:0 2px 8px rgba(42,122,191,0.25); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+.gain-like-btn { display:inline-flex; align-items:center; gap:4px; background:none; border:1px solid rgba(100,160,220,0.25); border-radius:20px; padding:3px 10px; font-size:0.7rem; color:#7a9ab0; font-family:var(--font-sans); cursor:pointer; transition:all 0.18s ease; line-height:1; }
+.gain-like-btn:hover { background:rgba(255,100,130,0.08); border-color:rgba(255,100,130,0.4); color:#e05080; }
+.gain-like-btn.liked { background:rgba(255,100,130,0.12); border-color:rgba(255,100,130,0.5); color:#e05080; }
+.gain-like-count { font-weight:600; }
+.gain-share-btn { padding:3px 10px; border-radius:14px; border:1.5px solid rgba(74,159,212,0.45); background:rgba(255,255,255,0.6); font-size:0.68rem; color:#2a7abf; font-family:var(--font-sans); cursor:pointer; transition:all 0.18s ease; white-space:nowrap; }
+.gain-share-btn:hover { background:rgba(200,230,255,0.8); }
+.gain-share-btn.shared { cursor:not-allowed; }
+.gain-warn-btn { padding:3px 10px; border-radius:14px; border:1px solid rgba(100,160,220,0.25); background:none; font-size:0.9rem; color:#7a9ab0; cursor:pointer; transition:all 0.18s ease; line-height:1; margin-left:4px; letter-spacing:1px; font-weight:600; }
+.gain-warn-btn:hover { background:rgba(200,230,255,0.7); border-color:rgba(100,160,220,0.5); }
+#warn-menu-overlay, #my-public-menu-overlay { position:fixed; inset:0; z-index:9000; background:rgba(20,60,110,0.30); display:none; align-items:center; justify-content:center; }
+#warn-menu-overlay.show, #my-public-menu-overlay.show { display:flex; }
+.warn-menu { background:rgba(255,255,255,0.96); border-radius:18px; padding:8px; min-width:220px; box-shadow:0 6px 24px rgba(20,60,110,0.18); font-family:var(--font-sans); border:1px solid rgba(100,160,220,0.18); }
+.warn-menu button { display:block; width:100%; padding:13px 16px; margin:2px 0; border:none; border-radius:12px; background:transparent; text-align:center; font-size:0.88rem; color:#3a5a80; cursor:pointer; transition:background 0.15s; font-family:inherit; letter-spacing:0.5px; }
+.warn-menu button:hover { background:rgba(200,230,255,0.6); }
+.warn-menu .warn-divider { height:1px; background:rgba(100,160,220,0.15); margin:4px 8px; }
+.warn-menu button.cancel { color:#8aaac0; font-size:0.82rem; }
+.login-hint { display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(220,235,250,0.55); border-radius:14px; }
+.login-hint-text { font-size:0.72rem; color:#2a5080; font-family:var(--font-sans); flex:1; line-height:1.4; }
+.login-hint-btn { padding:5px 14px; border:none; border-radius:14px; background:linear-gradient(135deg, #4a9fd4, #2a7abf); color:#fff; font-family:var(--font-display, 'Noto Serif SC', serif); font-size:0.74rem; cursor:pointer; white-space:nowrap; letter-spacing:0.05em; }
+.login-hint-btn:active { transform:scale(0.96); }
+/* 网站版返回胶囊 */
 .back-btn {
-  position: fixed; top: max(22px, calc(env(safe-area-inset-top, 0px) + 8px)); left: 16px; z-index: 100;
-  height: 36px; padding: 0 14px; border-radius: 99px; border: none; cursor: pointer;
-  background: rgba(255,255,255,0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  position: fixed;
+  top: max(22px, calc(env(safe-area-inset-top, 0px) + 8px));
+  left: 16px;
+  z-index: 100;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex; align-items: center; justify-content: center;
-  color: rgba(3,80,140,0.85); font-size: 0.82rem; font-family: 'Noto Sans SC', sans-serif;
-  letter-spacing: 0.04em; box-shadow: 0 2px 12px rgba(0,60,120,0.12);
-  user-select: none; transition: background 0.2s;
+  color: rgba(3,80,140,0.85);
+  font-size: 0.82rem;
+  font-family: 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 12px rgba(0,60,120,0.12);
+  user-select: none;
+  transition: background 0.2s;
 }
 .back-btn:hover { background: rgba(255,255,255,0.68); }
-</style></head>
+.back-btn:active { transform: scale(0.96); }
+html[lang="zh-TW"] .back-btn { font-family: 'Noto Sans TC', sans-serif; }
+html[lang="en"] .back-btn { font-family: 'Quicksand', sans-serif; font-weight: 500; }
+</style>
+<link rel="stylesheet" href="en-fonts.css">
+</head>
 <body>
-<button class="back-btn" onclick="window.location.href='web.html?nav=main'">返回</button>
+<!-- 网站版：返回胶囊（id 沿用 nav-orb-btn，原来隐藏/显示 F 球的代码直接作用在它上面） -->
+<button class="back-btn" id="nav-orb-btn" onclick="window.location.href='web.html?nav=main'" data-i18n="common.back">返回</button>
 <script>
 (function() {
 var canvas = document.createElement('canvas');
@@ -271,141 +300,206 @@ canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-ind
 document.body.insertBefore(canvas, document.body.firstChild);
 var ctx = canvas.getContext('2d');
 var W, H, t = 0;
-const EMOTION_COLORS = [{r:144,g:96,b:208},{r:48,g:80,b:176},{r:80,g:110,b:160},{r:192,g:96,b:16},{r:192,g:32,b:32},{r:176,g:128,b:0},{r:16,g:160,b:144},{r:16,g:160,b:80},{r:74,g:176,b:224}];
+
+const EMOTION_COLORS = [
+  {r:144, g:96,  b:208}, // 恐惧 紫
+  {r:48,  g:80,  b:176}, // 悲苦 深蓝
+  {r:80,  g:110, b:160}, // 万念俱灰 蓝灰
+  {r:192, g:96,  b:16 }, // 贪求 橙
+  {r:192, g:32,  b:32 }, // 愤怒 红
+  {r:176, g:128, b:0  }, // 自尊自傲 金
+  {r:16,  g:160, b:144}, // 无畏 青绿
+  {r:16,  g:160, b:80 }, // 接纳 绿
+  {r:74,  g:176, b:224}, // 平和 天蓝
+];
+
+
 class Bubble {
-  constructor(fromBottom) { this.reset(fromBottom); }
-  reset(startAtBottom) {
-    this.x=Math.random()*W; this.y=startAtBottom?H+20+Math.random()*100:Math.random()*H;
-    this.r=2+Math.random()*22; this.vy=-(0.4+Math.random()*1.2); this.vx=0;
-    this.wobbleAmp=0.4+Math.random()*1.2; this.wobbleFreq=0.8+Math.random()*1.5;
-    this.wobblePhase=Math.random()*Math.PI*2; this.opacity=0.20+Math.random()*0.20;
-    this.life=0; this.maxLife=(H+200)/Math.abs(this.vy)*(0.7+Math.random()*0.5);
-    this.vy*=(0.8+this.r/30);
-    this.color=EMOTION_COLORS[Math.floor(Math.random()*EMOTION_COLORS.length)];
+  constructor(fromBottom) {
+    this.reset(fromBottom);
   }
+
+  reset(startAtBottom) {
+    this.x    = Math.random() * W;
+    this.y    = startAtBottom ? H + 20 + Math.random()*100 : Math.random() * H;
+    this.r    = 2 + Math.random() * 22;
+    this.vy   = -(0.4 + Math.random() * 1.2);
+    this.vx   = 0;
+    this.wobbleAmp   = 0.4 + Math.random() * 1.2;
+    this.wobbleFreq  = 0.8 + Math.random() * 1.5;
+    this.wobblePhase = Math.random() * Math.PI * 2;
+    this.opacity = 0.20 + Math.random() * 0.20;
+    this.life    = 0;
+    this.maxLife = (H + 200) / Math.abs(this.vy) * (0.7 + Math.random()*0.5);
+    this.vy *= (0.8 + this.r / 30);
+    this.color = EMOTION_COLORS[Math.floor(Math.random() * EMOTION_COLORS.length)];
+  }
+
   update(t) {
     this.life++;
-    this.x+=Math.sin(t*this.wobbleFreq+this.wobblePhase)*this.wobbleAmp;
-    this.y+=this.vy;
-    const progress=this.life/this.maxLife;
-    if(progress<0.08) this.opacity=(progress/0.08)*(0.25+Math.random()*0.01);
-    else if(progress>0.85) this.opacity*=0.97;
-    if(this.y<-this.r*3||this.life>this.maxLife) this.reset(true);
+    // wobbly horizontal drift — classic bubble sway
+    this.x += Math.sin(t * this.wobbleFreq + this.wobblePhase) * this.wobbleAmp;
+    this.y += this.vy;
+
+    // fade in at bottom, fade out at top
+    const progress = this.life / this.maxLife;
+    if (progress < 0.08) {
+      this.opacity = (progress / 0.08) * (0.25 + Math.random()*0.01);
+    } else if (progress > 0.85) {
+      this.opacity *= 0.97;
+    }
+
+    if (this.y < -this.r * 3 || this.life > this.maxLife) {
+      this.reset(true);
+    }
   }
+
   draw() {
-    const x=this.x,y=this.y,r=this.r,a=this.opacity,{r:cr,g:cg,b:cb}=this.color;
-    const glow=ctx.createRadialGradient(x,y,r*0.4,x,y,r*2.2);
-    glow.addColorStop(0,`rgba(${cr},${cg},${cb},${a*0.65})`);
-    glow.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
-    ctx.beginPath();ctx.arc(x,y,r*2.2,0,Math.PI*2);ctx.fillStyle=glow;ctx.fill();
-    const shell=ctx.createRadialGradient(x-r*0.32,y-r*0.32,r*0.01,x,y,r);
-    shell.addColorStop(0.00,`rgba(255,255,255,${a*0.70})`);
-    shell.addColorStop(0.12,`rgba(255,255,255,${a*0.15})`);
-    shell.addColorStop(0.55,`rgba(${cr},${cg},${cb},${a*0.48})`);
-    shell.addColorStop(0.82,`rgba(${cr},${cg},${cb},${a*0.62})`);
-    shell.addColorStop(1.00,`rgba(${cr},${cg},${cb},${a*0.75})`);
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=shell;ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.strokeStyle=`rgba(${cr},${cg},${cb},${a*0.90})`;
-    ctx.lineWidth=Math.max(0.5,r*0.06);ctx.stroke();
-    const sp=ctx.createRadialGradient(x-r*0.35,y-r*0.35,0,x-r*0.30,y-r*0.30,r*0.32);
-    sp.addColorStop(0,`rgba(255,255,255,${Math.min(1,a*1.6)})`);
-    sp.addColorStop(1,`rgba(255,255,255,0)`);
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=sp;ctx.fill();
-    const sp2=ctx.createRadialGradient(x+r*0.38,y+r*0.30,0,x+r*0.38,y+r*0.30,r*0.14);
-    sp2.addColorStop(0,`rgba(255,255,255,${a*0.38})`);
-    sp2.addColorStop(1,`rgba(255,255,255,0)`);
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=sp2;ctx.fill();
+    const x = this.x, y = this.y, r = this.r;
+    const a = this.opacity;
+
+    const {r:cr, g:cg, b:cb} = this.color;
+
+    // outer soft glow — emotion color
+    const glow = ctx.createRadialGradient(x,y,r*0.4,x,y,r*2.2);
+    glow.addColorStop(0, `rgba(${cr},${cg},${cb},${a*0.65})`);
+    glow.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+    ctx.beginPath(); ctx.arc(x,y,r*2.2,0,Math.PI*2);
+    ctx.fillStyle=glow; ctx.fill();
+
+    // glass shell — tinted with emotion color
+    const shell = ctx.createRadialGradient(x-r*0.32,y-r*0.32,r*0.01, x,y,r);
+    shell.addColorStop(0.00, `rgba(255,255,255,${a*0.70})`);
+    shell.addColorStop(0.12, `rgba(255,255,255,${a*0.15})`);
+    shell.addColorStop(0.55, `rgba(${cr},${cg},${cb},${a*0.48})`);
+    shell.addColorStop(0.82, `rgba(${cr},${cg},${cb},${a*0.62})`);
+    shell.addColorStop(1.00, `rgba(${cr},${cg},${cb},${a*0.75})`);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=shell; ctx.fill();
+
+    // rim ring — emotion color tint
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.strokeStyle = `rgba(${cr},${cg},${cb},${a*0.90})`;
+    ctx.lineWidth = Math.max(0.5, r*0.06);
+    ctx.stroke();
+
+    // primary specular — brighter for dark areas
+    const sp = ctx.createRadialGradient(x-r*0.35,y-r*0.35,0,x-r*0.30,y-r*0.30,r*0.32);
+    sp.addColorStop(0, `rgba(255,255,255,${Math.min(1, a*1.6)})`);
+    sp.addColorStop(1, `rgba(255,255,255,0)`);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=sp; ctx.fill();
+
+    // tiny secondary shimmer
+    const sp2 = ctx.createRadialGradient(x+r*0.38,y+r*0.30,0,x+r*0.38,y+r*0.30,r*0.14);
+    sp2.addColorStop(0, `rgba(255,255,255,${a*0.38})`);
+    sp2.addColorStop(1, `rgba(255,255,255,0)`);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=sp2; ctx.fill();
   }
 }
-const BUBBLES=Array.from({length:55},(_,i)=>new Bubble(i>20));
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-function draw(){
-  requestAnimationFrame(draw);t+=0.01;ctx.clearRect(0,0,W,H);
-  var bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'#cdeeff');bg.addColorStop(0.4,'#a8d8f0');
-  bg.addColorStop(0.7,'#7abde0');bg.addColorStop(1,'#4a8fbf');
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-  BUBBLES.forEach(function(b){b.update(t);b.draw();});
+
+const BUBBLES = Array.from({length: 55}, (_, i) => new Bubble(i > 20));
+
+// hero bubble — large, center, also rising slowly
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
 }
-window.addEventListener('resize',resize);resize();draw();
+function draw() {
+  requestAnimationFrame(draw);
+  t += 0.01;
+  ctx.clearRect(0, 0, W, H);
+  var bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#cdeeff');
+  bg.addColorStop(0.4, '#a8d8f0');
+  bg.addColorStop(0.7, '#7abde0');
+  bg.addColorStop(1, '#4a8fbf');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  BUBBLES.forEach(function(b) { b.update(t); b.draw(); });
+}
+window.addEventListener('resize', resize);
+resize();
+draw();
 })();
 </script>
-<div class="page-title">📒 收 获 本</div>
+<div class="page-title" data-i18n="gains.heading">📒 收 获 本</div>
 <div class="page-wrap">
 
-  <div id="login-required-card" style="display:none;text-align:center;padding:48px 24px;background:rgba(255,255,255,0.6);border-radius:18px;margin-top:24px;">
-    <div style="font-size:1.1rem;color:#3a5a80;margin-bottom:12px;font-family:'Noto Sans SC',sans-serif;">请登录后使用收获本</div>
-    <div style="font-size:0.85rem;color:#7a90a8;margin-bottom:24px;font-family:'Noto Sans SC',sans-serif;">登录后即可记录你的释放收获、查看释放数据、与他人分享</div>
-    <button class="login-hint-btn" onclick="openAuthG()" style="font-size:0.95rem;padding:10px 32px;">登 录 / 注 册</button>
-  </div>
 
+  <!-- 我的释放数据 卡片（可折叠） -->
+  <!-- 网站版：我的收获 / 收获墙 两个 Tab -->
   <div class="tabs-bar">
-    <button class="tab-btn active" id="tab-mine" onclick="switchGainTab('mine')">我的收获</button>
-    <button class="tab-btn" id="tab-shared" onclick="switchGainTab('shared')">收获墙</button>
+    <button class="tab-btn active" id="tab-mine" onclick="switchGainTab('mine')" data-i18n="gains.wall.tabMine">我的收获</button>
+    <button class="tab-btn" id="tab-shared" onclick="switchGainTab('shared')" data-i18n="gains.wall.tabWall">收获墙</button>
   </div>
-
   <div class="tab-panel active" id="panel-mine">
 
-    <div class="stats-card" id="statsCard">
-      <div class="stats-header" onclick="toggleStatsCard()">
-        <span class="stats-title">📊 我的释放数据</span>
-        <span class="stats-toggle">▼</span>
-      </div>
-      <div class="stats-body" id="statsBody">
-        <div class="stats-empty">加载中…</div>
-      </div>
+  <div class="stats-card" id="statsCard">
+    <div class="stats-header" onclick="toggleStatsCard()">
+      <span class="stats-title" data-i18n="gains.statsTitle">📊 我的释放数据</span>
+      <span class="stats-toggle">▼</span>
     </div>
-
-    <!-- 情绪趋势图 -->
-    <div class="stats-card" id="emotionCard" style="margin-bottom:16px;">
-      <div class="stats-header" onclick="toggleEmotionCard()">
-        <span class="stats-title">🫧 情绪趋势</span>
-        <span class="stats-toggle" id="emotionToggle">▼</span>
-      </div>
-      <div class="stats-body" id="emotionBody">
-        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-          <button class="gain-sort-btn active" id="etab-week" onclick="setEmotionTab('week')">本周</button>
-          <button class="gain-sort-btn" id="etab-month" onclick="setEmotionTab('month')">本月</button>
-          <button class="gain-sort-btn" id="etab-three" onclick="setEmotionTab('three')">三个月</button>
-          <button class="gain-sort-btn" id="etab-all" onclick="setEmotionTab('all')">全部</button>
-        </div>
-        <div style="display:flex;gap:10px;margin-bottom:6px;font-size:0.68rem;color:#7a9ab0;font-family:'Noto Sans SC',sans-serif;">
-<span>每日签到<span style="display:inline-block;width:20px;height:2px;background:#5b8fc9;margin-left:3px;vertical-align:middle;border-top:2px dashed #5b8fc9;"></span></span>
-<span>释放后记录<span style="display:inline-block;width:20px;height:2px;margin-left:3px;vertical-align:middle;border-top:2px dashed #c9920a;"></span></span>
-
-        </div>
-        <div style="position:relative;width:100%;height:220px;">
-          <canvas id="emotionCanvas" style="display:block;width:100%;height:220px;"></canvas>
-        </div>
-        <div id="emotionEmpty" style="display:none;font-size:0.78rem;color:#8aaac0;font-family:'Noto Sans SC',sans-serif;text-align:center;padding:20px 0;">
-          还没有情绪记录，每天下午2点的签到推送帮你追踪情绪变化 🌊
-        </div>
-      </div>
-    </div>
-
-    <div style="font-size:0.72rem;color:#5a7aa0;font-family:'Noto Sans SC',sans-serif;margin-bottom:10px;letter-spacing:0.04em;">记录每一次释放后的收获与领悟</div>
-    <div class="gain-cats" id="gainCatsSb">
-      <button class="gain-cat active" data-cat="健康" onclick="selectCat(this,'sb')">🌿 健康</button>
-      <button class="gain-cat" data-cat="财富" onclick="selectCat(this,'sb')">💰 财富</button>
-      <button class="gain-cat" data-cat="SP" onclick="selectCat(this,'sb')">💞 SP</button>
-      <button class="gain-cat" data-cat="人际关系" onclick="selectCat(this,'sb')">🤝 人际关系</button>
-      <button class="gain-cat" data-cat="学业" onclick="selectCat(this,'sb')">📚 学业</button>
-      <button class="gain-cat" data-cat="工作" onclick="selectCat(this,'sb')">💼 工作</button>
-      <button class="gain-cat" data-cat="其他" onclick="selectCat(this,'sb')">✨ 其他</button>
-    </div>
-    <div class="gain-input-row" style="margin-top:10px;">
-      <input type="text" id="gainInputSb" placeholder="写下你释放后的收获…" onkeydown="if(event.key==='Enter')submitGainSb()" />
-      <button onclick="submitGainSb()">记录</button>
-    </div>
-    <div class="gain-section-title" id="myGainTitleSb">我的收获记录</div>
-    <ul class="gain-list" id="myGainListSb"><li class="gain-loading">加载中…</li></ul>
+    <div class="stats-body" id="statsBody">
+      <div class="stats-empty" data-i18n="sa.loading">加载中…</div>
+    </div><script>I18N.apply(document.getElementById("statsBody"));</script>
   </div>
 
+  <!-- 情绪趋势图 -->
+  <div class="stats-card" id="emotionCard" style="margin-bottom:16px;">
+    <div class="stats-header" onclick="toggleEmotionCard()">
+      <span class="stats-title" data-i18n="gains.emotionTitle">🫧 情绪趋势</span>
+      <span class="stats-toggle" id="emotionToggle">▼</span>
+    </div>
+    <div class="stats-body" id="emotionBody">
+      <div class="no-gap-row" style="display:flex;margin-bottom:2px;flex-wrap:wrap;">
+        <button class="gain-sort-btn active" id="etab-week" onclick="setEmotionTab('week')" data-i18n="gains.tab.week">本周</button>
+        <button class="gain-sort-btn" id="etab-month" onclick="setEmotionTab('month')" data-i18n="gains.tab.month">本月</button>
+        <button class="gain-sort-btn" id="etab-three" onclick="setEmotionTab('three')" data-i18n="gains.tab.three">三个月</button>
+        <button class="gain-sort-btn" id="etab-all" onclick="setEmotionTab('all')" data-i18n="gains.tab.all">全部</button>
+      </div>
+      <div class="legend-row" style="display:flex;margin-bottom:6px;font-size:0.68rem;color:#7a9ab0;font-family:var(--font-sans);">
+        <span><span data-i18n="gains.legend.checkin">每日签到</span><span style="display:inline-block;width:20px;height:2px;margin-left:3px;vertical-align:middle;border-top:2px dashed #5b8fc9;"></span></span>
+        <span><span data-i18n="gains.legend.release">释放后记录</span><span style="display:inline-block;width:20px;height:2px;margin-left:3px;vertical-align:middle;border-top:2px dashed #c9920a;"></span></span>
+      </div>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="emotionCanvas" style="display:block;width:100%;height:220px;"></canvas>
+        <div class="emotion-empty-hint" id="emotionEmpty"><span data-i18n="gains.emotionEmptyHint">每天签到后，这里会出现你的情绪曲线 🌊</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 写新收获 -->
+  <div style="font-size:0.72rem;color:#5a7aa0;font-family:var(--font-sans);margin-bottom:10px;letter-spacing:0.04em;" data-i18n="gains.hint">记录每一次释放后的收获与领悟</div>
+  <!-- data-cat 是存进数据库的分类值，保持简体不变；按钮上显示的文字才翻译 -->
+  <div class="gain-cats" id="gainCatsSb">
+    <button class="gain-cat active" data-cat="" onclick="selectCat(this,'sb')"><span data-i18n="gains.tab.all">全部</span></button>
+    <button class="gain-cat" data-cat="健康" onclick="selectCat(this,'sb')">🌿 <span data-i18n="gains.cat.health">健康</span></button>
+    <button class="gain-cat" data-cat="财富" onclick="selectCat(this,'sb')">💰 <span data-i18n="gains.cat.wealth">财富</span></button>
+    <button class="gain-cat" data-cat="SP" onclick="selectCat(this,'sb')">💞 <span data-i18n="gains.cat.sp">SP</span></button>
+    <button class="gain-cat" data-cat="人际关系" onclick="selectCat(this,'sb')">🤝 <span data-i18n="gains.cat.relationships">人际关系</span></button>
+    <button class="gain-cat" data-cat="学业" onclick="selectCat(this,'sb')">📚 <span data-i18n="gains.cat.study">学业</span></button>
+    <button class="gain-cat" data-cat="工作" onclick="selectCat(this,'sb')">💼 <span data-i18n="gains.cat.work">工作</span></button>
+    <button class="gain-cat" data-cat="其他" onclick="selectCat(this,'sb')">✨ <span data-i18n="gains.cat.other">其他</span></button>
+  </div>
+  <div class="gain-input-row" style="margin-top:10px;">
+    <input type="text" id="gainInputSb" placeholder="写下你释放后的收获…" data-i18n-placeholder="gains.placeholder"
+           onkeydown="if(event.key==='Enter')submitGainSb()" />
+    <button onclick="submitGainSb()" data-i18n="gains.submit">记录</button>
+  </div>
+
+  <!-- 我的收获记录（标题由 JS 填写，因为要显示条数） -->
+  <div class="gain-section-title" id="myGainTitleSb">我的收获记录</div>
+  <ul class="gain-list" id="myGainListSb"><li class="gain-loading" data-i18n="sa.loading">加载中…</li></ul><script>I18N.apply(document.getElementById("myGainListSb"));</script>
+
+  </div><!-- /panel-mine -->
+
+  <!-- 收获墙（data-filter 是存进数据库的分类值，保持简体不变） -->
   <div class="tab-panel" id="panel-shared">
     <div class="gain-filter-row">
-      <span class="gain-filter-label">筛选：</span>
-      <button class="gain-filter active" data-filter="all" onclick="selectFilterSb(this)">全部</button>
+      <span class="gain-filter-label" data-i18n="gains.wall.filter">筛选：</span>
+      <button class="gain-filter active" data-filter="all" onclick="selectFilterSb(this)" data-i18n="gains.tab.all">全部</button>
       <button class="gain-filter" data-filter="健康" onclick="selectFilterSb(this)">🌿</button>
       <button class="gain-filter" data-filter="财富" onclick="selectFilterSb(this)">💰</button>
       <button class="gain-filter" data-filter="SP" onclick="selectFilterSb(this)">💞</button>
@@ -414,366 +508,776 @@ window.addEventListener('resize',resize);resize();draw();
       <button class="gain-filter" data-filter="工作" onclick="selectFilterSb(this)">💼</button>
       <button class="gain-filter" data-filter="其他" onclick="selectFilterSb(this)">✨</button>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;">
-      <div class="gain-section-title" id="sharedGainTitleSb" style="margin:0;">收获墙</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;gap:8px;">
+      <div class="gain-section-title" id="sharedGainTitleSb" style="margin:0;" data-i18n="gains.wall.tabWall">收获墙</div>
       <div style="display:flex;gap:6px;">
-        <button class="gain-sort-btn active" id="sortLikesSb" onclick="setSortSb('likes')">❤️ 最多赞</button>
-        <button class="gain-sort-btn" id="sortTimeSb" onclick="setSortSb('time')">🕐 最新</button>
+        <button class="gain-sort-btn active" id="sortLikesSb" onclick="setSortSb('likes')" data-i18n="gains.wall.sortLikes">❤️ 最多赞</button>
+        <button class="gain-sort-btn" id="sortTimeSb" onclick="setSortSb('time')" data-i18n="gains.wall.sortNew">🕐 最新</button>
       </div>
     </div>
-    <ul class="gain-list" id="sharedGainListSb"><li class="gain-loading">加载中…</li></ul>
+    <ul class="gain-list" id="sharedGainListSb"><li class="gain-loading" data-i18n="sa.loading">加载中…</li></ul>
   </div>
 
 </div>
 
-<div id="auth-overlay-gains" onclick="if(event.target===this)closeAuthG()">
-  <div class="auth-card-g">
-    <button class="auth-close-g" onclick="closeAuthG()">✕</button>
-    <div class="auth-title-g">Freed</div>
-    <div class="auth-subtitle-g">登录以跨设备同步你的收获</div>
-    <div class="auth-tabs-g">
-      <button class="auth-tab-g active" id="g-tab-login" onclick="switchAuthTabG('login')">登录</button>
-      <button class="auth-tab-g" id="g-tab-signup" onclick="switchAuthTabG('signup')">注册</button>
-    </div>
-    <input type="text" id="g-auth-nickname" class="auth-input-g" placeholder="昵称" maxlength="20" style="display:none;" />
-    <input type="email" id="g-auth-email" class="auth-input-g" placeholder="邮箱" autocomplete="email" />
-    <input type="password" id="g-auth-password" class="auth-input-g" placeholder="密码（至少 6 位）" autocomplete="current-password" />
-    <button class="auth-submit-g" id="g-auth-submit-btn" onclick="doAuthSubmitG()">登 录</button>
-    <div class="auth-msg-g" id="g-auth-msg"></div>
-  </div>
 </div>
 
 <script>
+const T = I18N.t;
+// 英文单复数：有 key.one 就在 n=1 时使用
+function TP(key, n, vars) {
+  vars = Object.assign({ n: n }, vars || {});
+  if (n === 1) { const s = T(key + '.one', vars); if (s !== key + '.one') return s; }
+  return T(key, vars);
+}
+document.getElementById('myGainTitleSb').textContent = T('gains.myGains');
+
 const currentLang = 'zh';
 const CAT_ICONS = {'健康':'🌿','财富':'💰','SP':'💞','人际关系':'🤝','学业':'📚','工作':'💼','其他':'✨'};
+// 数据库里存的分类值（简体）→ 语言包编号
+const CAT_KEYS  = {'健康':'health','财富':'wealth','SP':'sp','人际关系':'relationships','学业':'study','工作':'work','其他':'other'};
+function catLabel(c) { return CAT_KEYS[c] ? T('gains.cat.' + CAT_KEYS[c]) : c; }
 const SUPA_URL  = 'https://ryoaxziysgdkjcjiuqti.supabase.co';
 const SUPA_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5b2F4eml5c2dka2pjaml1cXRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDg2MDAsImV4cCI6MjA4OTA4NDYwMH0.ORG_8Ue8LjYfReMvKo1iQOFNGN7fcTz1_fMs8Gq1Kds';
 const GAIN_MAX = 500;
+
+// ════════════════════════════════════════
+// Supabase 客户端 + 登录态
+// ════════════════════════════════════════
+
+// 兼容老用户：如果之前用过 'freed-auth' 这个 key，迁移到默认 key
 const DEFAULT_STORAGE_KEY = 'sb-ryoaxziysgdkjcjiuqti-auth-token';
 try {
   const oldVal = localStorage.getItem('freed-auth');
   const newVal = localStorage.getItem(DEFAULT_STORAGE_KEY);
-  if (oldVal && !newVal) localStorage.setItem(DEFAULT_STORAGE_KEY, oldVal);
+  if (oldVal && !newVal) {
+    localStorage.setItem(DEFAULT_STORAGE_KEY, oldVal);
+  }
 } catch(_) {}
+
 const supaAuth = window.supabase.createClient(SUPA_URL, SUPA_KEY, {
-  global: { fetch: window.freedFetch },
-  auth: { persistSession:true, autoRefreshToken:true, storageKey:'sb-ryoaxziysgdkjcjiuqti-auth-token' }
+    global: { fetch: window.freedFetch || window.fetch.bind(window) },
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    storageKey: 'sb-ryoaxziysgdkjcjiuqti-auth-token',
+  }
 });
 window.freedSupa = supaAuth;
-let currentUser = null;
-let gainSelectedCat = '健康';
+let currentUser = null;          // 当前登录的 user 对象（null 表示未登录）
+let migrationDone = false;       // 防止重复迁移本地数据
+
+// ════════════════════════════════════════
+// 状态
+// ════════════════════════════════════════
+let gainSelectedCat = '';
+
+// ════════════════════════════════════════
+// 本地存储工具
+// ════════════════════════════════════════
+function getMyItems() {
+  try { return JSON.parse(localStorage.getItem('freed-my-gains') || '[]'); } catch(e) { return []; }
+}
+function saveMyItems(items) {
+  try { localStorage.setItem('freed-my-gains', JSON.stringify(items)); } catch(e) {}
+}
+function tf(key, n) {
+  if (key === 'my_gains') return T('gains.myGainsCount', { n: n });
+  if (key === 'gain_recorded') return T('gains.recorded', { cat: catLabel(n) });
+  if (key === 'shared_gains') return T('gains.wall.count', { n: n });
+  return key;
+}
+function showToast(msg) {
+  var el = document.getElementById('gainsToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'gainsToast';
+    el.style.cssText = 'position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:rgba(10,40,80,0.85);color:#fff;padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;transition:opacity 0.4s;pointer-events:none;';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.opacity = '1';
+  clearTimeout(el._t);
+  el._t = setTimeout(function() { el.style.opacity = '0'; }, 2500);
+}
+
+async function supaFetch(path, opts = {}) {
+  // 默认用 anon key（读取最稳定）
+  // 写入带 user_id 的记录时，传 useAuth: true 用 user token
+  let token = SUPA_KEY;
+  if (opts.useAuth) {
+    try {
+      const sess = await supaAuth.auth.getSession();
+      const t = sess && sess.data && sess.data.session && sess.data.session.access_token;
+      if (t) token = t;
+    } catch(_) {}
+    delete opts.useAuth;
+  }
+  const res = await (window.freedFetch || fetch)(SUPA_URL + path, {
+    ...opts,
+    headers: {
+      'apikey': SUPA_KEY,
+      'Authorization': 'Bearer ' + token,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation',
+      ...(opts.headers || {})
+    }
+  });
+  if (!res.ok) return null;
+  const ct = res.headers.get('content-type') || '';
+  return ct.includes('json') ? res.json() : res.text();
+}
+
+
+// ════════════════════════════════════════
+// 释放数据折叠
+// ════════════════════════════════════════
+function toggleStatsCard() {
+  const card = document.getElementById('statsCard');
+  const collapsed = card.classList.toggle('collapsed');
+  // 用户主动收起后，本次会话内保持收起状态
+  try {
+    if (collapsed) sessionStorage.setItem('freed-stats-collapsed', '1');
+    else sessionStorage.removeItem('freed-stats-collapsed');
+  } catch(_) {}
+}
+// 初始化折叠状态：会话内有标记 → 收起；否则展开
+(function initStatsCollapse(){
+  try {
+    if (sessionStorage.getItem('freed-stats-collapsed') === '1') {
+      document.addEventListener('DOMContentLoaded', function(){
+        document.getElementById('statsCard').classList.add('collapsed');
+      });
+    }
+  } catch(_) {}
+})();
+
+
+// ════════════════════════════════════════
+// 渲染收获列表
+// ════════════════════════════════════════
+function renderGainList(el, items, isShared) {
+  if (!items.length) {
+    el.innerHTML = '<li class="gain-empty" style="padding:20px 0;text-align:center;color:#8aaac0;font-size:0.78rem;">' + (isShared ? T('gains.wall.empty') : T('gains.listEmpty')) + '</li>';
+    return;
+  }
+  el.innerHTML = items.map(function(item) {
+    const icon = CAT_ICONS[item.cat] || '🌸';
+    const badge = item.cat ? '<span class="gain-badge">' + icon + ' ' + escapeHtml(catLabel(item.cat)) + '</span>' : '';
+    const likes = item.likes || 0;
+
+    // ── 收获墙（网站版） ──
+    if (isShared) {
+      const liked = likedKeys.has(item.id + '');
+      const likeBtn = '<button class="gain-like-btn ' + (liked ? 'liked' : '') + '" onclick="likeGain(\'' + item.id + '\', this)">' +
+        (liked ? '❤️' : '🤍') + ' <span class="gain-like-count">' + (likes > 0 ? likes : T('gains.wall.like')) + '</span></button>';
+      // ⋯ 菜单：别人的内容 = 举报/屏蔽；自己的内容 = 从收获墙撤回
+      const isOwn = currentUser && item.user_id && item.user_id === currentUser.id;
+      const moreBtn = isOwn
+        ? '<button class="gain-warn-btn" onclick="openMyPublicMenu(\'' + item.id + '\')">⋯</button>'
+        : (currentUser && item.user_id
+            ? '<button class="gain-warn-btn" onclick="openWarnMenu(\'' + item.id + '\', \'' + item.user_id + '\')">⋯</button>'
+            : '');
+      return '<li class="gain-item shared">' +
+        '<span class="gain-text">' + escapeHtml(item.text) + '</span>' +
+        '<div class="gain-footer">' +
+        '<div class="footer-left" style="display:flex;align-items:center;">' + badge +
+        '<span class="gain-meta">' + formatRelTime(item.ts) + '</span></div>' +
+        '<div style="display:flex;align-items:center;gap:4px;">' + likeBtn + moreBtn + '</div>' +
+        '</div></li>';
+    }
+
+    // ── 我的收获：登录用户可以贴上收获墙 ──
+    const likeStr = likes > 0 ? ' ❤️ ' + likes : '';
+    const shareBtn = !currentUser ? '<span class="gain-meta">' + (likes > 0 ? '❤️ ' + likes : '') + '</span>'
+      : (cachedSharedIds.has(String(item.id))
+          ? '<button class="gain-share-btn shared" disabled>' + T('gains.wall.onWall') + likeStr + '</button>'
+          : '<button class="gain-share-btn" onclick="shareGain(\'' + item.id + '\', this)">' + T('gains.wall.share') + '</button>');
+    return '<li class="gain-item">' +
+      '<span class="gain-text">' + escapeHtml(item.text) + '</span>' +
+      '<div class="gain-footer">' +
+      '<div class="footer-left" style="display:flex;align-items:center;">' + badge +
+      '<span class="gain-meta">' + formatRelTime(item.ts) + '</span></div>' +
+      shareBtn +
+      '</div></li>';
+  }).join('');
+}
+
+// ════════════════════════════════════════
+// 加载「我的收获」数据 — 同时更新列表和统计
+// 登录用户：从云端拉自己的记录（一次拉取，列表+统计共用）
+// 未登录用户：从 localStorage 读
+// ════════════════════════════════════════
+let cachedMyItems = null;  // 缓存当前用户的"我的收获"数据
+let cachedSharedIds = new Set(); // 网站版：已贴上收获墙的 gain_entries id
 let gainSelectedFilterSb = 'all';
 let gainSortSb = 'likes';
 let activeGainTab = 'mine';
 const likedKeys = new Set();
 
-function getMyItems() { try { return JSON.parse(localStorage.getItem('freed-my-gains')||'[]'); } catch(e) { return []; } }
-function saveMyItems(items) { try { localStorage.setItem('freed-my-gains',JSON.stringify(items)); } catch(e) {} }
-function tf(key,n) {
-  const map={'my_gains':'我的收获记录（'+n+' 条）','shared_gains':'收获墙（'+n+' 条）','gain_recorded':'✨ 已记录到 '+n};
-  return map[key]||key;
+// 2026-11-23：打开就先显示上次的记录（存在手机里），云端新数据回来后再刷新；
+// 情绪趋势图和「我的收获」同时开始加载，不再一个等一个
+function gainsCacheKey() { return currentUser ? 'freed_gains_cache_' + currentUser.id : null; }
+function readGainsCache() {
+  try { const k = gainsCacheKey(); const v = k && JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v : null; }
+  catch(_) { return null; }
 }
-function showToast(msg) {
-  var el=document.getElementById('gainsToast');
-  if(!el){el=document.createElement('div');el.id='gainsToast';el.style.cssText='position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:rgba(10,40,80,0.85);color:#fff;padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;transition:opacity 0.4s;pointer-events:none;';document.body.appendChild(el);}
-  el.textContent=msg;el.style.opacity='1';clearTimeout(el._t);el._t=setTimeout(function(){el.style.opacity='0';},2500);
+function writeGainsCache(items) {
+  try { const k = gainsCacheKey(); if (k) localStorage.setItem(k, JSON.stringify(items)); } catch(_) {}
 }
-async function supaFetch(path,opts={}) {
-  let token=SUPA_KEY;
-  if(opts.useAuth){try{const sess=await supaAuth.auth.getSession();const t=sess&&sess.data&&sess.data.session&&sess.data.session.access_token;if(t)token=t;}catch(_){}delete opts.useAuth;}
-  const res=await freedFetch(SUPA_URL+path,{...opts,headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json','Prefer':'return=representation',...(opts.headers||{})}});
-  if(!res.ok)return null;
-  const ct=res.headers.get('content-type')||'';
-  return ct.includes('json')?res.json():res.text();
+// 趋势图的代码写在页面后面，页面还没读到那里时等读完再画
+function kickEmotionChart() {
+  if (typeof loadEmotionChart === 'function') loadEmotionChart();
+  else document.addEventListener('DOMContentLoaded', function() { loadEmotionChart(); }, { once: true });
 }
-
-function switchGainTab(tab) {
-  activeGainTab=tab;
-  document.getElementById('tab-mine').classList.toggle('active',tab==='mine');
-  document.getElementById('tab-shared').classList.toggle('active',tab==='shared');
-  document.getElementById('panel-mine').classList.toggle('active',tab==='mine');
-  document.getElementById('panel-shared').classList.toggle('active',tab==='shared');
-  if(tab==='shared'){loadSharedGains();}
-  else{if(cachedMyItems!==null){renderStatsFromCache();}else{loadMyData();}}
+function showMyItems(myItems) {
+  const myEl = document.getElementById('myGainListSb');
+  const myTitleEl = document.getElementById('myGainTitleSb');
+  cachedMyItems = myItems;
+  // 根据当前选中的分类过滤显示（未选 = 显示全部）
+  const displayItems = gainSelectedCat
+    ? myItems.filter(it => it.cat === gainSelectedCat)
+    : myItems;
+  // 更新列表标题（用过滤后的数量）和列表
+  if (myTitleEl) myTitleEl.textContent = tf('my_gains', displayItems.length);
+  renderGainList(myEl, displayItems);
+  // 更新统计（统计始终基于全部数据）
+  renderStatsFromCache();
 }
-
-function toggleStatsCard() {
-  const card=document.getElementById('statsCard');
-  const collapsed=card.classList.toggle('collapsed');
-  try{if(collapsed)sessionStorage.setItem('freed-stats-collapsed','1');else sessionStorage.removeItem('freed-stats-collapsed');}catch(_){}
-}
-(function initStatsCollapse(){try{if(sessionStorage.getItem('freed-stats-collapsed')==='1'){document.addEventListener('DOMContentLoaded',function(){document.getElementById('statsCard').classList.add('collapsed');});}}catch(_){}})();
-
-function renderGainList(el,items,isShared) {
-  if(!items.length){const t=isShared?'收获墙还是空的，成为第一个贴上去的人吧 🌟':'还没有记录，写下第一条收获吧 🌊';el.innerHTML='<li class="gain-empty" style="padding:20px 0;text-align:center;color:#8aaac0;font-size:0.78rem;">'+t+'</li>';return;}
-  el.innerHTML=items.map(function(item){
-    const icon=CAT_ICONS[item.cat]||'🌸';
-    const badge=item.cat?'<span class="gain-badge">'+icon+' '+item.cat+'</span>':'';
-    const likes=item.likes||0;
-    if(isShared){
-      const itemId=item.id+'';const liked=likedKeys.has(itemId);
-      const likeBtn='<button class="gain-like-btn '+(liked?'liked':'')+'" onclick="likeGain(\''+item.id+'\', this)">'+(liked?'❤️':'🤍')+' <span class="gain-like-count">'+(likes>0?likes:'赞')+'</span></button>';
-      const isOwn=currentUser&&item.user_id&&item.user_id===currentUser.id;
-      const moreBtn=isOwn?'<button class="gain-warn-btn" onclick="openMyPublicMenu(\''+item.id+'\')">⋯</button>':(currentUser&&item.user_id&&item.user_id!==currentUser.id?'<button class="gain-warn-btn" onclick="openWarnMenu(\''+item.id+'\', \''+item.user_id+'\')">⋯</button>':'');
-      return '<li class="gain-item shared"><span class="gain-text">'+escapeHtml(item.text)+'</span><div class="gain-footer"><div style="display:flex;align-items:center;gap:6px;">'+badge+'<span class="gain-meta">'+formatRelTime(item.ts)+'</span></div><div style="display:flex;align-items:center;gap:4px;">'+likeBtn+moreBtn+'</div></div></li>';
-    }
-    const isAlreadyShared=currentUser&&cachedSharedIds.has(String(item.id));
-    const likeStr=likes>0?' ❤️ '+likes:'';
-    const shareBtn=currentUser?(isAlreadyShared?'<button class="gain-share-btn shared" disabled>🌟 已上墙'+likeStr+'</button>':'<button class="gain-share-btn" onclick="shareGain(\''+item.id+'\', this)">📝 贴上收获墙</button>'):'';
-    return '<li class="gain-item"><span class="gain-text">'+escapeHtml(item.text)+'</span><div class="gain-footer"><div style="display:flex;align-items:center;gap:6px;">'+badge+'<span class="gain-meta">'+formatRelTime(item.ts)+'</span></div><div style="display:flex;align-items:center;gap:6px;">'+shareBtn+'</div></div></li>';
-  }).join('');
-}
-
-let cachedMyItems=null;
-let cachedSharedIds=new Set();
 
 async function loadMyData() {
-  const myEl=document.getElementById('myGainListSb');
-  const myTitleEl=document.getElementById('myGainTitleSb');
-  let myItems=[];
-  if(currentUser){
-    myEl.innerHTML='<li class="gain-loading">加载中…</li>';
-    try{
-      const [rows,sharedRows]=await Promise.all([
-        supaFetch('/rest/v1/gain_entries?user_id=eq.'+currentUser.id+'&select=*&order=ts.desc&limit='+GAIN_MAX),
-        supaFetch('/rest/v1/gain_public?user_id=eq.'+currentUser.id+'&select=id&limit=1000'),
-      ]);
-      myItems=rows||[];
-      cachedSharedIds=new Set((sharedRows||[]).map(r=>String(r.id)));
-    }catch(e){myItems=[];}
-  }else{myItems=getMyItems();cachedSharedIds=new Set();}
-  cachedMyItems=myItems;
-  if(myTitleEl)myTitleEl.textContent=tf('my_gains',myItems.length);
-  renderGainList(myEl,myItems,false);
-  renderStatsFromCache();
-  loadEmotionChart();
+  const myEl = document.getElementById('myGainListSb');
+  kickEmotionChart();
+
+  if (!currentUser) {
+    // 未登录：从 localStorage 读
+    showMyItems(getMyItems());
+    return;
+  }
+
+  // 登录用户：先显示手机里存的上次记录，没有才显示「加载中」
+  const cached = readGainsCache();
+  if (cached) showMyItems(cached);
+  else myEl.innerHTML = '<li class="gain-loading">' + T('sa.loading') + '</li>';
+
+  // 再从云端拉最新的
+  let rows = null;
+  try {
+    const res = await Promise.all([
+      supaFetch('/rest/v1/gain_entries?user_id=eq.' + currentUser.id + '&select=*&order=ts.desc&limit=' + GAIN_MAX),
+      supaFetch('/rest/v1/gain_public?user_id=eq.' + currentUser.id + '&select=id&limit=1000').catch(function () { return null; }),
+    ]);
+    rows = res[0];
+    // 网站版：记下已贴上收获墙的 id（gain_public 和 gain_entries 用同一个 id）
+    if (Array.isArray(res[1])) cachedSharedIds = new Set(res[1].map(r => String(r.id)));
+  } catch(e) {
+    console.error('Load my gains error:', e);
+  }
+  if (Array.isArray(rows)) {
+    writeGainsCache(rows);
+    showMyItems(rows);
+  } else if (!cached) {
+    showMyItems([]);   // 拉取失败又没有存的记录：显示空
+  }
 }
 
-async function loadMyGains(){return loadMyData();}
+// 兼容旧调用名
+async function loadMyGains() { return loadMyData(); }
 
-async function shareGain(entryId,btn) {
-  if(!currentUser)return;
-  btn.disabled=true;btn.textContent='分享中…';
-  const item=(cachedMyItems||[]).find(it=>String(it.id)===String(entryId));
-  if(!item){btn.disabled=false;btn.textContent='📝 贴上收获墙';showToast('找不到这条收获，请刷新后重试');return;}
-  try{
-    await supaFetch('/rest/v1/gain_public',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({id:item.id,text:item.text,cat:item.cat,ts:item.ts,likes:item.likes||0,user_id:currentUser.id}),useAuth:true});
-    cachedSharedIds.add(String(entryId));btn.textContent='🌟 已上墙';btn.classList.add('shared');btn.disabled=true;showToast('🌟 已贴上收获墙，鼓励了更多人');
-  }catch(e){btn.disabled=false;btn.textContent='📝 贴上收获墙';showToast('贴上失败，请重试');}
+// 网站版：未登录时「登录」按钮 → 回 web.html 登录，登录后回到收获本
+function openAuthG() {
+  window.location.href = 'web.html?login=1&redirect=' + encodeURIComponent(window.location.href);
+}
+
+// ════════════════════════════════════════
+// 网站版：收获墙
+// ════════════════════════════════════════
+function switchGainTab(tab) {
+  activeGainTab = tab;
+  document.getElementById('tab-mine').classList.toggle('active', tab === 'mine');
+  document.getElementById('tab-shared').classList.toggle('active', tab === 'shared');
+  document.getElementById('panel-mine').classList.toggle('active', tab === 'mine');
+  document.getElementById('panel-shared').classList.toggle('active', tab === 'shared');
+  if (tab === 'shared') loadSharedGains();
+  else if (cachedMyItems === null) loadMyData();
+}
+
+async function shareGain(entryId, btn) {
+  if (!currentUser) return;
+  btn.disabled = true;
+  btn.textContent = T('gains.wall.sharing');
+  const item = (cachedMyItems || []).find(it => String(it.id) === String(entryId));
+  if (!item) {
+    btn.disabled = false;
+    btn.textContent = T('gains.wall.share');
+    showToast(T('gains.wall.notFound'));
+    return;
+  }
+  try {
+    await supaFetch('/rest/v1/gain_public', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ id: item.id, text: item.text, cat: item.cat, ts: item.ts, likes: item.likes || 0, user_id: currentUser.id }),
+      useAuth: true,
+    });
+    cachedSharedIds.add(String(entryId));
+    btn.textContent = T('gains.wall.onWall');
+    btn.classList.add('shared');
+    btn.disabled = true;
+    showToast(T('gains.wall.shared'));
+  } catch(e) {
+    console.error('Share gain error:', e);
+    btn.disabled = false;
+    btn.textContent = T('gains.wall.share');
+    showToast(T('gains.wall.shareFailed'));
+  }
 }
 
 async function loadSharedGains() {
-  const sharedEl=document.getElementById('sharedGainListSb');
-  const titleEl=document.getElementById('sharedGainTitleSb');
-  sharedEl.innerHTML='<li class="gain-loading">加载中…</li>';
-  try{
-    const order=gainSortSb==='likes'?'likes.desc,ts.desc':'ts.desc';
-    let url=`/rest/v1/gain_public?select=*&order=${order}&limit=${GAIN_MAX}`;
-    if(gainSelectedFilterSb!=='all')url+=`&cat=eq.${encodeURIComponent(gainSelectedFilterSb)}`;
-    let items=await supaFetch(url);
-    const blockedUsers=getBlockedUsers();const reportedIds=getReportedIds();
-    items=(items||[]).filter(it=>{if(it.user_id&&blockedUsers.indexOf(it.user_id)!==-1)return false;if(it.id&&reportedIds.indexOf(it.id+'')!==-1)return false;return true;});
-    if(titleEl)titleEl.textContent=tf('shared_gains',items.length);
-    renderGainList(sharedEl,items,true);
-  }catch(e){sharedEl.innerHTML='<li class="gain-empty">加载失败</li>';}
+  const sharedEl = document.getElementById('sharedGainListSb');
+  const titleEl  = document.getElementById('sharedGainTitleSb');
+  sharedEl.innerHTML = '<li class="gain-loading">' + T('sa.loading') + '</li>';
+  try {
+    const order = gainSortSb === 'likes' ? 'likes.desc,ts.desc' : 'ts.desc';
+    let url = '/rest/v1/gain_public?select=*&order=' + order + '&limit=' + GAIN_MAX;
+    if (gainSelectedFilterSb !== 'all') url += '&cat=eq.' + encodeURIComponent(gainSelectedFilterSb);
+    let items = await supaFetch(url);
+    const blockedUsers = getBlockedUsers();
+    const reportedIds  = getReportedIds();
+    items = (items || []).filter(it => {
+      if (it.user_id && blockedUsers.indexOf(it.user_id) !== -1) return false;
+      if (it.id && reportedIds.indexOf(it.id + '') !== -1) return false;
+      return true;
+    });
+    if (titleEl) titleEl.textContent = tf('shared_gains', items.length);
+    renderGainList(sharedEl, items, true);
+  } catch(e) {
+    console.error('Supabase error:', e);
+    sharedEl.innerHTML = '<li class="gain-empty">' + T('gains.wall.loadFailed') + '</li>';
+  }
 }
 
-function selectCat(btn,ctx){
-  const scopeId=ctx==='sb'?'gainCatsSb':'gainCats';
-  const scope=document.getElementById(scopeId);
-  if(scope)scope.querySelectorAll('.gain-cat').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');gainSelectedCat=btn.dataset.cat;
-}
-function selectFilterSb(btn){
-  document.querySelectorAll('#panel-shared .gain-filter').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');gainSelectedFilterSb=btn.dataset.filter;loadSharedGains();
-}
-function setSortSb(s){
-  gainSortSb=s;
-  document.getElementById('sortLikesSb').classList.toggle('active',s==='likes');
-  document.getElementById('sortTimeSb').classList.toggle('active',s==='time');
+function selectFilterSb(btn) {
+  document.querySelectorAll('#panel-shared .gain-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  gainSelectedFilterSb = btn.dataset.filter;
   loadSharedGains();
 }
 
-const BANNED_WORDS=['傻逼','沙比','煞笔','傻x','sb','智障','脑残','废物','贱人','婊子','狗东西','畜生','滚蛋','去死','该死','王八蛋','混蛋','操你','草你','日你','fuck','shit','bitch','asshole','idiot','色情','黄片','av','做爱','性交','裸照','约炮','一夜情','卖淫','嫖娼','阴茎','阴道','性器','自慰','发骚','骚货','淫','杀人','砍死','打死','血腥','自杀','自残','炸弹','枪支','贩毒','吸毒','加微信','加我vx','加qq','扫码','返利','代理','刷单','兼职日入','博彩','赌博','彩票','贷款','办卡','引流','推广加','点击链接','www.','.com','.cn','.net'];
-function checkContent(text){if(!text)return{ok:true};const lower=text.toLowerCase();for(let i=0;i<BANNED_WORDS.length;i++){const w=BANNED_WORDS[i].toLowerCase();if(w&&lower.indexOf(w)!==-1)return{ok:false,word:BANNED_WORDS[i]};}return{ok:true};}
-
-async function submitGainSb(){
-  const input=document.getElementById('gainInputSb');const text=input.value.trim();if(!text)return;
-  const check=checkContent(text);if(!check.ok){showToast('内容含有不当词汇，请修改后再发布');return;}
-  input.value='';await _submitGainEntry(text,gainSelectedCat);showToast(tf('gain_recorded',gainSelectedCat));
-  cachedMyItems=null;if(activeGainTab==='mine')loadMyData();
-}
-async function _submitGainEntry(text,cat){
-  const ts=Date.now();const entry={text,cat,ts,likes:0};if(currentUser)entry.user_id=currentUser.id;
-  const myItems=getMyItems();myItems.unshift({text,cat,ts,likes:0});saveMyItems(myItems);
-  try{await supaFetch('/rest/v1/gain_entries',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(entry),useAuth:!!currentUser});}catch(_){}
+function setSortSb(s) {
+  gainSortSb = s;
+  document.getElementById('sortLikesSb').classList.toggle('active', s === 'likes');
+  document.getElementById('sortTimeSb').classList.toggle('active', s === 'time');
+  loadSharedGains();
 }
 
-function getBlockedUsers(){try{return JSON.parse(localStorage.getItem('freed-blocked-users')||'[]');}catch(_){return[];}}
-function saveBlockedUsers(list){try{localStorage.setItem('freed-blocked-users',JSON.stringify(list));}catch(_){}}
-function getReportedIds(){try{return JSON.parse(localStorage.getItem('freed-reported-ids')||'[]');}catch(_){return[];}}
-function saveReportedIds(list){try{localStorage.setItem('freed-reported-ids',JSON.stringify(list));}catch(_){}}
+// 不当词过滤（满足 Apple Guideline 1.2 内容过滤要求）
+const BANNED_WORDS = [
+  '傻逼','沙比','煞笔','傻x','sb','智障','脑残','废物','贱人','婊子',
+  '狗东西','畜生','滚蛋','去死','该死','王八蛋','混蛋','操你','草你','日你',
+  'fuck','shit','bitch','asshole','idiot',
+  '色情','黄片','av','做爱','性交','裸照','约炮','一夜情','卖淫','嫖娼',
+  '阴茎','阴道','性器','自慰','发骚','骚货','淫',
+  '杀人','砍死','打死','血腥','自杀','自残','炸弹','枪支','贩毒','吸毒',
+  '加微信','加我vx','加qq','扫码','返利','代理','刷单','兼职日入',
+  '博彩','赌博','彩票','贷款','办卡','引流','推广加',
+  '点击链接','www.','http://','https://','.com','.cn','.net',
+];
+function checkContent(text) {
+  if (!text) return { ok: true };
+  const lower = text.toLowerCase();
+  for (let i = 0; i < BANNED_WORDS.length; i++) {
+    const w = BANNED_WORDS[i].toLowerCase();
+    if (w && lower.indexOf(w) !== -1) return { ok: false, word: BANNED_WORDS[i] };
+  }
+  return { ok: true };
+}
 
-let _warnTargetEntryId=null;let _warnTargetUserId=null;
-window.openWarnMenu=function(entryId,userId){_warnTargetEntryId=entryId;_warnTargetUserId=userId;document.getElementById('warn-menu-overlay').classList.add('show');};
-window.closeWarnMenu=function(){document.getElementById('warn-menu-overlay').classList.remove('show');};
-window.doReportEntry=async function(){
-  if(!_warnTargetEntryId||!currentUser){closeWarnMenu();return;}
-  const reported=getReportedIds();if(reported.indexOf(_warnTargetEntryId+'')===- 1){reported.push(_warnTargetEntryId+'');saveReportedIds(reported);}
-  try{const sess=await supaAuth.auth.getSession();const token=sess&&sess.data&&sess.data.session&&sess.data.session.access_token;if(token){await freedFetch(SUPA_URL+'/rest/v1/gain_reports',{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({entry_id:_warnTargetEntryId,reporter_id:currentUser.id})});}}catch(e){}
-  closeWarnMenu();showToast('已举报，该内容已从你的视图中移除');loadSharedGains();
+// 举报 / 屏蔽（满足 Apple Guideline 1.2）
+function getBlockedUsers() { try { return JSON.parse(localStorage.getItem('freed-blocked-users') || '[]'); } catch(_) { return []; } }
+function saveBlockedUsers(list) { try { localStorage.setItem('freed-blocked-users', JSON.stringify(list)); } catch(_) {} }
+function getReportedIds() { try { return JSON.parse(localStorage.getItem('freed-reported-ids') || '[]'); } catch(_) { return []; } }
+function saveReportedIds(list) { try { localStorage.setItem('freed-reported-ids', JSON.stringify(list)); } catch(_) {} }
+
+let _warnTargetEntryId = null;
+let _warnTargetUserId  = null;
+window.openWarnMenu = function(entryId, userId) {
+  _warnTargetEntryId = entryId; _warnTargetUserId = userId;
+  document.getElementById('warn-menu-overlay').classList.add('show');
 };
-window.doBlockUser=function(){if(!_warnTargetUserId){closeWarnMenu();return;}const blocked=getBlockedUsers();if(blocked.indexOf(_warnTargetUserId)===-1){blocked.push(_warnTargetUserId);saveBlockedUsers(blocked);}closeWarnMenu();showToast('已屏蔽该用户，其所有内容已隐藏');loadSharedGains();};
+window.closeWarnMenu = function() { document.getElementById('warn-menu-overlay').classList.remove('show'); };
+window.doReportEntry = async function() {
+  if (!_warnTargetEntryId || !currentUser) { closeWarnMenu(); return; }
+  const reported = getReportedIds();
+  if (reported.indexOf(_warnTargetEntryId + '') === -1) { reported.push(_warnTargetEntryId + ''); saveReportedIds(reported); }
+  try {
+    await supaFetch('/rest/v1/gain_reports', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ entry_id: _warnTargetEntryId, reporter_id: currentUser.id }),
+      useAuth: true,
+    });
+  } catch(e) { console.warn('举报上报失败（已本地隐藏）:', e); }
+  closeWarnMenu();
+  showToast(T('gains.wall.reported'));
+  loadSharedGains();
+};
+window.doBlockUser = function() {
+  if (!_warnTargetUserId) { closeWarnMenu(); return; }
+  const blocked = getBlockedUsers();
+  if (blocked.indexOf(_warnTargetUserId) === -1) { blocked.push(_warnTargetUserId); saveBlockedUsers(blocked); }
+  closeWarnMenu();
+  showToast(T('gains.wall.blocked'));
+  loadSharedGains();
+};
 
-async function likeGain(id,btn){
-  if(likedKeys.has(id+''))return;likedKeys.add(id+'');btn.classList.add('liked');btn.innerHTML='❤️ <span class="gain-like-count">…</span>';
-  try{const rows=await supaFetch(`/rest/v1/gain_entries?id=eq.${id}&select=likes`);const current=(rows&&rows[0])?(rows[0].likes||0):0;const newLikes=current+1;await supaFetch(`/rest/v1/gain_entries?id=eq.${id}`,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({likes:newLikes})});btn.querySelector('.gain-like-count').textContent=newLikes;}catch(e){btn.querySelector('.gain-like-count').textContent='赞';}
+let _myPublicTargetId = null;
+window.openMyPublicMenu = function(entryId) { _myPublicTargetId = entryId; document.getElementById('my-public-menu-overlay').classList.add('show'); };
+window.closeMyPublicMenu = function() { document.getElementById('my-public-menu-overlay').classList.remove('show'); };
+window.doWithdrawFromWall = async function() {
+  if (!_myPublicTargetId || !currentUser) { closeMyPublicMenu(); return; }
+  closeMyPublicMenu();
+  try {
+    await supaFetch('/rest/v1/gain_public?id=eq.' + _myPublicTargetId, { method: 'DELETE', useAuth: true });
+    cachedSharedIds.delete(String(_myPublicTargetId));
+    showToast(T('gains.wall.withdrawn'));
+    loadSharedGains();
+    cachedMyItems = null;
+    loadMyData();
+  } catch(e) {
+    console.error('Withdraw error:', e);
+    showToast(T('gains.wall.withdrawFailed'));
+  }
+};
+
+async function likeGain(id, btn) {
+  if (likedKeys.has(id + '')) return;
+  likedKeys.add(id + '');
+  btn.classList.add('liked');
+  btn.innerHTML = '❤️ <span class="gain-like-count">…</span>';
+  try {
+    const rows = await supaFetch('/rest/v1/gain_entries?id=eq.' + id + '&select=likes');
+    const current = (rows && rows[0]) ? (rows[0].likes || 0) : 0;
+    const newLikes = current + 1;
+    await supaFetch('/rest/v1/gain_entries?id=eq.' + id, {
+      method: 'PATCH',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ likes: newLikes }),
+    });
+    btn.querySelector('.gain-like-count').textContent = newLikes;
+  } catch(e) {
+    btn.querySelector('.gain-like-count').textContent = T('gains.wall.like');
+  }
 }
 
-function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function formatRelTime(ts){const diff=Date.now()-ts;if(diff<60000)return'刚刚';if(diff<3600000)return Math.floor(diff/60000)+' 分钟前';if(diff<86400000)return Math.floor(diff/3600000)+' 小时前';return Math.floor(diff/86400000)+' 天前';}
-function formatDate(ts){const d=new Date(ts);return(d.getMonth()+1)+' 月 '+d.getDate()+' 日';}
-function daysSince(ts){return Math.floor((Date.now()-ts)/86400000);}
+function selectCat(btn, ctx) {
+  const scopeId = ctx === 'sb' ? 'gainCatsSb' : 'gainCats';
+  const scope = document.getElementById(scopeId);
+  // 选中点到的按钮；「全部」的 data-cat 是空，表示显示全部
+  if (scope) scope.querySelectorAll('.gain-cat').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  gainSelectedCat = btn.dataset.cat || '';
+  // 刷新列表（用缓存,不用重新请求）
+  if (cachedMyItems !== null) {
+    const myEl = document.getElementById('myGainListSb');
+    const myTitleEl = document.getElementById('myGainTitleSb');
+    const displayItems = gainSelectedCat
+      ? cachedMyItems.filter(it => it.cat === gainSelectedCat)
+      : cachedMyItems;
+    if (myTitleEl) myTitleEl.textContent = tf('my_gains', displayItems.length);
+    renderGainList(myEl, displayItems);
+  }
+}
 
-function setStatsCardForLoggedOut(){
-  const card=document.getElementById('statsCard');
-  card.innerHTML='<div class="stats-header" style="cursor:default;"><span class="stats-title">🌊 登录后查看你的释放足迹</span></div><div class="stats-body" style="margin-top:10px;max-height:none;opacity:1;"><div class="login-hint" style="margin-top:0;"><div class="login-hint-text">登录后可以跨设备同步你的收获，并看到自己的释放数据 ✨</div><button class="login-hint-btn" onclick="openAuthG()">登 录</button></div></div>';
+async function submitGainSb() {
+  const input = document.getElementById('gainInputSb');
+  const text  = input.value.trim();
+  if (!text) return;
+
+  // 必须选择分类
+  if (!gainSelectedCat) {
+    showToast(T('gains.pickCat'));
+    return;
+  }
+  // 网站版：不当词检查（收获可以贴上收获墙）
+  if (!checkContent(text).ok) {
+    showToast(T('gains.wall.badWords'));
+    return;
+  }
+
+  input.value = '';
+  await _submitGainEntry(text, gainSelectedCat);
+  showToast(tf('gain_recorded', gainSelectedCat));
+  // 写完后清空缓存并刷新「我的收获」
+  cachedMyItems = null;
+  loadMyData();
+}
+
+async function _submitGainEntry(text, cat) {
+  const ts = Date.now();
+  const entry = { text, cat, ts, likes: 0 };
+  // 登录用户带上 user_id
+  if (currentUser) entry.user_id = currentUser.id;
+
+  // 本地也存一份（兜底，未登录用户用，登录用户作为冗余）
+  const myItems = getMyItems();
+  myItems.unshift({ text, cat, ts, likes: 0 });
+  saveMyItems(myItems);
+
+  // 登录用户写云端（用户私密表，只有自己能看到）
+  try {
+    await supaFetch('/rest/v1/gain_entries', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify(entry),
+      useAuth: !!currentUser,
+    });
+  } catch(_) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatRelTime(ts) {
+  const diff = Date.now() - ts;
+  if (diff < 60000)    return T('gains.time.now');
+  if (diff < 3600000)  return TP('gains.time.min', Math.floor(diff/60000));
+  if (diff < 86400000) return TP('gains.time.hour', Math.floor(diff/3600000));
+  return TP('gains.time.day', Math.floor(diff/86400000));
+}
+
+// ════════════════════════════════════════
+// 「我的释放数据」工具函数
+// 注：温暖语录、里程碑提示已按产品决策移除
+// 里程碑功能未来可能在用户写完第 N 条收获时弹出 toast 庆祝（待开发）
+// ════════════════════════════════════════
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  const months = T('gains.months').split(',');
+  return T('gains.date', { m: d.getMonth()+1, d: d.getDate(), mon: months[d.getMonth()] || '' });
+}
+
+function daysSince(ts) {
+  return Math.floor((Date.now() - ts) / 86400000);
+}
+
+// ════════════════════════════════════════
+// 「我的释放数据」渲染
+// 未登录用户：整个卡片改成引导卡片（不显示任何统计）
+// 登录用户：显示 6 条核心数据（不再显示温暖语录、里程碑）
+// ════════════════════════════════════════
+
+// 控制整个卡片的显示
+function setStatsCardForLoggedOut() {
+  const card = document.getElementById('statsCard');
+  // 未登录：卡片标题改成引导，body 显示登录按钮
+  card.innerHTML =
+    '<div class="stats-header" style="cursor:default;">' +
+      '<span class="stats-title">' + T('gains.loggedOutTitle') + '</span>' +
+    '</div>' +
+    '<div class="stats-body" style="margin-top:10px;max-height:none;opacity:1;">' +
+      '<div class="login-hint" style="margin-top:0;">' +
+        '<div class="login-hint-text">' + T('gains.loggedOutText') + '</div>' +
+        '<button class="login-hint-btn" onclick="openAuthG()">' + T('gains.loginBtn') + '</button>' +
+      '</div>' +
+    '</div>';
   card.classList.remove('collapsed');
 }
-function setStatsCardForLoggedIn(){
-  const card=document.getElementById('statsCard');
-  card.innerHTML='<div class="stats-header" onclick="toggleStatsCard()"><span class="stats-title">📊 我的释放数据</span><span class="stats-toggle">▼</span></div><div class="stats-body" id="statsBody"><div class="stats-empty">加载中…</div></div>';
-  try{if(sessionStorage.getItem('freed-stats-collapsed')==='1')card.classList.add('collapsed');}catch(_){}
-}
-function renderStatsFromCache(){
-  if(!currentUser){setStatsCardForLoggedOut();return;}
-  const card=document.getElementById('statsCard');
-  const isLoggedOutLayout=!card.querySelector('#statsBody');
-  if(isLoggedOutLayout)setStatsCardForLoggedIn();
-  const body=document.getElementById('statsBody');if(!body)return;
-  const items=(cachedMyItems||[]).slice().sort((a,b)=>a.ts-b.ts);const total=items.length;
-  if(total===0){body.innerHTML='<div class="stats-empty">写下第一条收获，开启你的释放之旅 🌸</div>';return;}
-  const firstTs=items[0].ts;const lastTs=items[items.length-1].ts;
-  const journeyDays=Math.max(1,daysSince(firstTs)+1);const lastDays=daysSince(lastTs);
-  let topCat=null;
-  if(total>=3){const counts={};items.forEach(it=>{const c=it.cat||'其他';counts[c]=(counts[c]||0)+1;});let max=0,best=null;Object.keys(counts).forEach(k=>{if(counts[k]>max){max=counts[k];best=k;}});if(best)topCat=best;}
-  const weeks=Math.max(1,journeyDays/7);const perWeek=(total/weeks).toFixed(1).replace(/\.0$/,'');
-  let lastDesc;if(lastDays===0)lastDesc='今天';else if(lastDays===1)lastDesc='昨天';else lastDesc=lastDays+' 天前';
-  let html='';
-  html+='<div class="stats-line">• 你已经记录了 <strong>'+total+'</strong> 条收获 🌸</div>';
-  html+='<div class="stats-line">• 释放之旅持续 <strong>'+journeyDays+'</strong> 天 🌊</div>';
-  html+='<div class="stats-line">• 第一次释放是 <strong>'+formatDate(firstTs)+'</strong> 🌸</div>';
-  html+='<div class="stats-line">• 上次释放是 <strong>'+lastDesc+'</strong> ✨</div>';
-  if(topCat){const icon=CAT_ICONS[topCat]||'✨';html+='<div class="stats-line">• <strong>'+topCat+'</strong> 是你最深的成长 '+icon+'</div>';}
-  html+='<div class="stats-line">• 平均每周释放 <strong>'+perWeek+'</strong> 次 🌊</div>';
-  body.innerHTML=html;
-}
-async function renderStats(){renderStatsFromCache();}
 
-function readUserFromLocalStorage(){
-  try{
-    const raw=localStorage.getItem('sb-ryoaxziysgdkjcjiuqti-auth-token');if(!raw)return null;
-    const obj=JSON.parse(raw);const token=obj&&obj.access_token;if(!token)return null;
-    const parts=token.split('.');if(parts.length!==3)return null;
-    const payload=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));
-    if(!payload||!payload.sub)return null;if(payload.exp&&payload.exp*1000<Date.now())return null;
-    return{id:payload.sub,email:payload.email||''};
-  }catch(_){return null;}
-}
-async function refreshUser(){
-  const localUser=readUserFromLocalStorage();if(localUser){currentUser=localUser;return;}
-  try{const{data}=await supaAuth.auth.getSession();const session=(data&&data.session)||null;currentUser=(session&&session.user)||null;}catch(_){currentUser=null;}
+function setStatsCardForLoggedIn() {
+  const card = document.getElementById('statsCard');
+  // 登录：恢复成可折叠的标准结构
+  card.innerHTML =
+    '<div class="stats-header" onclick="toggleStatsCard()">' +
+      '<span class="stats-title">' + T('gains.statsTitle') + '</span>' +
+      '<span class="stats-toggle">▼</span>' +
+    '</div>' +
+    '<div class="stats-body" id="statsBody">' +
+      '<div class="stats-empty">' + T('sa.loading') + '</div>' +
+    '</div>';
+  // 应用会话内的折叠记忆
+  try {
+    if (sessionStorage.getItem('freed-stats-collapsed') === '1') {
+      card.classList.add('collapsed');
+    }
+  } catch(_) {}
 }
 
-supaAuth.auth.onAuthStateChange(async(event,session)=>{
-  await refreshUser();applyLoginGate();
-  if(!currentUser)return;
-  cachedMyItems=null;
-  if(activeGainTab==='mine'){loadMyData();}else{loadSharedGains();loadMyData();}
+function renderStatsFromCache() {
+  // 未登录：直接展示引导卡片，不计算任何数据
+  if (!currentUser) {
+    setStatsCardForLoggedOut();
+    return;
+  }
+
+  // 登录：把卡片切换成标准结构（如果之前是引导态）
+  const card = document.getElementById('statsCard');
+  const isLoggedOutLayout = !card.querySelector('#statsBody');
+  if (isLoggedOutLayout) {
+    setStatsCardForLoggedIn();
+  }
+
+  const body = document.getElementById('statsBody');
+  if (!body) return;
+
+  const items = (cachedMyItems || []).slice().sort((a,b) => a.ts - b.ts);
+  const total = items.length;
+
+  // 登录但还没记录任何收获
+  if (total === 0) {
+    body.innerHTML = '<div class="stats-empty">' + T('gains.statsEmpty') + '</div>';
+    return;
+  }
+
+  // 计算各项数据
+  const firstTs = items[0].ts;
+  const lastTs = items[items.length - 1].ts;
+  const journeyDays = Math.max(1, daysSince(firstTs) + 1);
+  const lastDays = daysSince(lastTs);
+
+  // 最擅长的类别（≥3 条才显示）
+  let topCat = null;
+  if (total >= 3) {
+    const counts = {};
+    items.forEach(it => {
+      const c = it.cat || '其他';
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    let max = 0, best = null;
+    Object.keys(counts).forEach(k => {
+      if (counts[k] > max) { max = counts[k]; best = k; }
+    });
+    if (best) topCat = best;
+  }
+
+  // 平均每周释放次数
+  const weeks = Math.max(1, journeyDays / 7);
+  const perWeek = (total / weeks).toFixed(1).replace(/\.0$/, '');
+
+  // 最近一次释放的友好描述
+  let lastDesc;
+  if (lastDays === 0) lastDesc = T('gains.today');
+  else if (lastDays === 1) lastDesc = T('gains.yesterday');
+  else lastDesc = TP('gains.time.day', lastDays);
+
+  // 拼接 HTML — 6 条核心数据（不含温暖语录、不含里程碑）
+  let html = '';
+  html += '<div class="stats-line">' + TP('gains.stat.total', total) + '</div>';
+  html += '<div class="stats-line">' + TP('gains.stat.days', journeyDays) + '</div>';
+  html += '<div class="stats-line">' + T('gains.stat.first', { date: formatDate(firstTs) }) + '</div>';
+  html += '<div class="stats-line">' + T('gains.stat.last', { when: lastDesc }) + '</div>';
+  if (topCat) {
+    const icon = CAT_ICONS[topCat] || '✨';
+    html += '<div class="stats-line">' + T('gains.stat.top', { cat: escapeHtml(catLabel(topCat)), icon: icon }) + '</div>';
+  }
+  html += '<div class="stats-line">' + T('gains.stat.perWeek', { n: perWeek }) + '</div>';
+
+  body.innerHTML = html;
+}
+
+// 兼容旧调用名（不发新请求，用缓存）
+async function renderStats() { renderStatsFromCache(); }
+
+// ════════════════════════════════════════
+// 登录态管理 + 首次登录的"沉默迁移"
+// ════════════════════════════════════════
+
+// 直接从 localStorage 里读 token 并解析 JWT —— 绕过 Supabase SDK 的异步加载时序
+// 这个方法是同步的，结果立即可用
+function readUserFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem('sb-ryoaxziysgdkjcjiuqti-auth-token');
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    const token = obj && obj.access_token;
+    if (!token) return null;
+    // 解析 JWT 的 payload（中间那段 base64）
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    // base64url 解码
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (!payload || !payload.sub) return null;
+    // 检查是否过期
+    if (payload.exp && payload.exp * 1000 < Date.now()) return null;
+    return {
+      id: payload.sub,
+      email: payload.email || '',
+    };
+  } catch(_) { return null; }
+}
+
+async function refreshUser() {
+  // 优先用 localStorage 直读（同步、立即可用）
+  const localUser = readUserFromLocalStorage();
+  if (localUser) {
+    currentUser = localUser;
+    return;
+  }
+  // 兜底：再让 SDK 试一次
+  try {
+    const { data } = await supaAuth.auth.getSession();
+    const session = (data && data.session) || null;
+    currentUser = (session && session.user) || null;
+  } catch(_) {
+    currentUser = null;
+  }
+}
+
+async function migrateLocalToCloud() {
+  // 已废弃：本地→云端的自动迁移会导致重复记录（匿名发的+登录后迁移=显示多条）
+  // 现行策略：登录用户发的直接进云端；未登录用户的本地记录不再自动上传
+  return;
+}
+
+// 监听登录态变化（其他页面登录/登出时自动响应）
+supaAuth.auth.onAuthStateChange(async (event, session) => {
+  // 2026-11-23：只在真的登录 / 登出时刷新（页面打开时的初始事件、token 自动续期不用重拉，
+  // 启动时已经加载过）；原来调用的 applyLoginGate 不存在，会报错导致后面不执行
+  if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
+  await refreshUser();
+  // 未登录时停在登录提示，不加载数据
+  if (!currentUser) {
+    return;
+  }
+  // 重置缓存并重新加载
+  cachedMyItems = null;
+  loadMyData();
 });
 
-let gAuthTab='login';
-function $g(id){return document.getElementById(id);}
-function showAuthMsgG(text,type){const el=$g('g-auth-msg');el.textContent=text;el.className='auth-msg-g '+(type||'');}
-function clearAuthMsgG(){const el=$g('g-auth-msg');el.textContent='';el.className='auth-msg-g';}
-window.openAuthG=function(){clearAuthMsgG();$g('auth-overlay-gains').classList.add('show');};
-window.closeAuthG=function(){$g('auth-overlay-gains').classList.remove('show');};
-window.switchAuthTabG=function(tab){gAuthTab=tab;clearAuthMsgG();$g('g-tab-login').classList.toggle('active',tab==='login');$g('g-tab-signup').classList.toggle('active',tab==='signup');$g('g-auth-nickname').style.display=(tab==='signup')?'block':'none';$g('g-auth-submit-btn').textContent=(tab==='signup')?'注 册':'登 录';};
-window.doAuthSubmitG=async function(){
-  const email=$g('g-auth-email').value.trim();const password=$g('g-auth-password').value;const nickname=$g('g-auth-nickname').value.trim();
-  if(!email||!password){showAuthMsgG('请填写邮箱和密码','error');return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthMsgG('邮箱格式不正确','error');return;}
-  if(password.length<6){showAuthMsgG('密码至少 6 位','error');return;}
-  if(gAuthTab==='signup'&&!nickname){showAuthMsgG('请填写昵称','error');return;}
-  const btn=$g('g-auth-submit-btn');btn.disabled=true;const orig=btn.textContent;btn.textContent='请稍候…';clearAuthMsgG();
-  try{
-    if(gAuthTab==='signup'){
-      const{data,error}=await supaAuth.auth.signUp({email,password});if(error)throw error;
-      if(data.user){try{await supaAuth.from('user_profiles').insert({id:data.user.id,nickname:nickname});}catch(_){}}
-      showAuthMsgG('注册成功 🌊','success');setTimeout(()=>closeAuthG(),800);
-    }else{
-      const{error}=await supaAuth.auth.signInWithPassword({email,password});if(error)throw error;
-      showAuthMsgG('登录成功 ✨','success');setTimeout(()=>closeAuthG(),600);
-    }
-  }catch(err){
-    let msg=err.message||'操作失败';
-    if(msg.includes('Invalid login credentials'))msg='邮箱或密码错误';
-    else if(msg.includes('User already registered'))msg='该邮箱已注册，请直接登录';
-    else if(msg.includes('Password should be'))msg='密码至少 6 位';
-    else if(msg.includes('Email rate limit'))msg='请求过于频繁，请稍后再试';
-    showAuthMsgG(msg,'error');
-  }finally{btn.disabled=false;btn.textContent=orig;}
-};
-
-function applyLoginGate(){
-  const card=document.getElementById('login-required-card');
-  const tabsBar=document.querySelector('.tabs-bar');
-  const panelMine=document.getElementById('panel-mine');
-  const panelShared=document.getElementById('panel-shared');
-  if(currentUser){if(card)card.style.display='none';if(tabsBar)tabsBar.style.display='';if(panelMine)panelMine.style.display='';if(panelShared)panelShared.style.display='';}
-  else{if(card)card.style.display='';if(tabsBar)tabsBar.style.display='none';if(panelMine)panelMine.style.display='none';if(panelShared)panelShared.style.display='none';}
-}
-
-(async function init(){
+// ════════════════════════════════════════
+// 启动
+// ════════════════════════════════════════
+(async function init() {
   await refreshUser();
-  if(!currentUser){applyLoginGate();return;}
-  applyLoginGate();loadMyData();
-  setTimeout(()=>loadSharedGains(),200);
+  loadMyData();
 })();
 </script>
 
+<!-- 网站版：举报/屏蔽 弹出菜单 -->
 <div id="warn-menu-overlay" onclick="if(event.target===this)closeWarnMenu()">
   <div class="warn-menu">
-    <button onclick="doReportEntry()">举报此内容</button>
-    <button onclick="doBlockUser()">屏蔽此用户</button>
+    <button onclick="doReportEntry()" data-i18n="gains.wall.report">举报此内容</button>
+    <button onclick="doBlockUser()" data-i18n="gains.wall.block">屏蔽此用户</button>
     <div class="warn-divider"></div>
-    <button class="cancel" onclick="closeWarnMenu()">取消</button>
+    <button class="cancel" onclick="closeWarnMenu()" data-i18n="gains.wall.cancel">取消</button>
   </div>
 </div>
+<!-- 网站版：收获墙上自己的内容 -->
 <div id="my-public-menu-overlay" onclick="if(event.target===this)closeMyPublicMenu()">
   <div class="warn-menu">
-    <button onclick="doWithdrawFromWall()" style="color:#3a5a80;">从收获墙撤回</button>
+    <button onclick="doWithdrawFromWall()" data-i18n="gains.wall.withdraw">从收获墙撤回</button>
     <div class="warn-divider"></div>
-    <button class="cancel" onclick="closeMyPublicMenu()">取消</button>
+    <button class="cancel" onclick="closeMyPublicMenu()" data-i18n="gains.wall.cancel">取消</button>
   </div>
 </div>
+<script>I18N.apply(document.getElementById('warn-menu-overlay')); I18N.apply(document.getElementById('my-public-menu-overlay'));</script>
 
+<script src="paywall-web.js"></script>
+<script>FreedPaywall.guardPage();</script>
 <script>
-let _myPublicTargetId=null;
-window.openMyPublicMenu=function(entryId){_myPublicTargetId=entryId;document.getElementById('my-public-menu-overlay').classList.add('show');};
-window.closeMyPublicMenu=function(){document.getElementById('my-public-menu-overlay').classList.remove('show');};
-window.doWithdrawFromWall=async function(){
-  if(!_myPublicTargetId||!currentUser){closeMyPublicMenu();return;}
-  closeMyPublicMenu();
-  try{await supaFetch('/rest/v1/gain_public?id=eq.'+_myPublicTargetId,{method:'DELETE',useAuth:true});cachedSharedIds.delete(String(_myPublicTargetId));showToast('已从收获墙撤回');loadSharedGains();cachedMyItems=null;loadMyData();}
-  catch(e){showToast('撤回失败，请重试');}
-};
-
-// ════════════════════════════════════════
-// 情绪趋势图
-// ════════════════════════════════════════
-var EMOTION_LABELS=['万念俱灰','悲苦','恐惧','贪求','愤怒','自尊自傲','无畏','接纳','平和'];
+var EMOTION_LABELS=['apathy','grief','fear','lust','anger','pride','courage','acceptance','peace'].map(function(k){var s=I18N.t('common.emotion.'+k);return I18N.lang==='en'?s.slice(0,3):s;});
 var BUBBLE_COLORS={1:'#6b7ab8',2:'#5b8fc9',3:'#8b6bb5',4:'#d4923a',5:'#d45a3a',6:'#c9a800',7:'#3ab8c9',8:'#5ab85a',9:'#8ab8d4'};
 var emotionTab='week';
 var emotionBubbles=[];
@@ -794,50 +1298,111 @@ function setEmotionTab(tab){
   ['week','month','three','all'].forEach(function(t){var btn=document.getElementById('etab-'+t);if(btn)btn.classList.toggle('active',t===tab);});
   loadEmotionChart();
 }
-async function loadEmotionChart(){
-  if(!currentUser)return;
+// 显示空图表（坐标轴 + 九个情绪标签 + 日期），showHint=true 时叠加提示文字
+function showEmptyEmotionChart(showHint){
   var canvas=document.getElementById('emotionCanvas');
   var empty=document.getElementById('emotionEmpty');
   if(!canvas)return;
+  canvas.style.display='block';
+  if(empty)empty.style.display=showHint?'flex':'none';
+  drawEmotionChart(canvas,[]);
+}
+async function loadEmotionChart(){
+  var canvas=document.getElementById('emotionCanvas');
+  var empty=document.getElementById('emotionEmpty');
+  if(!canvas)return;
+  if(!currentUser){showEmptyEmotionChart(true);return;}
   var now=new Date(),since;
   if(emotionTab==='week')since=new Date(now-7*86400000);
   else if(emotionTab==='month')since=new Date(now-30*86400000);
   else if(emotionTab==='three')since=new Date(now-90*86400000);
   else since=new Date(2024,0,1);
   try{
-    var rows=await supaFetch('/rest/v1/daily_checkins?user_id=eq.'+currentUser.id+'&checked_at=gte.'+since.toISOString()+'&order=checked_at.asc&limit=200',{useAuth:true});
-    if(!rows||rows.length===0){canvas.style.display='none';empty.style.display='block';return;}
-    canvas.style.display='block';empty.style.display='none';
+    var rows=await supaFetch('/rest/v1/daily_checkins?user_id=eq.'+currentUser.id+'&checked_at=gte.'+since.toISOString()+'&order=checked_at.asc&limit=1000',{useAuth:true});
+    if(!rows||rows.length===0){showEmptyEmotionChart(true);return;}
+    canvas.style.display='block';if(empty)empty.style.display='none';
     drawEmotionChart(canvas,rows);
-  }catch(e){console.error('emotion chart error',e);}
+  }catch(e){console.error('emotion chart error',e);showEmptyEmotionChart(true);}
+}
+function emoBucketDate(d,gran){
+  if(gran==='month')return new Date(d.getFullYear(),d.getMonth(),1);
+  if(gran==='week'){var dow=(d.getDay()+6)%7;return new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow);}
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+function emoBucketLabel(d,gran){
+  if(gran==='month')return (d.getFullYear()%100)+'/'+(d.getMonth()+1);
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+// 没有数据时，按当前时间段生成空的日期格子，让 X 轴照常显示
+function emoEmptyPeriods(gran){
+  var now=new Date(),list=[],i;
+  if(gran==='day'){
+    var days=(emotionTab==='month')?30:7;
+    for(i=days-1;i>=0;i--)list.push({date:new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),ci:[],rel:[]});
+  }else if(gran==='week'){
+    var thisWeek=emoBucketDate(now,'week');
+    for(i=12;i>=0;i--)list.push({date:new Date(thisWeek.getFullYear(),thisWeek.getMonth(),thisWeek.getDate()-i*7),ci:[],rel:[]});
+  }else{
+    for(i=5;i>=0;i--)list.push({date:new Date(now.getFullYear(),now.getMonth()-i,1),ci:[],rel:[]});
+  }
+  return list;
 }
 function drawEmotionChart(canvas,rows){
   var W=canvas.offsetWidth,H=220;
+  if(!W)return;
   var dpr=window.devicePixelRatio||1;
   canvas.width=W*dpr;canvas.height=H*dpr;
   canvas.style.width=W+'px';canvas.style.height=H+'px';
   var ctx=canvas.getContext('2d');
   ctx.scale(dpr,dpr);
-  var PAD_LEFT=54,PAD_RIGHT=12,PAD_TOP=12,PAD_BOTTOM=28;
+  // 左侧留白按最长的情绪标签自动加宽（英文 Courageousness 比中文长），中文仍是 54
+  ctx.font='11px sans-serif';
+  var EN=I18N.lang==='en';
+  // 中文：四个字的标签拆成两行（两字一行），全部左对齐
+  var LABEL_LINES=EMOTION_LABELS.map(function(l){return (!EN&&l.length===4)?[l.slice(0,2),l.slice(2)]:[l];});
+  var labelW=0;LABEL_LINES.forEach(function(ls){ls.forEach(function(l){labelW=Math.max(labelW,ctx.measureText(l).width);});});
+  var PAD_LEFT=Math.ceil(labelW)+12,PAD_RIGHT=12,PAD_TOP=14,PAD_BOTTOM=28;
   function levelToY(lv){return PAD_TOP+(H-PAD_TOP-PAD_BOTTOM)*(1-(lv-1)/8);}
   function idxToX(i,n){if(n===1)return PAD_LEFT+(W-PAD_LEFT-PAD_RIGHT)/2;return PAD_LEFT+(i/(n-1))*(W-PAD_LEFT-PAD_RIGHT);}
-  var n=rows.length;
-  var dates=rows.map(function(r){var d=new Date(r.checked_at);return(d.getMonth()+1)+'/'+d.getDate();});
-  var step=Math.max(1,Math.ceil(n/7));
+  // —— 按时间粒度聚合：三个月按周、全部按月，每格取平均，避免天数一多小球挤爆 ——
+  var gran=(emotionTab==='all')?'month':(emotionTab==='three')?'week':'day';
+  var order=[],map={};
+  rows.forEach(function(r){
+    var d=new Date(r.checked_at);
+    var bd=emoBucketDate(d,gran),key=bd.getTime();
+    if(!map[key]){map[key]={date:bd,ci:[],rel:[]};order.push(key);}
+    (r.source==='release'?map[key].rel:map[key].ci).push(r.emotion_level);
+  });
+  order.sort(function(a,b){return a-b;});
+  var periods=order.map(function(k){return map[k];});
+  if(periods.length===0)periods=emoEmptyPeriods(gran);
+  var n=periods.length;
+  function emoAvg(a){var s=0;for(var j=0;j<a.length;j++)s+=a[j];return s/a.length;}
   if(emotionAnimId)cancelAnimationFrame(emotionAnimId);
   emotionBubbles=[];
-  for(var i=0;i<n;i++){emotionBubbles.push({x:idxToX(i,n),targetY:levelToY(rows[i].emotion_level),level:rows[i].emotion_level,isRelease:rows[i].source==='release',phase:Math.random()*Math.PI*2,amp:1.8+Math.random()*1.2,alpha:0,born:Date.now()-i*50});}
+  var dates=[];
+  for(var i=0;i<n;i++){
+    var p=periods[i],px=idxToX(i,n);
+    dates.push(emoBucketLabel(p.date,gran));
+    if(p.ci.length){var av=emoAvg(p.ci);emotionBubbles.push({x:px,targetY:levelToY(av),level:Math.max(1,Math.min(9,Math.round(av))),isRelease:false,phase:Math.random()*Math.PI*2,amp:1.8+Math.random()*1.2,alpha:0,born:Date.now()-i*50});}
+    if(p.rel.length){var av2=emoAvg(p.rel);emotionBubbles.push({x:px,targetY:levelToY(av2),level:Math.max(1,Math.min(9,Math.round(av2))),isRelease:true,phase:Math.random()*Math.PI*2,amp:1.8+Math.random()*1.2,alpha:0,born:Date.now()-i*50});}
+  }
+  var step=Math.max(1,Math.ceil(n/7));
+  var slot=n>1?(W-PAD_LEFT-PAD_RIGHT)/(n-1):(W-PAD_LEFT-PAD_RIGHT);
+  var dayR=Math.max(3.5,Math.min(7,slot*0.42)),relR=dayR+2;
   var t=0;
   function frame(){
-    emotionAnimId=requestAnimationFrame(frame);t+=0.018;
+    // 空图表只需画一次，不跑动画
+    if(emotionBubbles.length)emotionAnimId=requestAnimationFrame(frame);
+    t+=0.018;
     ctx.clearRect(0,0,W,H);
-    ctx.font='9px sans-serif';ctx.textAlign='right';
-    for(var i=1;i<=9;i++){var y=levelToY(i);ctx.fillStyle='rgba(90,120,160,0.65)';ctx.fillText(EMOTION_LABELS[i-1],PAD_LEFT-4,y+3);ctx.beginPath();ctx.moveTo(PAD_LEFT,y);ctx.lineTo(W-PAD_RIGHT,y);ctx.strokeStyle='rgba(0,0,0,0.05)';ctx.lineWidth=1;ctx.stroke();}
+    ctx.font='11px sans-serif';ctx.textAlign='left';
+    for(var i=1;i<=9;i++){var y=levelToY(i);ctx.fillStyle='rgba(90,120,160,0.65)';var ls=LABEL_LINES[i-1];if(ls.length===2){ctx.fillText(ls[0],2,y-3);ctx.fillText(ls[1],2,y+9);}else ctx.fillText(ls[0],2,y+3);ctx.beginPath();ctx.moveTo(PAD_LEFT,y);ctx.lineTo(W-PAD_RIGHT,y);ctx.strokeStyle='rgba(0,0,0,0.05)';ctx.lineWidth=1;ctx.stroke();}
     ctx.textAlign='center';ctx.fillStyle='rgba(90,120,160,0.7)';
     for(var i=0;i<n;i+=step)ctx.fillText(dates[i],idxToX(i,n),H-6);
     ctx.beginPath();var started=false;
     emotionBubbles.forEach(function(b){if(b.isRelease)return;if(!started){ctx.moveTo(b.x,b.targetY);started=true;}else ctx.lineTo(b.x,b.targetY);});
-    ctx.strokeStyle='rgba(91,143,201,0.28)';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#5b8fc9';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
     ctx.beginPath();var started2=false;
     emotionBubbles.forEach(function(b){if(!b.isRelease)return;if(!started2){ctx.moveTo(b.x,b.targetY);started2=true;}else ctx.lineTo(b.x,b.targetY);});
     ctx.strokeStyle='rgba(201,146,10,0.5)';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
@@ -846,7 +1411,7 @@ function drawEmotionChart(canvas,rows){
       var y=b.targetY+Math.sin(t*55*0.018+b.phase)*b.amp;
       var a=b.alpha,color=BUBBLE_COLORS[b.level]||'#888';
       var cr=parseInt(color.slice(1,3),16),cg=parseInt(color.slice(3,5),16),cb=parseInt(color.slice(5,7),16);
-      var r=b.isRelease?9:7,x=b.x;
+      var r=b.isRelease?relR:dayR,x=b.x;
       var glow=ctx.createRadialGradient(x,y,r*0.3,x,y,r*1.6);
       glow.addColorStop(0,'rgba('+cr+','+cg+','+cb+','+a*0.32+')');glow.addColorStop(1,'rgba('+cr+','+cg+','+cb+',0)');
       ctx.beginPath();ctx.arc(x,y,r*1.6,0,Math.PI*2);ctx.fillStyle=glow;ctx.fill();
@@ -862,7 +1427,8 @@ function drawEmotionChart(canvas,rows){
   }
   frame();
 }
+// 页面一打开先画出空图表框架（加载中不显示提示），数据回来后再替换
+showEmptyEmotionChart(false);
 </script>
-
 </body>
 </html>
