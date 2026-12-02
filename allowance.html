@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<title>自我允许释放</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<title data-i18n="sa.title">自我允许释放</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
+/* 标题字体：ZCOOL XiaoWei 只有简体字，繁体版改用 Noto Serif TC */
+:root { --font-display: 'ZCOOL Hui Fix', 'ZCOOL XiaoWei', serif; }
+html[lang="zh-TW"] { --font-display: 'Noto Serif TC', serif; }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; background: #ffe4d6; display: block; overflow: hidden; }
 input, select, textarea, button { font-size: 16px; }
@@ -39,8 +47,8 @@ input, select, textarea, button { font-size: 16px; }
   left: 0; right: 0; text-align: center; z-index: 10; pointer-events: none;
 }
 .app-title h1 {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
-  letter-spacing: 5px; color: rgba(165,55,62,0.65); font-weight: 400;
+  font-family: var(--font-display); font-size: 16px;
+  letter-spacing: 2px; color: rgba(165,55,62,0.65); font-weight: 400;
 }
 .app-title p {
   font-size: 8px; letter-spacing: 2.5px;
@@ -55,7 +63,7 @@ input, select, textarea, button { font-size: 16px; }
 #questionEl {
   position: absolute; left: 0; right: 0; top: 17%;
   text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 2px; color: rgba(165,55,62,0.82); line-height: 1.9;
   z-index: 30; opacity: 0; pointer-events: none;
   transition: opacity 1.5s ease; padding: 0 36px;
@@ -71,19 +79,26 @@ input, select, textarea, button { font-size: 16px; }
     rgba(255,255,255,0.78) 45%,
     rgba(255,200,185,0.75) 100%);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 16px;
+  font-family: var(--font-display); font-size: 16px;
   letter-spacing: 2.5px; color: rgba(165,55,62,0.92);
   cursor: pointer; white-space: nowrap;
   opacity: 0; pointer-events: none;
-  box-shadow: 0 4px 12px rgba(200,90,10,0.15), inset 0 1px 0 rgba(255,255,255,1);
+  box-shadow: 0 4px 12px rgba(200,90,10,0.18), 0 2px 4px rgba(200,90,10,0.10),
+              inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 2px rgba(200,90,10,0.08);
   transition: opacity 1.5s ease, transform 0.18s ease;
   transform: translate(-50%, -50%); top: 65%;
 }
 .act-btn.visible { opacity: 1; pointer-events: auto; }
 .act-btn:active  { transform: translate(-50%,-50%) scale(0.96); }
 
-#btnCan    { left: calc(50.8% + 56px); }
-#btnCannot { left: calc(50.8% - 56px); }
+/* 两个按钮以中线为界各靠一边，中间留 12px；宽度由页面底部脚本统一（最小 102px） */
+.act-btn { min-width: 102px; box-sizing: border-box; text-align: center; }
+#btnCan { left: calc(50.8% + 6px); transform: translate(0,-50%); }
+#btnCannot { left: calc(50.8% - 6px); transform: translate(-100%,-50%); }
+#btnCan:active { transform: translate(0,-50%) scale(0.96); }
+#btnCannot:active { transform: translate(-100%,-50%) scale(0.96); }
+html[lang="en"] .act-btn { padding: 9px 18px; }
+html[lang="en"] #bottomBar { gap: 12px; }
 
 .ripple-el {
   position: absolute; border-radius: 50%; pointer-events: none; z-index: 6;
@@ -124,7 +139,7 @@ input, select, textarea, button { font-size: 16px; }
   white-space: nowrap; pointer-events: none;
 }
 .bottom-text {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  font-family: var(--font-display); font-size: 11px;
   letter-spacing: 2px; color: rgba(165,55,62,0.50);
 }
 .bottom-divider { width: 1px; height: 11px; background: rgba(165,55,62,0.22); }
@@ -137,7 +152,7 @@ input, select, textarea, button { font-size: 16px; }
   border: 1px solid rgba(255,255,255,0.88);
   background: rgba(255,255,255,0.30);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 12px;
+  font-family: var(--font-display); font-size: 12px;
   letter-spacing: 2px; color: rgba(165,55,62,0.80);
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   box-shadow: 0 2px 10px rgba(200,90,10,0.10);
@@ -158,7 +173,7 @@ input, select, textarea, button { font-size: 16px; }
 }
 .category-menu.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
 .category-item {
-  padding: 10px 28px; font-family: 'ZCOOL XiaoWei', serif;
+  padding: 10px 28px; font-family: var(--font-display);
   font-size: 13px; letter-spacing: 3px; color: rgba(165,55,62,0.85);
   text-align: center; cursor: pointer; transition: background 0.15s;
   -webkit-tap-highlight-color: transparent;
@@ -170,20 +185,25 @@ input, select, textarea, button { font-size: 16px; }
   position: absolute; inset: 0; z-index: 60;
   background: linear-gradient(160deg, #FFF4EE 0%, #FFD8C4 42%, #FFBEA8 100%);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 3px; color: rgba(165,55,62,0.65);
   transition: opacity 0.4s ease;
 }
 #loadingOverlay.hidden { opacity: 0; pointer-events: none; }
+
+/* 繁体字形比较大，「隨機」按钮往下挪一点，不挡住标题下的小字（简体、英文不变） */
+html[lang="zh-TW"] .category-trigger,
+html[lang="zh-TW"] .category-menu { margin-top: 8px; }
 </style>
+<link rel="stylesheet" href="en-fonts.css">
 </head>
 <body>
 <div class="card" id="card">
   <div class="app-title">
-    <h1>自我允许释放</h1>
-    <p>觉察 · 允许 · 释放</p>
+    <h1 data-i18n="sa.title">自我允许释放</h1>
+    <p data-i18n="common.tagline">觉察 · 允许 · 释放</p>
   </div>
-  <div class="category-trigger" id="categoryTrigger">随机</div>
+  <div class="category-trigger" id="categoryTrigger" data-i18n="sa.random">随机</div>
   <div class="category-menu" id="categoryMenu"></div>
   <div id="questionEl"></div>
 
@@ -220,18 +240,19 @@ input, select, textarea, button { font-size: 16px; }
     </g>
   </svg>
 
-  <button class="act-btn" id="btnCan">允许</button>
-  <button class="act-btn" id="btnCannot">不允许</button>
+  <button class="act-btn" id="btnCan" data-i18n="common.allow">允许</button>
+  <button class="act-btn" id="btnCannot" data-i18n="common.deny">不允许</button>
 
   <div id="bottomBar">
-    <span class="bottom-text" id="counterText">今日 0</span>
+    <span class="bottom-text" id="counterText"></span>
     <span class="bottom-divider"></span>
-    <span class="bottom-text" id="totalText">累计 0</span>
+    <span class="bottom-text" id="totalText"></span>
   </div>
 </div>
-<div id="loadingOverlay">加载中…</div>
+<div id="loadingOverlay" data-i18n="sa.loading">加载中…</div><script>(function(e){if(e)e.textContent=I18N.t(e.getAttribute("data-i18n"));})(document.currentScript.previousElementSibling);</script>
 
 <script>
+const T = I18N.t;
 const STORAGE_KEY = 'sa_progress_v1';
 let DATA = null, CURRENT_QUEUE = [], QUEUE_INDEX = 0, CURRENT_Q = null, LOCKED = false;
 
@@ -253,23 +274,33 @@ function incrementProgress(q) {
   saveProgress(p); updateCounter();
 }
 
+// 题库按语言分文件：allowance.json（简体）、allowance.zh-TW.json、allowance.en.json
+// 找不到对应语言的题库时，退回简体题库
+async function fetchBank() {
+  const files = I18N.lang === 'zh' ? ['allowance.json'] : [`allowance.${I18N.lang}.json`, 'allowance.json'];
+  for (const f of files) {
+    try {
+      const res = await fetch(f);
+      if (res.ok) return await res.json();
+    } catch(e) {}
+  }
+  throw new Error('bank not found');
+}
+
 async function loadData() {
   try {
-    const res = await fetch('allowance.json');
-    if (!res.ok) throw new Error();
-    DATA = await res.json();
+    DATA = await fetchBank();
     document.getElementById('loadingOverlay').classList.add('hidden');
     initCategorySelector(); startSession('all');
   } catch(e) {
-    document.getElementById('loadingOverlay').innerHTML =
-      '题库加载失败<br><small style="font-size:11px;">请检查 acceptance.json 是否就位</small>';
+    document.getElementById('loadingOverlay').innerHTML = T('sa.loadError');
   }
 }
 
 function initCategorySelector() {
   const trigger = document.getElementById('categoryTrigger');
   const menu    = document.getElementById('categoryMenu');
-  const items   = [{ id:'all', label:'随机' }, ...Object.keys(DATA.categories).map(id => ({ id, label: DATA.categories[id].name }))];
+  const items   = [{ id:'all', label:T('sa.random') }, ...Object.keys(DATA.categories).map(id => ({ id, label: DATA.categories[id].name }))];
   let cur = 'all';
   function build() {
     menu.innerHTML = '';
@@ -332,11 +363,12 @@ function showBtn(id) { document.getElementById(id).classList.add('visible'); }
 function hideBtn(id) { document.getElementById(id).classList.remove('visible'); }
 function updateCounter() {
   const p = loadProgress();
-  document.getElementById('counterText').textContent = '今日 ' + p.todayCount;
-  document.getElementById('totalText').textContent   = '累计 ' + p.total;
+  document.getElementById('counterText').textContent = T('sa.today', { n: p.todayCount });
+  document.getElementById('totalText').textContent   = T('sa.total', { n: p.total });
 }
 document.getElementById('btnCan').addEventListener('click', onAnswer);
 document.getElementById('btnCannot').addEventListener('click', onAnswer);
+updateCounter();
 loadData();
 
 // ═══════════════════════════════════════════════════════════
@@ -407,7 +439,21 @@ function playReleaseSound() {
   });
 }
 </script>
-<button class="back-to-assistant" onclick="window.parent.postMessage('closeAllowance','*')">返回</button>
+<button class="back-to-assistant" onclick="window.parent.postMessage('closeAllowance','*')" data-i18n="common.back">返回</button>
 <script src="music-btn.js"></script>
+<script>
+// 同组按钮一样宽（最小 102px），换语言、换字体后重新对齐
+(function(){
+  var ids = ['btnCan','btnCannot'];
+  function eq(){
+    var els = ids.map(function(i){ return document.getElementById(i); }).filter(Boolean);
+    els.forEach(function(e){ e.style.minWidth = ''; });
+    var w = Math.max.apply(null, [102].concat(els.map(function(e){ return e.offsetWidth; })));
+    els.forEach(function(e){ e.style.minWidth = w + 'px'; });
+  }
+  function run(){ eq(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq); }
+  if (document.readyState === 'loading') document.addEventListener('i18n:ready', run); else run();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,770 @@
+{
+  "version": "1.0",
+  "updated": "2026-09-26",
+  "release_labels": {
+    "yes": "Allow",
+    "no": "Don't allow"
+  },
+  "categories": {
+    "money": {
+      "name": "Money",
+      "icon": "💰"
+    },
+    "relations": {
+      "name": "Relationships",
+      "icon": "💞"
+    },
+    "career": {
+      "name": "Career",
+      "icon": "💼"
+    },
+    "health": {
+      "name": "Health",
+      "icon": "🏥"
+    },
+    "self": {
+      "name": "Self-Worth",
+      "icon": "🌟"
+    },
+    "family": {
+      "name": "Family of Origin",
+      "icon": "🏠"
+    }
+  },
+  "desires": {
+    "control": {
+      "label": "Wanting control",
+      "cls": "bc"
+    },
+    "approval": {
+      "label": "Wanting approval",
+      "cls": "ba"
+    },
+    "safety": {
+      "label": "Wanting security",
+      "cls": "bs"
+    }
+  },
+  "questions": [
+    {
+      "id": "money_001",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow your savings to be exactly what they are right now?"
+    },
+    {
+      "id": "money_002",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow money to come slowly, even so slowly it makes you anxious?"
+    },
+    {
+      "id": "money_003",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to want more money without calling it greed?"
+    },
+    {
+      "id": "money_004",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to ask for help with money without feeling ashamed?"
+    },
+    {
+      "id": "money_005",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow this month's spending to be more than your income?"
+    },
+    {
+      "id": "money_006",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow yourself not to know where the next money will come from?"
+    },
+    {
+      "id": "money_007",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to spend money on yourself, without thinking of others first?"
+    },
+    {
+      "id": "money_008",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow financial uncertainty to just be here for a while?"
+    },
+    {
+      "id": "money_009",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to set a price others think is too high?"
+    },
+    {
+      "id": "money_010",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow yourself to give a lot and get nothing back?"
+    },
+    {
+      "id": "money_011",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow others to have more money than you, without explaining why?"
+    },
+    {
+      "id": "money_012",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow your income to not match how hard you work?"
+    },
+    {
+      "id": "money_013",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to want a good life without feeling it's a sin?"
+    },
+    {
+      "id": "money_014",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow money you were expecting to not arrive on time?"
+    },
+    {
+      "id": "money_015",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to talk about money without feeling awkward or ashamed?"
+    },
+    {
+      "id": "money_016",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow your finances to be exactly as they are right now?"
+    },
+    {
+      "id": "money_017",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to be afraid about money, without judging that fear?"
+    },
+    {
+      "id": "money_018",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow your financial goals to keep getting pushed back, without giving up on yourself?"
+    },
+    {
+      "id": "money_019",
+      "category": "money",
+      "desire": "approval",
+      "question": "Could you allow yourself to not be good with money?"
+    },
+    {
+      "id": "money_020",
+      "category": "money",
+      "desire": "control",
+      "question": "Could you allow the flow of money to sometimes be out of your control?"
+    },
+    {
+      "id": "relations_001",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow a relationship to simply end, with no reconciliation and no explanation?"
+    },
+    {
+      "id": "relations_002",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to long for love and not have it yet?"
+    },
+    {
+      "id": "relations_003",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow the other person not to understand you, without explaining yourself again?"
+    },
+    {
+      "id": "relations_004",
+      "category": "relations",
+      "desire": "control",
+      "question": "Could you allow where a relationship goes to be out of your control?"
+    },
+    {
+      "id": "relations_005",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to need others without calling it weakness?"
+    },
+    {
+      "id": "relations_006",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow others to be disappointed in you, knowing you can't please everyone?"
+    },
+    {
+      "id": "relations_007",
+      "category": "relations",
+      "desire": "control",
+      "question": "Could you allow someone you love to make a decision you disagree with?"
+    },
+    {
+      "id": "relations_008",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to go unseen by someone important to you?"
+    },
+    {
+      "id": "relations_009",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to say no, even if it upsets them?"
+    },
+    {
+      "id": "relations_010",
+      "category": "relations",
+      "desire": "control",
+      "question": "Could you allow some things in a relationship to never have answers?"
+    },
+    {
+      "id": "relations_011",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to not be a good enough partner, friend, or child?"
+    },
+    {
+      "id": "relations_012",
+      "category": "relations",
+      "desire": "control",
+      "question": "Could you allow a relationship you can't repair to stay broken?"
+    },
+    {
+      "id": "relations_013",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to have made mistakes in a relationship, without carrying them forever?"
+    },
+    {
+      "id": "relations_014",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow someone to dislike you, without trying to change that?"
+    },
+    {
+      "id": "relations_015",
+      "category": "relations",
+      "desire": "control",
+      "question": "Could you allow someone you care about to take a path you can't help them with?"
+    },
+    {
+      "id": "relations_016",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to feel lonely without blaming yourself for it?"
+    },
+    {
+      "id": "relations_017",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to still have feelings for someone, even though it's over?"
+    },
+    {
+      "id": "relations_018",
+      "category": "relations",
+      "desire": "control",
+      "question": "Could you allow the person you care about most to live a life you don't understand?"
+    },
+    {
+      "id": "relations_019",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to sometimes not want to see anyone?"
+    },
+    {
+      "id": "relations_020",
+      "category": "relations",
+      "desire": "approval",
+      "question": "Could you allow yourself to want to be seen, even while you say you don't care?"
+    },
+    {
+      "id": "career_001",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow yourself to have given so much and still have no results?"
+    },
+    {
+      "id": "career_002",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow where you are now to not yet be where you want to be?"
+    },
+    {
+      "id": "career_003",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow a plan to fail completely, without rejecting your whole self?"
+    },
+    {
+      "id": "career_004",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow others to move faster than you, without speeding up?"
+    },
+    {
+      "id": "career_005",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow your career to feel out of control?"
+    },
+    {
+      "id": "career_006",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow your efforts to go unrecognized for now?"
+    },
+    {
+      "id": "career_007",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow your next step to be completely unclear right now?"
+    },
+    {
+      "id": "career_008",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself not to know what you're really good at?"
+    },
+    {
+      "id": "career_009",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow something you gave everything to, to simply fall through?"
+    },
+    {
+      "id": "career_010",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself to have doubts about what you're doing?"
+    },
+    {
+      "id": "career_011",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow yourself to have no goal and no direction for now?"
+    },
+    {
+      "id": "career_012",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself to not be successful in others' eyes?"
+    },
+    {
+      "id": "career_013",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow progress to be many times slower than you expected?"
+    },
+    {
+      "id": "career_014",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself to rely on others' support for now, without feeling ashamed?"
+    },
+    {
+      "id": "career_015",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow something you spent a long time making to have no buyers?"
+    },
+    {
+      "id": "career_016",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself to want to give up, without judging that thought?"
+    },
+    {
+      "id": "career_017",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow markets and opportunities to sometimes have nothing to do with your effort?"
+    },
+    {
+      "id": "career_018",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself to be an ordinary person no one knows?"
+    },
+    {
+      "id": "career_019",
+      "category": "career",
+      "desire": "control",
+      "question": "Could you allow an opportunity you've already lost to simply pass?"
+    },
+    {
+      "id": "career_020",
+      "category": "career",
+      "desire": "approval",
+      "question": "Could you allow yourself to be tired of your work, without forcing yourself to perk up?"
+    },
+    {
+      "id": "health_001",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow your body to be exactly as it is right now?"
+    },
+    {
+      "id": "health_002",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow this discomfort to stay in your body, without rushing to push it away?"
+    },
+    {
+      "id": "health_003",
+      "category": "health",
+      "desire": "safety",
+      "question": "Could you allow yourself to feel afraid about some part of your body?"
+    },
+    {
+      "id": "health_004",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow your body to heal much more slowly than you hoped?"
+    },
+    {
+      "id": "health_005",
+      "category": "health",
+      "desire": "approval",
+      "question": "Could you allow your appearance to be exactly as it is now?"
+    },
+    {
+      "id": "health_006",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow poor sleep to be your reality right now?"
+    },
+    {
+      "id": "health_007",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow your body to have its own rhythm, not driven by your will?"
+    },
+    {
+      "id": "health_008",
+      "category": "health",
+      "desire": "approval",
+      "question": "Could you allow yourself to not like the person in the mirror?"
+    },
+    {
+      "id": "health_009",
+      "category": "health",
+      "desire": "safety",
+      "question": "Could you allow some uncertainty about your body to have no answer for now?"
+    },
+    {
+      "id": "health_010",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow yourself to not want to exercise at all today?"
+    },
+    {
+      "id": "health_011",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow pain or tiredness to be what's really happening right now?"
+    },
+    {
+      "id": "health_012",
+      "category": "health",
+      "desire": "approval",
+      "question": "Could you allow your weight to be a number that needs no explanation?"
+    },
+    {
+      "id": "health_013",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow some state of your body to be something you can't change for now?"
+    },
+    {
+      "id": "health_014",
+      "category": "health",
+      "desire": "safety",
+      "question": "Could you allow yourself to feel afraid of a test result?"
+    },
+    {
+      "id": "health_015",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow yourself to simply have no energy today, without needing a reason?"
+    },
+    {
+      "id": "health_016",
+      "category": "health",
+      "desire": "approval",
+      "question": "Could you allow your body to be different from what you hoped?"
+    },
+    {
+      "id": "health_017",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow aging to happen, knowing you can't stop it?"
+    },
+    {
+      "id": "health_018",
+      "category": "health",
+      "desire": "approval",
+      "question": "Could you allow yourself to feel down because your body isn't doing well?"
+    },
+    {
+      "id": "health_019",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow your health to sometimes not be fully in your hands?"
+    },
+    {
+      "id": "health_020",
+      "category": "health",
+      "desire": "control",
+      "question": "Could you allow yourself not to know whether this symptom will get better?"
+    },
+    {
+      "id": "self_001",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to sometimes just not be good enough?"
+    },
+    {
+      "id": "self_002",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to have no value in some people's eyes?"
+    },
+    {
+      "id": "self_003",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to not be smart, not special, not outstanding?"
+    },
+    {
+      "id": "self_004",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow others to be better than you, without explaining anything?"
+    },
+    {
+      "id": "self_005",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to want praise, without calling it childish?"
+    },
+    {
+      "id": "self_006",
+      "category": "self",
+      "desire": "control",
+      "question": "Could you allow your emotions to sometimes be completely out of control?"
+    },
+    {
+      "id": "self_007",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to not be a positive, upbeat person?"
+    },
+    {
+      "id": "self_008",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to have done things you regret?"
+    },
+    {
+      "id": "self_009",
+      "category": "self",
+      "desire": "control",
+      "question": "Could you allow yourself to have no self-discipline about some things?"
+    },
+    {
+      "id": "self_010",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to feel jealousy and vanity, without judging yourself?"
+    },
+    {
+      "id": "self_011",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to be misunderstood, and not explain?"
+    },
+    {
+      "id": "self_012",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to have said hurtful things, without carrying that guilt forever?"
+    },
+    {
+      "id": "self_013",
+      "category": "self",
+      "desire": "control",
+      "question": "Could you allow your inner world to be messy and without answers right now?"
+    },
+    {
+      "id": "self_014",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow someone to dislike you, without trying to win them back?"
+    },
+    {
+      "id": "self_015",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to be weak, without trying so hard to seem strong?"
+    },
+    {
+      "id": "self_016",
+      "category": "self",
+      "desire": "control",
+      "question": "Could you allow yourself to not grow, and just stay where you are for a while?"
+    },
+    {
+      "id": "self_017",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to be neither a good person nor a bad one, just an ordinary person?"
+    },
+    {
+      "id": "self_018",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself to sometimes be selfish, without feeling deeply ashamed?"
+    },
+    {
+      "id": "self_019",
+      "category": "self",
+      "desire": "control",
+      "question": "Could you allow who you are right now to be the best you can do for now?"
+    },
+    {
+      "id": "self_020",
+      "category": "self",
+      "desire": "approval",
+      "question": "Could you allow yourself not to know who you are, and not rush to figure it out?"
+    },
+    {
+      "id": "family_001",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow your family to be just as it is, and never change?"
+    },
+    {
+      "id": "family_002",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to resent your parents, without judging that resentment?"
+    },
+    {
+      "id": "family_003",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow some problem in your family to be one you simply can't solve?"
+    },
+    {
+      "id": "family_004",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow that your parents never truly saw you?"
+    },
+    {
+      "id": "family_005",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow misunderstandings in your family to remain unresolved?"
+    },
+    {
+      "id": "family_006",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to not be dutiful, not perfect, not a good child?"
+    },
+    {
+      "id": "family_007",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow your parents to make a decision you can't accept and can't change?"
+    },
+    {
+      "id": "family_008",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to want distance from your family, without calling it betrayal?"
+    },
+    {
+      "id": "family_009",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to both love them and be hurt by them?"
+    },
+    {
+      "id": "family_010",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow some things from your childhood to never be made up for?"
+    },
+    {
+      "id": "family_011",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to not become who your parents hoped you'd be?"
+    },
+    {
+      "id": "family_012",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow your family's patterns to not have fully changed in your generation yet?"
+    },
+    {
+      "id": "family_013",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to not go home or answer calls, without explaining why?"
+    },
+    {
+      "id": "family_014",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow your parents not to understand you, and stop trying to make them?"
+    },
+    {
+      "id": "family_015",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow someone in your family to simply be unchangeable?"
+    },
+    {
+      "id": "family_016",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to be angry at your family, without hiding that anger?"
+    },
+    {
+      "id": "family_017",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow your relationship with your parents to stay at the distance it is now?"
+    },
+    {
+      "id": "family_018",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow that you may never get that apology from your family?"
+    },
+    {
+      "id": "family_019",
+      "category": "family",
+      "desire": "control",
+      "question": "Could you allow your family's influence on you to not be fully processed yet?"
+    },
+    {
+      "id": "family_020",
+      "category": "family",
+      "desire": "approval",
+      "question": "Could you allow yourself to be an outsider in your family, without trying to fit in?"
+    }
+  ]
+}
