@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<title>限制性信念释放</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<title data-i18n="lb.title">限制性信念释放</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@400&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
+/* 标题字体：ZCOOL XiaoWei 只有简体字，繁体版改用 Noto Serif TC */
+:root { --font-display: 'ZCOOL Hui Fix', 'ZCOOL XiaoWei', serif; }
+html[lang="zh-TW"] { --font-display: 'Noto Serif TC', serif; }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%;
@@ -53,8 +61,8 @@ input, select, textarea, button { font-size: 16px; }
   text-align: center; z-index: 10; pointer-events: none;
 }
 .app-title h1 {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
-  letter-spacing: 5px; color: rgba(3,105,161,0.55); font-weight: 400;
+  font-family: var(--font-display); font-size: 16px;
+  letter-spacing: 2px; color: rgba(3,105,161,0.55); font-weight: 400;
 }
 .app-title p {
   font-size: 8px; letter-spacing: 2.5px;
@@ -74,7 +82,7 @@ input, select, textarea, button { font-size: 16px; }
   position: absolute; left: 0; right: 0;
   top: 17%;
   text-align: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px; letter-spacing: 2px;
+  font-family: var(--font-display); font-size: 13px; letter-spacing: 2px;
   color: rgba(3,105,161,0.75); line-height: 1.9;
   z-index: 30; opacity: 0; pointer-events: none;
   transition: opacity 1.5s ease;
@@ -99,7 +107,7 @@ input, select, textarea, button { font-size: 16px; }
       rgba(220,235,245,0.72) 100%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 16px;
+  font-family: var(--font-display); font-size: 16px;
   letter-spacing: 2.5px; color: rgba(3,105,161,0.92);
   cursor: pointer; white-space: nowrap;
   opacity: 0; pointer-events: none;
@@ -130,11 +138,12 @@ input, select, textarea, button { font-size: 16px; }
       rgba(210,228,242,0.82) 100%);
 }
 
-/* heart is at x=183/360 ≈ 50.8% — buttons sit at moderate gap */
-#btnYes    { left: calc(50.8% + 56px); }
-#btnNo     { left: calc(50.8% - 56px); }
-#btnCan    { left: calc(50.8% + 56px); }
-#btnCannot { left: calc(50.8% - 56px); }
+/* 两个按钮以中线为界各靠一边，中间留 12px；宽度由页面底部脚本统一（最小 102px） */
+.act-btn { min-width: 102px; box-sizing: border-box; text-align: center; }
+#btnYes, #btnCan { left: calc(50.8% + 6px); transform: translate(0,-50%); }
+#btnNo, #btnCannot { left: calc(50.8% - 6px); transform: translate(-100%,-50%); }
+#btnYes:active, #btnCan:active { transform: translate(0,-50%) scale(0.96); }
+#btnNo:active, #btnCannot:active { transform: translate(-100%,-50%) scale(0.96); }
 
 /* ─── ripple ─── */
 .ripple-el {
@@ -181,7 +190,7 @@ input, select, textarea, button { font-size: 16px; }
 .caption p {
   font-size: 7.5px; letter-spacing: 2.5px;
   color: rgba(3,105,161,0.32);
-  font-family: 'ZCOOL XiaoWei', serif;
+  font-family: var(--font-display);
 }
 
 /* ─── bottom counter ─── */
@@ -194,7 +203,7 @@ input, select, textarea, button { font-size: 16px; }
   pointer-events: none;
 }
 .bottom-text {
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 11px;
+  font-family: var(--font-display); font-size: 11px;
   letter-spacing: 2px; color: rgba(3,105,161,0.55);
 }
 .bottom-divider {
@@ -213,7 +222,7 @@ input, select, textarea, button { font-size: 16px; }
   border: 1px solid rgba(255,255,255,0.85);
   background: rgba(255,255,255,0.28);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font-family: 'ZCOOL XiaoWei', serif;
+  font-family: var(--font-display);
   font-size: 12px; letter-spacing: 2px;
   color: rgba(3,105,161,0.80);
   cursor: pointer;
@@ -250,7 +259,7 @@ input, select, textarea, button { font-size: 16px; }
 }
 .category-item {
   padding: 10px 28px;
-  font-family: 'ZCOOL XiaoWei', serif;
+  font-family: var(--font-display);
   font-size: 13px; letter-spacing: 3px;
   color: rgba(3,105,161,0.85);
   text-align: center;
@@ -268,22 +277,27 @@ input, select, textarea, button { font-size: 16px; }
   position: absolute; inset: 0; z-index: 60;
   background: linear-gradient(170deg, #cff4ff 0%, #bae6fd 45%, #90d8f5 100%);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'ZCOOL XiaoWei', serif; font-size: 13px;
+  font-family: var(--font-display); font-size: 13px;
   letter-spacing: 3px; color: rgba(3,105,161,0.7);
   transition: opacity 0.4s ease;
 }
 #loadingOverlay.hidden { opacity: 0; pointer-events: none; }
+
+/* 繁体字形比较大，「隨機」按钮往下挪一点，不挡住标题下的小字（简体、英文不变） */
+html[lang="zh-TW"] .category-trigger,
+html[lang="zh-TW"] .category-menu { margin-top: 8px; }
 </style>
+<link rel="stylesheet" href="en-fonts.css">
 </head>
 <body>
 
 <!-- ═══════════════ CARD / RELEASE PAGE ═══════════════ -->
 <div class="card" id="card">
   <div class="app-title">
-    <h1>限制性信念释放</h1>
-    <p>觉察 · 允许 · 释放</p>
+    <h1 data-i18n="lb.title">限制性信念释放</h1>
+    <p data-i18n="common.tagline">觉察 · 允许 · 释放</p>
   </div>
-  <div class="category-trigger" id="categoryTrigger">随机</div>
+  <div class="category-trigger" id="categoryTrigger" data-i18n="sa.random">随机</div>
   <div class="category-menu" id="categoryMenu"></div>
   <div id="questionEl"></div>
 
@@ -337,21 +351,22 @@ input, select, textarea, button { font-size: 16px; }
     <g id="bubblesLayer"></g>
   </svg>
 
-  <button class="act-btn" id="btnYes">是</button>
-  <button class="act-btn" id="btnNo">否</button>
-  <button class="act-btn" id="btnCan">能</button>
-  <button class="act-btn" id="btnCannot">不能</button>
+  <button class="act-btn" id="btnYes" data-i18n="lb.yes">是</button>
+  <button class="act-btn" id="btnNo" data-i18n="lb.no">否</button>
+  <button class="act-btn" id="btnCan" data-i18n="common.can">能</button>
+  <button class="act-btn" id="btnCannot" data-i18n="common.cannot">不能</button>
 
   <div id="bottomBar">
-    <span class="bottom-text" id="counterText">今日 0</span>
+    <span class="bottom-text" id="counterText"></span>
     <span class="bottom-divider"></span>
-    <span class="bottom-text" id="totalText">累计 0</span>
+    <span class="bottom-text" id="totalText"></span>
   </div>
 </div>
 
-<div id="loadingOverlay">加载中…</div>
+<div id="loadingOverlay" data-i18n="sa.loading">加载中…</div><script>(function(e){if(e)e.textContent=I18N.t(e.getAttribute("data-i18n"));})(document.currentScript.previousElementSibling);</script>
 
 <script>
+const T = I18N.t;
 // ═══════════════════════════════════════════════════════════
 //  CONSTANTS
 // ═══════════════════════════════════════════════════════════
@@ -360,19 +375,19 @@ const NS = 'http://www.w3.org/2000/svg';
 // Three desires — natural, asymmetric arrangement near the heart (not symmetric)
 const DESIRES = {
   control: {
-    name: '想要控制',
+    name: T('eds.desire.control'), inline: T('lb.inline.control'),
     glow: '#b84040', stroke: '#ffcca0',
     s: ['#ffcca0','#c05030','#7a2010'],
     bodyPos: { x: 138, y: 388 }   // upper-left near heart
   },
   approval: {
-    name: '想要被认同',
+    name: T('eds.desire.approval'), inline: T('lb.inline.approval'),
     glow: '#9050b0', stroke: '#e0b8ff',
     s: ['#e0b8ff','#9050b0','#5a1880'],
     bodyPos: { x: 232, y: 412 }   // mid-right near heart
   },
   safety: {
-    name: '想要安全',
+    name: T('eds.desire.security'), inline: T('lb.inline.security'),
     glow: '#2080a0', stroke: '#a0e0ff',
     s: ['#a0e0ff','#2080a0','#0a4860'],
     bodyPos: { x: 175, y: 470 }   // lower-center, slightly off
@@ -429,18 +444,28 @@ function incrementProgress(question) {
 
 // ═══════════════════════════════════════════════════════════
 //  LOAD BELIEFS
+//  题库按语言分文件：beliefs.json（简体）、beliefs.zh-TW.json、beliefs.en.json
+//  找不到对应语言的题库时，退回简体题库
 // ═══════════════════════════════════════════════════════════
+async function fetchBank() {
+  const files = I18N.lang === 'zh' ? ['beliefs.json'] : [`beliefs.${I18N.lang}.json`, 'beliefs.json'];
+  for (const f of files) {
+    try {
+      const res = await fetch(f);
+      if (res.ok) return await res.json();
+    } catch(e) {}
+  }
+  throw new Error('bank not found');
+}
+
 async function loadBeliefs() {
   try {
-    const res = await fetch('beliefs.json');
-    if (!res.ok) throw new Error('fetch failed');
-    BELIEFS = await res.json();
+    BELIEFS = await fetchBank();
     document.getElementById('loadingOverlay').classList.add('hidden');
     initCategorySelector();
     startSession('all'); // auto-start with random
   } catch(e) {
-    document.getElementById('loadingOverlay').innerHTML
-      = '题库加载失败<br><small style="font-size:11px;">请检查 beliefs.json 是否就位</small>';
+    document.getElementById('loadingOverlay').innerHTML = T('sa.loadError');
     console.error(e);
   }
 }
@@ -454,7 +479,7 @@ function initCategorySelector() {
   menu.innerHTML = '';
 
   const items = [
-    { id: 'all', label: '随机' },
+    { id: 'all', label: T('sa.random') },
     ...Object.keys(BELIEFS.categories).map(catId => ({
       id: catId,
       label: BELIEFS.categories[catId].name
@@ -583,8 +608,7 @@ function onAnswerYes() {
   // show release question (above head)
   setTimeout(() => {
     const qEl = document.getElementById('questionEl');
-    const desireName = DESIRES[CURRENT_Q.desire].name;
-    qEl.innerHTML = `你能允许这种<em>${desireName}</em>离开吗？`;
+    qEl.innerHTML = T('lb.releaseQ', { name: DESIRES[CURRENT_Q.desire].inline });
     showEl('questionEl');
     setTimeout(() => {
       showBtn('btnCan');
@@ -785,8 +809,8 @@ function hideBtn(id) { document.getElementById(id).classList.remove('visible'); 
 
 function updateCounter() {
   const p = loadProgress();
-  document.getElementById('counterText').textContent = '今日 ' + p.todayCount;
-  document.getElementById('totalText').textContent = '累计 ' + p.total;
+  document.getElementById('counterText').textContent = T('sa.today', { n: p.todayCount });
+  document.getElementById('totalText').textContent = T('sa.total', { n: p.total });
 }
 
 document.getElementById('btnYes').addEventListener('click', onAnswerYes);
@@ -794,6 +818,7 @@ document.getElementById('btnNo').addEventListener('click', onAnswerNo);
 document.getElementById('btnCan').addEventListener('click', onCanRelease);
 document.getElementById('btnCannot').addEventListener('click', onCannotRelease);
 
+updateCounter();
 loadBeliefs();
 </script>
 
@@ -846,7 +871,21 @@ function playBubbleRise() {
   noise.stop(now + 0.45);
 }
 </script>
-<button class="back-to-assistant" onclick="window.parent.postMessage('closeBeliefs','*')">返回</button>
+<button class="back-to-assistant" onclick="window.parent.postMessage('closeBeliefs','*')" data-i18n="common.back">返回</button>
 <script src="music-btn.js"></script>
+<script>
+// 同组按钮一样宽（最小 102px），换语言、换字体后重新对齐
+(function(){
+  var ids = ['btnYes','btnNo','btnCan','btnCannot'];
+  function eq(){
+    var els = ids.map(function(i){ return document.getElementById(i); }).filter(Boolean);
+    els.forEach(function(e){ e.style.minWidth = ''; });
+    var w = Math.max.apply(null, [102].concat(els.map(function(e){ return e.offsetWidth; })));
+    els.forEach(function(e){ e.style.minWidth = w + 'px'; });
+  }
+  function run(){ eq(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq); }
+  if (document.readyState === 'loading') document.addEventListener('i18n:ready', run); else run();
+})();
+</script>
 </body>
 </html>

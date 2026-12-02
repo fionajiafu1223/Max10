@@ -1,0 +1,894 @@
+{
+  "version": "2.0",
+  "updated": "2026-09-26",
+  "answer_labels": {
+    "yes": "是",
+    "no": "否"
+  },
+  "release_labels": {
+    "yes": "允許",
+    "no": "不允許"
+  },
+  "categories": {
+    "money": {
+      "name": "金錢",
+      "icon": "💰"
+    },
+    "relations": {
+      "name": "關係",
+      "icon": "💞"
+    },
+    "career": {
+      "name": "事業",
+      "icon": "💼"
+    },
+    "health": {
+      "name": "健康",
+      "icon": "🏥"
+    },
+    "self": {
+      "name": "自我價值",
+      "icon": "🌟"
+    },
+    "family": {
+      "name": "原生家庭",
+      "icon": "🏠"
+    }
+  },
+  "desires": {
+    "control": {
+      "label": "想要控制",
+      "cls": "bc"
+    },
+    "approval": {
+      "label": "想要被認可",
+      "cls": "ba"
+    },
+    "safety": {
+      "label": "想要安全",
+      "cls": "bs"
+    }
+  },
+  "questions": [
+    {
+      "id": "money_001",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想跟老闆提加薪的時候，你是否覺得，我根本不敢開口，因為我怕聽到「不」？"
+    },
+    {
+      "id": "money_002",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想給自己花錢的時候，你是否覺得，錢花在我身上，不值得？"
+    },
+    {
+      "id": "money_003",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當別人欠你錢的時候，你是否覺得，算了不要了，我開不了那個口？"
+    },
+    {
+      "id": "money_004",
+      "category": "money",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你要給自己定價的時候，你是否覺得，我不敢要那個數，我配不上？"
+    },
+    {
+      "id": "money_005",
+      "category": "money",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當你想冒險換條路的時候，你是否覺得，我輸不起，只能守著現在這點？"
+    },
+    {
+      "id": "money_006",
+      "category": "money",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當一筆意外的錢進來的時候，你是否覺得，這不是我的，我留不住它？"
+    },
+    {
+      "id": "money_007",
+      "category": "money",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，錢一多你就慌，好像它不該屬於我？"
+    },
+    {
+      "id": "money_008",
+      "category": "money",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你對誰都大方，唯獨虧待自己？"
+    },
+    {
+      "id": "money_009",
+      "category": "money",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你賺到錢不會高興，只會怕它哪天沒了？"
+    },
+    {
+      "id": "money_010",
+      "category": "money",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你只會省，從來不敢想「我可以擁有更多」？"
+    },
+    {
+      "id": "money_011",
+      "category": "money",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，一談到錢你就想躲，好像想要錢是件丟人的事？"
+    },
+    {
+      "id": "money_012",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，像我這種出身的人，這輩子就到頭了？"
+    },
+    {
+      "id": "money_013",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，就算天上掉錢給我，我也守不住？"
+    },
+    {
+      "id": "money_014",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我註定只能過緊巴巴的日子，豐盛是別人的命？"
+    },
+    {
+      "id": "money_015",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，會賺錢的人天生帶著什麼，而我沒有？"
+    },
+    {
+      "id": "money_016",
+      "category": "money",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我不配過那種輕鬆又富足的生活？"
+    },
+    {
+      "id": "money_017",
+      "category": "money",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "你是否相信，我命裡就沒有「突然變好」的運氣，好事輪不到我？"
+    },
+    {
+      "id": "money_018",
+      "category": "money",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，我要是真的有錢了，身邊一定有什麼人或東西會離開我？"
+    },
+    {
+      "id": "money_019",
+      "category": "money",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，我這輩子只能靠拼命換錢，輕鬆和富足是別人的事？"
+    },
+    {
+      "id": "money_020",
+      "category": "money",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "你是否相信，我多得到一點，就是在搶別人的，我沒那個臉？"
+    },
+    {
+      "id": "relations_001",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想說「不」的時候，你是否覺得，我一拒絕，他就不要我了？"
+    },
+    {
+      "id": "relations_002",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當對方很久沒理你的時候，你是否覺得，一定是我做錯了什麼，他在生我的氣？"
+    },
+    {
+      "id": "relations_003",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想說真心話的時候，你是否覺得，真實的我說出來，會把人嚇跑？"
+    },
+    {
+      "id": "relations_004",
+      "category": "relations",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當你們鬧矛盾的時候，你是否覺得，必須我先低頭，不然他就走了？"
+    },
+    {
+      "id": "relations_005",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你需要人幫忙的時候，你是否覺得，開口求人，我就低人一等？"
+    },
+    {
+      "id": "relations_006",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當對方對你冷淡的時候，你是否覺得，是我不夠好，才留不住他的熱情？"
+    },
+    {
+      "id": "relations_007",
+      "category": "relations",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你不停地付出，因為你怕一停下，他就發現不需要你了？"
+    },
+    {
+      "id": "relations_008",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你從不讓人看到你崩潰的樣子，怕被嫌棄？"
+    },
+    {
+      "id": "relations_009",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你總在看別人臉色，把自己縮得很小？"
+    },
+    {
+      "id": "relations_010",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你寧願自己難受，也不敢讓對方有半點不快？"
+    },
+    {
+      "id": "relations_011",
+      "category": "relations",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，對方一冷淡，你整個人就亂了，什麼都做不下去？"
+    },
+    {
+      "id": "relations_012",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我得一直有用，別人才會留下來？"
+    },
+    {
+      "id": "relations_013",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，沒人會愛真實的我，他們愛的是我裝出來的樣子？"
+    },
+    {
+      "id": "relations_014",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，在所有關係裡，我都是付出更多、受傷更多的那個？"
+    },
+    {
+      "id": "relations_015",
+      "category": "relations",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我不值得被無條件地愛，愛我是要有理由的？"
+    },
+    {
+      "id": "relations_016",
+      "category": "relations",
+      "desire": "control",
+      "layer": "identity",
+      "question": "你是否相信，只要我不抓緊，身邊的人都會一個個離開？"
+    },
+    {
+      "id": "relations_017",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，再好的感情最後也會變淡，留不住的？"
+    },
+    {
+      "id": "relations_018",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，把真心交出去，遲早會被狠狠辜負？"
+    },
+    {
+      "id": "relations_019",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，人跟人之間說到底都是利益，沒有真心？"
+    },
+    {
+      "id": "relations_020",
+      "category": "relations",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，越愛一個人，就越會被這個人傷得越深？"
+    },
+    {
+      "id": "career_001",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當主管找你談話的時候，你是否覺得，完了，我肯定哪裡搞砸了？"
+    },
+    {
+      "id": "career_002",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想發言的時候，你是否覺得，我的想法不值一提，說了會丟人？"
+    },
+    {
+      "id": "career_003",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你被誇的時候，你是否覺得，他們只是客氣，要是看清我就不會這麼說了？"
+    },
+    {
+      "id": "career_004",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當同事找你幫忙的時候，你是否覺得，我不敢拒絕，怕從此被人記恨？"
+    },
+    {
+      "id": "career_005",
+      "category": "career",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當機會出現的時候，你是否覺得，我還不夠格，等我再好一點再說？"
+    },
+    {
+      "id": "career_006",
+      "category": "career",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當你想休息的時候，你是否覺得，我一停下來，就會被人追上、被人取代？"
+    },
+    {
+      "id": "career_007",
+      "category": "career",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你從不敢真正鬆一口氣，總覺得災難就在下一秒？"
+    },
+    {
+      "id": "career_008",
+      "category": "career",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，一出問題你就先怪自己，哪怕根本不是你的錯？"
+    },
+    {
+      "id": "career_009",
+      "category": "career",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你總在跟別人比，然後覺得自己一無是處？"
+    },
+    {
+      "id": "career_010",
+      "category": "career",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你撐到快垮了也不肯求助，怕被看作沒用？"
+    },
+    {
+      "id": "career_011",
+      "category": "career",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你永遠盯著自己沒做好的地方，看不見自己做對了什麼？"
+    },
+    {
+      "id": "career_012",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我走到今天靠的是運氣，遲早會被打回原形？"
+    },
+    {
+      "id": "career_013",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，總有一天大家會發現，我是個冒牌貨？"
+    },
+    {
+      "id": "career_014",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我天生就是個普通人，成不了什麼大事？"
+    },
+    {
+      "id": "career_015",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我必須拼到油盡燈枯，才勉強配得上這個位置？"
+    },
+    {
+      "id": "career_016",
+      "category": "career",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，只要我有一個地方不完美，我整個人就被否定了？"
+    },
+    {
+      "id": "career_017",
+      "category": "career",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，凡是成功的人，背後都搭上了健康或家庭？"
+    },
+    {
+      "id": "career_018",
+      "category": "career",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，這個世界，你不把自己逼到極限就會被淘汰？"
+    },
+    {
+      "id": "career_019",
+      "category": "career",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，好機會就那麼幾個，被別人拿走我就沒有了？"
+    },
+    {
+      "id": "career_020",
+      "category": "career",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "你是否相信，爬得越高，摔得越狠，所以我不敢往上走？"
+    },
+    {
+      "id": "health_001",
+      "category": "health",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當身體出小毛病的時候，你是否覺得，肯定是我不夠自律，活該？"
+    },
+    {
+      "id": "health_002",
+      "category": "health",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你照鏡子的時候，你是否覺得，這個樣子，不值得被愛？"
+    },
+    {
+      "id": "health_003",
+      "category": "health",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當別人說你胖了、老了的時候，你是否覺得，那句話像把我釘在那，難受一整天？"
+    },
+    {
+      "id": "health_004",
+      "category": "health",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想休息的時候，你是否覺得，躺下來的我，就是個廢物？"
+    },
+    {
+      "id": "health_005",
+      "category": "health",
+      "desire": "safety",
+      "layer": "scene",
+      "question": "當你身體不舒服的時候，你是否覺得，完了，會不會是什麼大病？"
+    },
+    {
+      "id": "health_006",
+      "category": "health",
+      "desire": "safety",
+      "layer": "scene",
+      "question": "當你想去做檢查的時候，你是否覺得，我不敢去，怕查出我承受不了的結果？"
+    },
+    {
+      "id": "health_007",
+      "category": "health",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你不敢真的放鬆，總覺得一鬆懈身體就會背叛你？"
+    },
+    {
+      "id": "health_008",
+      "category": "health",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你一吃多了點就開始自責，好像犯了大錯？"
+    },
+    {
+      "id": "health_009",
+      "category": "health",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你照鏡子永遠先看到缺點，從沒覺得自己好看過？"
+    },
+    {
+      "id": "health_010",
+      "category": "health",
+      "desire": "safety",
+      "layer": "pattern",
+      "question": "你是否發現，你硬撐著不去看醫生，好像不確診就不算生病？"
+    },
+    {
+      "id": "health_011",
+      "category": "health",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你對自己的身體說的話，狠得像在罵仇人？"
+    },
+    {
+      "id": "health_012",
+      "category": "health",
+      "desire": "safety",
+      "layer": "identity",
+      "question": "你是否相信，我的身體天生就差，遲早要出問題？"
+    },
+    {
+      "id": "health_013",
+      "category": "health",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我必須瘦、必須好看，才配得上想要的生活？"
+    },
+    {
+      "id": "health_014",
+      "category": "health",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我這個人，只有看起來精神飽滿才有價值？"
+    },
+    {
+      "id": "health_015",
+      "category": "health",
+      "desire": "control",
+      "layer": "identity",
+      "question": "你是否相信，我的身體是用來拼的，不是用來善待的？"
+    },
+    {
+      "id": "health_016",
+      "category": "health",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，等我老了、不好看了，我就沒人要了？"
+    },
+    {
+      "id": "health_017",
+      "category": "health",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "你是否相信，人老了之後，剩下的就只有衰敗和被嫌棄？"
+    },
+    {
+      "id": "health_018",
+      "category": "health",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，健康是要靠拼命管住自己換來的，一鬆手就完了？"
+    },
+    {
+      "id": "health_019",
+      "category": "health",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，身體好的人才配成功，我這副樣子註定走不遠？"
+    },
+    {
+      "id": "health_020",
+      "category": "health",
+      "desire": "safety",
+      "layer": "worldview",
+      "question": "你是否相信，死亡隨時可能降臨，奪走我在乎的一切？"
+    },
+    {
+      "id": "self_001",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當別人主動找你的時候，你是否覺得，他肯定是有事求我，沒人會無緣無故對我好？"
+    },
+    {
+      "id": "self_002",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想為自己做點什麼的時候，你是否覺得，把自己放第一位，是一種自私？"
+    },
+    {
+      "id": "self_003",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你被誇的時候，你是否覺得，他們不瞭解我，知道真相就不會誇了？"
+    },
+    {
+      "id": "self_004",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想表達不同意見的時候，你是否覺得，我一開口就會被討厭？"
+    },
+    {
+      "id": "self_005",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你做了讓自己開心的事的時候，你是否覺得，我不配快樂，這是在浪費時間？"
+    },
+    {
+      "id": "self_006",
+      "category": "self",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你需要別人的時候，你是否覺得，我的需要就是麻煩，最好別說出口？"
+    },
+    {
+      "id": "self_007",
+      "category": "self",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你必須一直有用、一直產出，才覺得自己有資格存在？"
+    },
+    {
+      "id": "self_008",
+      "category": "self",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你停不下來，因為一停下就有強烈的罪惡感？"
+    },
+    {
+      "id": "self_009",
+      "category": "self",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，收到十句誇獎一句批評，你只記得那句批評？"
+    },
+    {
+      "id": "self_010",
+      "category": "self",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你總在反覆回想自己說錯的話，自責很久？"
+    },
+    {
+      "id": "self_011",
+      "category": "self",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你永遠把別人放在前面，自己排在最後，甚至排不上？"
+    },
+    {
+      "id": "self_012",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，沒用的我，是不值得被愛的？"
+    },
+    {
+      "id": "self_013",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，真實的我見不得光，我必須一直扮演一個更好的人？"
+    },
+    {
+      "id": "self_014",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我的存在本身，就是在給別人添麻煩？"
+    },
+    {
+      "id": "self_015",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我必須比別人優秀，才勉強有資格活著？"
+    },
+    {
+      "id": "self_016",
+      "category": "self",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我天生就少了點什麼，註定平庸，不被看見？"
+    },
+    {
+      "id": "self_017",
+      "category": "self",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "你是否相信，這個世界，只有有用的人才會被愛、被留下？"
+    },
+    {
+      "id": "self_018",
+      "category": "self",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，一旦我犯了大錯，我這個人就徹底完了？"
+    },
+    {
+      "id": "self_019",
+      "category": "self",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，我不努力變好，就會被所有人拋在身後？"
+    },
+    {
+      "id": "self_020",
+      "category": "self",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "你是否相信，我的價值，是要靠不停證明才能換來的，停一刻都不行？"
+    },
+    {
+      "id": "family_001",
+      "category": "family",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當你想拒絕父母的時候，你是否覺得，我一說不，就是個不孝的、忘恩負義的孩子？"
+    },
+    {
+      "id": "family_002",
+      "category": "family",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當父母對你失望的時候，你是否覺得，是我不夠好，才讓他們這樣？"
+    },
+    {
+      "id": "family_003",
+      "category": "family",
+      "desire": "approval",
+      "layer": "scene",
+      "question": "當父母拿你和別人比的時候，你是否覺得，那句話像針，扎進去就拔不出來？"
+    },
+    {
+      "id": "family_004",
+      "category": "family",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當你想跟父母說真心話的時候，你是否覺得，說了也沒用，他們永遠不會懂我？"
+    },
+    {
+      "id": "family_005",
+      "category": "family",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當你接到父母電話的時候，你是否覺得，我得先深吸一口氣，才有力氣接？"
+    },
+    {
+      "id": "family_006",
+      "category": "family",
+      "desire": "control",
+      "layer": "scene",
+      "question": "當家里人起衝突的時候，你是否覺得，我必須做點什麼，不然這個家就散了？"
+    },
+    {
+      "id": "family_007",
+      "category": "family",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你這輩子都在努力，只為了讓父母滿意地看你一眼？"
+    },
+    {
+      "id": "family_008",
+      "category": "family",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，父母一句話，就能把你瞬間打回那個無助的小孩？"
+    },
+    {
+      "id": "family_009",
+      "category": "family",
+      "desire": "approval",
+      "layer": "pattern",
+      "question": "你是否發現，你從小就懂事得讓人心疼，因為你不敢給家裡添麻煩？"
+    },
+    {
+      "id": "family_010",
+      "category": "family",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你在親密關係裡，正在變成你最不想變成的那個家長？"
+    },
+    {
+      "id": "family_011",
+      "category": "family",
+      "desire": "control",
+      "layer": "pattern",
+      "question": "你是否發現，你心裡一直憋著對父母的話，這輩子可能都說不出口？"
+    },
+    {
+      "id": "family_012",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，在這個家裡，我的感受從來都是不重要的？"
+    },
+    {
+      "id": "family_013",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我必須很強、很獨立，因為沒有人會真正接住我？"
+    },
+    {
+      "id": "family_014",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，父母給的愛是有條件的，我得做到什麼才換得來？"
+    },
+    {
+      "id": "family_015",
+      "category": "family",
+      "desire": "approval",
+      "layer": "identity",
+      "question": "你是否相信，我天生就是不被偏愛的那一個？"
+    },
+    {
+      "id": "family_016",
+      "category": "family",
+      "desire": "control",
+      "layer": "identity",
+      "question": "你是否相信，我這輩子都要活在父母的期待裡，逃不掉？"
+    },
+    {
+      "id": "family_017",
+      "category": "family",
+      "desire": "approval",
+      "layer": "worldview",
+      "question": "你是否相信，無論我做什麼，都沒辦法讓父母真正滿意？"
+    },
+    {
+      "id": "family_018",
+      "category": "family",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，原生家庭刻下的東西，一輩子都改不掉？"
+    },
+    {
+      "id": "family_019",
+      "category": "family",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，我註定要重複父母的命運，逃不出這個輪迴？"
+    },
+    {
+      "id": "family_020",
+      "category": "family",
+      "desire": "control",
+      "layer": "worldview",
+      "question": "你是否相信，家人之間，傷害是以愛為名、永遠算不清的？"
+    }
+  ]
+}
