@@ -1,191 +1,93 @@
-// Freed 免费次数限制
-// 用法：<script src="free-limit.js" data-feature="emotion"></script>
-//      （放在 supabase-client.js 和 paywall-web.js 之后）
-// 规则：
-//  · 会员不受限制
-//  · 免费用户每个功能每天（手机本地时间零点重置）打开一次，打开后可连续释放
-//  · 离开页面（切 app、锁屏、闪退、切标签页）不超过 1 小时，回来仍算同一次；超过则结束
-//  · 没有登录信息 → 回主页登录
-//  · 网络失败 → 放行
+// free-limit.js — 非会员每天免费一次（情绪释放 / 欲望释放 各算各的）
+// 引入方式：先引入 paywall.js，再 <script src="free-limit.js" data-tool="emotions"></script>
+// 规则：当天第一次打开起 60 分钟内可以随便进出；超过 60 分钟还在页面里可以继续用，
+//       离开后当天就不能再打开。按本地时间零点重置。会员不受影响。
+// 会员查询失败（未知状态）时按 paywall.js 的策略放行，不误拦付费用户。
 (function () {
-  var SUPA_URL = 'https://ryoaxziysgdkjcjiuqti.supabase.co';
-  var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5b2F4eml5c2dka2pjaml1cXRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDg2MDAsImV4cCI6MjA4OTA4NDYwMH0.ORG_8Ue8LjYfReMvKo1iQOFNGN7fcTz1_fMs8Gq1Kds';
-  var HOME_URL = 'web.html';
-  var GRACE_MS = 60 * 60 * 1000;      // 离开宽限：1 小时
-  var HEARTBEAT_MS = 5 * 60 * 1000;   // 页面可见时每 5 分钟记录一次活跃
-  var BLOCK_MSG = '今天的免费次数已用完，明天再来，或开通会员无限使用';
+  'use strict';
 
-  var scriptEl = document.currentScript;
-  var FEATURE = scriptEl && scriptEl.getAttribute('data-feature');
-  if (!FEATURE) return;
+  var KEY = 'freed_free_use';          // { emotions: { d:'2026-11-23', t: 首次打开毫秒 }, desire: {...} }
+  var WINDOW_MS = 60 * 60 * 1000;
 
-  var state = { active: false, blocked: false, token: null, uid: null, date: null, hiddenAt: null, timer: null };
-
-  // ── 登录信息 ──
-  function getToken() {
-    try {
-      var raw = localStorage.getItem('sb-ryoaxziysgdkjcjiuqti-auth-token');
-      if (raw) {
-        var v = JSON.parse(raw);
-        var t = (v && (v.access_token || (v.session && v.session.access_token)));
-        if (t) return t;
-      }
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && (k.indexOf('supabase') > -1 || k.indexOf('sb-') > -1) && k.indexOf('auth') > -1) {
-          var val = JSON.parse(localStorage.getItem(k));
-          var tk = val && (val.access_token || (val.session && val.session.access_token));
-          if (tk) return tk;
-        }
-      }
-    } catch (_) {}
-    return null;
+  function tr(key, zh) {
+    if (window.I18N) { var s = window.I18N.t(key); if (s && s !== key) return s; }
+    return zh;
   }
-  function getUid(token) {
-    try {
-      var p = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-      return JSON.parse(decodeURIComponent(escape(atob(p)))).sub || null;
-    } catch (_) { return null; }
-  }
-  function localDate() {
+  function today() {
     var d = new Date();
-    var m = d.getMonth() + 1, day = d.getDate();
-    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function readAll() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function writeAll(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (_) {}
   }
 
-  // ── Supabase 请求 ──
-  function api(path, opts) {
-    opts = opts || {};
-    var f = window.freedFetch || fetch;
-    return f(SUPA_URL + '/rest/v1/' + path, {
-      method: opts.method || 'GET',
-      keepalive: !!opts.keepalive,
-      headers: {
-        'apikey': SUPA_KEY,
-        'Authorization': 'Bearer ' + state.token,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: opts.body ? JSON.stringify(opts.body) : undefined
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.text().then(function (t) { return t ? JSON.parse(t) : null; });
-    });
-  }
-  function rowFilter() {
-    return 'free_usage?user_id=eq.' + state.uid + '&feature=eq.' + FEATURE + '&use_date=eq.' + state.date;
-  }
-  function touch(keepalive) {
-    if (!state.active || state.blocked) return;
-    api(rowFilter(), { method: 'PATCH', body: { last_active_at: new Date().toISOString() }, keepalive: keepalive })
-      .catch(function () {});
+  // 在付费墙标题下加一行说明
+  function addNote(text) {
+    var sheet = document.getElementById('pw-sheet');
+    if (!sheet || !text || document.getElementById('pw-free-note')) return;
+    var p = document.createElement('p');
+    p.id = 'pw-free-note';
+    p.textContent = text;
+    p.style.cssText = 'text-align:center;font-size:0.78rem;color:#ffd98a;margin:-6px 0 12px;line-height:1.5;white-space:pre-line;letter-spacing:0.03em;';
+    var sub = sheet.querySelector('.pw-sub');
+    if (sub && sub.parentNode) sub.parentNode.insertBefore(p, sub.nextSibling);
+    else sheet.insertBefore(p, sheet.firstChild);
   }
 
-  // ── 拦截：付费墙 + 关闭即回主页 ──
+  function showPaywallWithNote(note, onGranted) {
+    if (!window.FreedPaywall) return;
+    FreedPaywall.showPaywall(onGranted);
+    addNote(note);
+  }
+
+  // 次数用完：盖住页面 + 付费墙；F 球 / 返回按钮留在最上层，可以离开
   function block() {
-    if (state.blocked) return;
-    state.blocked = true;
-    state.active = false;
-    if (state.timer) { clearInterval(state.timer); state.timer = null; }
-
-    var shield = document.createElement('div');
-    shield.id = 'fl-shield';
-    shield.style.cssText = 'position:fixed;inset:0;z-index:9990;background:rgba(10,20,40,0.92);';
-    document.body.appendChild(shield);
-
-    var goHome = function () { window.location.href = HOME_URL; };
-    var onGranted = function () {
-      // 当场开通了会员：解除拦截
-      state.blocked = false;
-      var s = document.getElementById('fl-shield');
-      if (s) s.remove();
-    };
-
-    if (!window.FreedPaywall) { goHome(); return; }
-    window.FreedPaywall.showPaywall(onGranted).then(function () {
-      var sheet = document.getElementById('pw-sheet');
-      if (sheet) {
-        var note = document.createElement('div');
-        note.textContent = BLOCK_MSG;
-        note.style.cssText = 'margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(74,144,226,0.12);color:#2c5d9e;font-size:0.82rem;line-height:1.5;text-align:center;';
-        var h2 = sheet.querySelector('h2');
-        if (h2 && h2.nextSibling) sheet.insertBefore(note, h2.nextSibling); else sheet.appendChild(note);
-      }
-      var closeBtn = document.getElementById('pw-close');
-      if (closeBtn) closeBtn.addEventListener('click', function () { if (state.blocked) goHome(); });
-      var overlay = document.getElementById('pw-overlay');
-      if (overlay) overlay.addEventListener('click', function (e) { if (e.target === overlay && state.blocked) goHome(); });
-    }).catch(goHome);
+    var cover = document.getElementById('free-limit-cover');
+    if (!cover) {
+      cover = document.createElement('div');
+      cover.id = 'free-limit-cover';
+      cover.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#AFDCF3 0%,#7FBEE3 50%,#5CA6D6 100%);';
+      cover.addEventListener('click', open);
+      document.body.appendChild(cover);
+    }
+    var orb = document.getElementById('nav-orb-btn');
+    if (orb) orb.style.zIndex = '2147483002';
+    function unlock() { var c = document.getElementById('free-limit-cover'); if (c) c.remove(); }
+    function open() {
+      showPaywallWithNote(tr('free.limitReached', '今天的免费次数已用完\n明天再来，或升级会员不限次数'), unlock);
+      var ov = document.getElementById('pw-overlay');
+      if (ov) ov.style.zIndex = '2147483001';
+    }
+    open();
   }
 
-  // ── 开始本次使用 ──
-  function startSession() {
-    state.active = true;
-    state.timer = setInterval(function () {
-      if (document.visibilityState === 'visible') touch(false);
-    }, HEARTBEAT_MS);
-  }
+  async function check(tool) {
+    if (!tool || !window.FreedPaywall) return;
+    var isPremium = await FreedPaywall.checkPremium();
+    if (isPremium) return;
 
-  document.addEventListener('visibilitychange', function () {
-    if (!state.active) return;
-    if (document.visibilityState === 'hidden') {
-      state.hiddenAt = Date.now();
-      touch(true);
-    } else {
-      if (state.hiddenAt && Date.now() - state.hiddenAt > GRACE_MS) { block(); return; }
-      state.hiddenAt = null;
-      touch(false);
-    }
-  });
-  window.addEventListener('pagehide', function () { touch(true); });
-
-  // ── 进入页面时检查 ──
-  async function guard() {
-    state.token = getToken();
-    state.uid = state.token && getUid(state.token);
-    if (!state.token || !state.uid) {
-      window.location.href = HOME_URL + '?login=1&redirect=' + encodeURIComponent(window.location.href);
+    var all = readAll();
+    var rec = all[tool];
+    var now = Date.now();
+    var d = today();
+    if (!rec || rec.d !== d) {
+      all[tool] = { d: d, t: now };       // 今天第一次打开
+      writeAll(all);
       return;
     }
-
-    // 刚从 Stripe 付款回来：交给付费墙自己确认状态
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('stripe_success') === '1' || params.get('stripe_cancel') === '1') return;
-
-    // 会员不受限制（查询失败时 checkPremium 会放行）
-    try {
-      if (window.FreedPaywall && await window.FreedPaywall.checkPremium()) return;
-    } catch (_) { return; }
-
-    state.date = localDate();
-    var rows;
-    try {
-      rows = await api('free_usage?select=last_active_at&user_id=eq.' + state.uid +
-                       '&feature=eq.' + FEATURE + '&use_date=eq.' + state.date);
-    } catch (_) { return; } // 网络失败：放行
-
-    if (!rows || rows.length === 0) {
-      // 今天第一次打开
-      try {
-        await api('free_usage', { method: 'POST', body: {
-          user_id: state.uid, feature: FEATURE, use_date: state.date,
-          last_active_at: new Date().toISOString()
-        }});
-      } catch (_) {}
-      startSession();
-      return;
-    }
-
-    var last = Date.parse(rows[0].last_active_at);
-    if (last && Date.now() - last <= GRACE_MS) {
-      // 1 小时内回来（误退出、闪退）：算同一次
-      startSession();
-      touch(false);
-      return;
-    }
+    if (now - rec.t < WINDOW_MS) return;  // 60 分钟内随便进出
     block();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guard);
-  else guard();
+  window.FreedFreeLimit = { check: check, showPaywallWithNote: showPaywallWithNote };
+
+  var me = document.currentScript;
+  var tool = me && me.getAttribute('data-tool');
+  if (tool) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { check(tool); });
+    else check(tool);
+  }
 })();

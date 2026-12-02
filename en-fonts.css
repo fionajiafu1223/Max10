@@ -1,0 +1,60 @@
+/* Freed 英文字体：只对 lang="en" 生效，中文/繁体不受影响
+ * 阅读文字（标题、引导语、提问）= Lora
+ * 按钮、泡泡/情绪球文字、标签、小字 = Quicksand
+ */
+@font-face { font-family: 'Lora'; src: url('Lora.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Quicksand'; src: url('Quicksand.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+
+/* 默认：全部 Quicksand，统一加粗到 500 */
+html[lang="en"] body,
+html[lang="en"] body * { font-family: 'Quicksand', sans-serif !important; font-weight: 500 !important; }
+
+/* 按钮、情绪球、泡泡、表头：600 */
+html[lang="en"] button,
+html[lang="en"] .act-btn,
+html[lang="en"] #ecBtn,
+html[lang="en"] #bg text,
+html[lang="en"] .ec-col-head .zh,
+html[lang="en"] [class*="bubble"],
+html[lang="en"] [class*="bubble"] * { font-weight: 600 !important; }
+
+/* 阅读文字：Lora */
+html[lang="en"] h1,
+html[lang="en"] #introEl,
+html[lang="en"] #questionEl,
+html[lang="en"] #questionEl em,
+html[lang="en"] .ec-header-title,
+html[lang="en"] #instr,
+html[lang="en"] #stepGuideText,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .auth-title,
+html[lang="en"] [data-i18n="asst.bpTitle"],
+html[lang="en"] .sub,
+html[lang="en"] .sq-main,
+html[lang="en"] .rq-main,
+html[lang="en"] .intro-line,
+html[lang="en"] .queue-guidance-text,
+html[lang="en"] .asst-subtitle,
+html[lang="en"] .asst-point-quote,
+html[lang="en"] .page-title,
+html[lang="en"] .sub-title,
+html[lang="en"] .title { font-family: 'Lora', serif !important; font-weight: 400 !important; }
+html[lang="en"] h1 { font-weight: 500 !important; }
+html[lang="en"] #questionEl em { font-weight: 600 !important; }
+
+/* 情绪释放页：引导语里的小字提示保持 Quicksand */
+html[lang="en"] #introEl span { font-family: 'Quicksand', sans-serif !important; font-weight: 500 !important; }
+
+/* 英文界面下，语言选项里的「简体中文」「繁體中文」不加粗（当前选中的那个保留加粗） */
+html[lang="en"] #auth-menu button.lang-opt:not(.current),
+html[lang="en"] .auth-lang-row button:not(.current) { font-weight: 400 !important; }
+
+/* 右上角账号菜单：Logout、Delete account、English 用 Lora（跟中文界面下 English 的衬线字一样） */
+html[lang="en"] #auth-menu button,
+html[lang="en"] .auth-lang-row button[data-lang="en"] { font-family: 'Lora', serif !important; font-weight: 400 !important; }
+html[lang="en"] #auth-menu button.lang-opt.current { font-weight: 600 !important; }
+
+/* 付费墙：Free / Premium 标题用 Lora，更醒目（套餐名 Monthly / Annual / Quarterly 保持 Quicksand） */
+html[lang="en"] .pw-feat-title { font-family: 'Lora', serif !important; font-weight: 500 !important; }
+html[lang="en"] .pw-feat-title { font-size: 0.8rem !important; }
