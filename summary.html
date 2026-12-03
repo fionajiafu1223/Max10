@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title >Freed</title>
+<script src="lang/zh.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/en.js"></script>
+<script src="i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap">
+<script src="supabase.js"></script>
+<script src="supabase-client.js"></script>
+<style>
+/* 字体：繁体版换成 TC 字体 */
+:root { --font-serif: 'Noto Serif SC', serif; --font-sans: 'Noto Sans SC', sans-serif; }
+html[lang="zh-TW"] { --font-serif: 'Noto Serif TC', serif; --font-sans: 'Noto Sans TC', sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height:100vh; background:transparent; font-family:var(--font-serif); padding:80px 16px 40px; }
+.page-title { text-align:center; font-size:1.1rem; letter-spacing:0.2em; color:rgba(3,80,140,0.85); margin-bottom:24px; }
+.page-wrap { max-width:480px; margin:0 auto; background:rgba(255,255,255,0.78); border-radius:20px; padding:22px 18px; box-shadow:0 8px 32px rgba(0,60,120,0.10); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.85); }
+.sec-title { font-size:0.8rem; color:#2a5080; letter-spacing:0.08em; margin:18px 0 10px; font-weight:600; }
+.sec-title:first-child { margin-top:0; }
+.stats-line { font-size:0.86rem; color:#0e2840; line-height:1.9; font-family:var(--font-sans); }
+.stats-line strong { color:#2a7abf; font-weight:600; }
+.gain-list { list-style:none; }
+.gain-list > li + li { margin-top:10px; }
+.gain-item { background:rgba(255,255,255,0.62); border-radius:12px; padding:13px 15px; border:1px solid rgba(100,160,220,0.2); }
+.gain-text { display:block; font-size:0.84rem; color:#0e2840; line-height:1.5; }
+.gain-foot { margin-top:8px; display:flex; align-items:center; }
+.gain-foot > * + * { margin-left:8px; }
+.gain-badge { background:rgba(74,159,212,0.15); border-radius:10px; padding:2px 8px; font-size:0.68rem; color:#2a6090; font-family:var(--font-sans); }
+.gain-meta { font-size:0.66rem; color:#7a9ab0; font-family:var(--font-sans); }
+.empty { font-size:0.8rem; color:#8aaac0; text-align:center; padding:14px 0; font-family:var(--font-sans); }
+.closing { margin-top:22px; padding-top:18px; border-top:1px solid rgba(100,160,220,0.2); font-size:0.86rem; color:#2a5080; line-height:1.8; text-align:center; }
+.back-btn { display:block; margin:18px auto 0; padding:10px 26px; border-radius:999px; border:none; background:linear-gradient(135deg,#4a9fd4,#2a7abf); color:#fff; font-family:var(--font-serif); font-size:0.86rem; cursor:pointer; }
+</style>
+<link rel="stylesheet" href="en-fonts.css">
+</head>
+<body>
+<script>
+(function() {
+var canvas = document.createElement('canvas');
+canvas.id = 'bgCanvas';
+canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;';
+document.body.insertBefore(canvas, document.body.firstChild);
+var ctx = canvas.getContext('2d');
+var W, H, t = 0;
+
+const EMOTION_COLORS = [
+  {r:144, g:96,  b:208}, // 恐惧 紫
+  {r:48,  g:80,  b:176}, // 悲苦 深蓝
+  {r:80,  g:110, b:160}, // 万念俱灰 蓝灰
+  {r:192, g:96,  b:16 }, // 贪求 橙
+  {r:192, g:32,  b:32 }, // 愤怒 红
+  {r:176, g:128, b:0  }, // 自尊自傲 金
+  {r:16,  g:160, b:144}, // 无畏 青绿
+  {r:16,  g:160, b:80 }, // 接纳 绿
+  {r:74,  g:176, b:224}, // 平和 天蓝
+];
+
+
+class Bubble {
+  constructor(fromBottom) {
+    this.reset(fromBottom);
+  }
+
+  reset(startAtBottom) {
+    this.x    = Math.random() * W;
+    this.y    = startAtBottom ? H + 20 + Math.random()*100 : Math.random() * H;
+    this.r    = 2 + Math.random() * 22;
+    this.vy   = -(0.4 + Math.random() * 1.2);
+    this.vx   = 0;
+    this.wobbleAmp   = 0.4 + Math.random() * 1.2;
+    this.wobbleFreq  = 0.8 + Math.random() * 1.5;
+    this.wobblePhase = Math.random() * Math.PI * 2;
+    this.opacity = 0.20 + Math.random() * 0.20;
+    this.life    = 0;
+    this.maxLife = (H + 200) / Math.abs(this.vy) * (0.7 + Math.random()*0.5);
+    this.vy *= (0.8 + this.r / 30);
+    this.color = EMOTION_COLORS[Math.floor(Math.random() * EMOTION_COLORS.length)];
+  }
+
+  update(t) {
+    this.life++;
+    // wobbly horizontal drift — classic bubble sway
+    this.x += Math.sin(t * this.wobbleFreq + this.wobblePhase) * this.wobbleAmp;
+    this.y += this.vy;
+
+    // fade in at bottom, fade out at top
+    const progress = this.life / this.maxLife;
+    if (progress < 0.08) {
+      this.opacity = (progress / 0.08) * (0.25 + Math.random()*0.01);
+    } else if (progress > 0.85) {
+      this.opacity *= 0.97;
+    }
+
+    if (this.y < -this.r * 3 || this.life > this.maxLife) {
+      this.reset(true);
+    }
+  }
+
+  draw() {
+    const x = this.x, y = this.y, r = this.r;
+    const a = this.opacity;
+
+    const {r:cr, g:cg, b:cb} = this.color;
+
+    // outer soft glow — emotion color
+    const glow = ctx.createRadialGradient(x,y,r*0.4,x,y,r*2.2);
+    glow.addColorStop(0, `rgba(${cr},${cg},${cb},${a*0.65})`);
+    glow.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+    ctx.beginPath(); ctx.arc(x,y,r*2.2,0,Math.PI*2);
+    ctx.fillStyle=glow; ctx.fill();
+
+    // glass shell — tinted with emotion color
+    const shell = ctx.createRadialGradient(x-r*0.32,y-r*0.32,r*0.01, x,y,r);
+    shell.addColorStop(0.00, `rgba(255,255,255,${a*0.70})`);
+    shell.addColorStop(0.12, `rgba(255,255,255,${a*0.15})`);
+    shell.addColorStop(0.55, `rgba(${cr},${cg},${cb},${a*0.48})`);
+    shell.addColorStop(0.82, `rgba(${cr},${cg},${cb},${a*0.62})`);
+    shell.addColorStop(1.00, `rgba(${cr},${cg},${cb},${a*0.75})`);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=shell; ctx.fill();
+
+    // rim ring — emotion color tint
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.strokeStyle = `rgba(${cr},${cg},${cb},${a*0.90})`;
+    ctx.lineWidth = Math.max(0.5, r*0.06);
+    ctx.stroke();
+
+    // primary specular — brighter for dark areas
+    const sp = ctx.createRadialGradient(x-r*0.35,y-r*0.35,0,x-r*0.30,y-r*0.30,r*0.32);
+    sp.addColorStop(0, `rgba(255,255,255,${Math.min(1, a*1.6)})`);
+    sp.addColorStop(1, `rgba(255,255,255,0)`);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=sp; ctx.fill();
+
+    // tiny secondary shimmer
+    const sp2 = ctx.createRadialGradient(x+r*0.38,y+r*0.30,0,x+r*0.38,y+r*0.30,r*0.14);
+    sp2.addColorStop(0, `rgba(255,255,255,${a*0.38})`);
+    sp2.addColorStop(1, `rgba(255,255,255,0)`);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=sp2; ctx.fill();
+  }
+}
+
+const BUBBLES = Array.from({length: 55}, (_, i) => new Bubble(i > 20));
+
+// hero bubble — large, center, also rising slowly
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+function draw() {
+  requestAnimationFrame(draw);
+  t += 0.01;
+  ctx.clearRect(0, 0, W, H);
+  var bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#cdeeff');
+  bg.addColorStop(0.4, '#a8d8f0');
+  bg.addColorStop(0.7, '#7abde0');
+  bg.addColorStop(1, '#4a8fbf');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  BUBBLES.forEach(function(b) { b.update(t); b.draw(); });
+}
+window.addEventListener('resize', resize);
+resize();
+draw();
+})();
+</script>
+<div class="page-title" id="pTitle"></div>
+<div class="page-wrap">
+  <div class="sec-title" id="statsTitle"></div>
+  <div id="statsBody"><div class="empty" id="loading"></div></div>
+  <div class="sec-title" id="gainsTitle"></div>
+  <ul class="gain-list" id="gainList"></ul>
+  <div class="closing" id="closing"></div>
+  <button class="back-btn" id="backBtn" onclick="location.href='index.html'"></button>
+</div>
+
+<script>
+// 订阅到期前的旅程总结页 — 不加会员拦截，到期后也能打开
+const T = I18N.t;
+function TP(key, n, vars) {
+  vars = Object.assign({ n: n }, vars || {});
+  if (n === 1) { const s = T(key + '.one', vars); if (s !== key + '.one') return s; }
+  return T(key, vars);
+}
+const S = {
+  zh: { title:'🌿 你 的 释 放 旅 程', stats:'📊 你的释放数据', gains:'🌸 你的全部收获（{n}）',
+        closing:'这些都是你在 Freed 的宝贵回忆，<br>我们会为你保留至少 12 个月。<br>想回来的时候，随时继续你的释放旅程 🌿',
+        back:'继续释放', empty:'还没有记录收获', login:'请先登录查看你的旅程总结', loading:'加载中…' },
+  'zh-TW': { title:'🌿 你 的 釋 放 旅 程', stats:'📊 你的釋放資料', gains:'🌸 你的全部收穫（{n}）',
+        closing:'這些都是你在 Freed 的珍貴回憶，<br>我們會為你保留至少 12 個月。<br>想回來的時候，隨時繼續你的釋放旅程 🌿',
+        back:'繼續釋放', empty:'還沒有記錄收穫', login:'請先登入查看你的旅程總結', loading:'載入中…' },
+  en: { title:'🌿 Your Release Journey', stats:'📊 Your release stats', gains:'🌸 All your gains ({n})',
+        closing:'These are your precious memories in Freed.<br>We\'ll keep them safe for at least 12 months.<br>Come back anytime to continue your release journey 🌿',
+        back:'Continue releasing', empty:'No gains recorded yet', login:'Please log in to see your journey summary', loading:'Loading…' }
+}[I18N.lang] || null;
+const L = S || { title:'🌿 你 的 释 放 旅 程' };
+function s(k, n) { return (L[k] || '').replace('{n}', n); }
+
+const CAT_ICONS = {'健康':'🌿','财富':'💰','SP':'💞','人际关系':'🤝','学业':'📚','工作':'💼','其他':'✨'};
+const CAT_KEYS  = {'健康':'health','财富':'wealth','SP':'sp','人际关系':'relationships','学业':'study','工作':'work','其他':'other'};
+function catLabel(c) { return CAT_KEYS[c] ? T('gains.cat.' + CAT_KEYS[c]) : c; }
+function escapeHtml(x) { return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatDate(ts) {
+  const d = new Date(ts); const months = T('gains.months').split(',');
+  return T('gains.date', { m: d.getMonth()+1, d: d.getDate(), mon: months[d.getMonth()] || '' });
+}
+function fullDate(ts) { const d = new Date(ts); return d.getFullYear() + '.' + (d.getMonth()+1) + '.' + d.getDate(); }
+
+document.getElementById('pTitle').textContent = s('title');
+document.getElementById('statsTitle').textContent = s('stats');
+document.getElementById('loading').textContent = s('loading');
+document.getElementById('closing').innerHTML = s('closing');
+document.getElementById('backBtn').textContent = s('back');
+
+const SUPA_URL = 'https://ryoaxziysgdkjcjiuqti.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5b2F4eml5c2dka2pjaml1cXRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MDg2MDAsImV4cCI6MjA4OTA4NDYwMH0.ORG_8Ue8LjYfReMvKo1iQOFNGN7fcTz1_fMs8Gq1Kds';
+const supaAuth = window.supabase.createClient(SUPA_URL, SUPA_KEY, {
+  global: { fetch: window.freedFetch || window.fetch.bind(window) },
+  auth: { persistSession: true, autoRefreshToken: true, storageKey: 'sb-ryoaxziysgdkjcjiuqti-auth-token' }
+});
+window.freedSupa = supaAuth;
+
+async function getUserAndToken() {
+  try {
+    const { data } = await supaAuth.auth.getSession();
+    const ss = data && data.session;
+    if (ss && ss.user) return { id: ss.user.id, token: ss.access_token };
+  } catch(_) {}
+  return null;
+}
+
+function render(items) {
+  const body = document.getElementById('statsBody');
+  const list = document.getElementById('gainList');
+  document.getElementById('gainsTitle').textContent = s('gains', items.length);
+  if (!items.length) {
+    body.innerHTML = '<div class="empty">' + s('empty') + '</div>';
+    list.innerHTML = '';
+    return;
+  }
+  const asc = items.slice().sort((a,b) => a.ts - b.ts);
+  const total = asc.length;
+  const firstTs = asc[0].ts;
+  const journeyDays = Math.max(1, Math.floor((Date.now() - firstTs) / 86400000) + 1);
+  let topCat = null;
+  if (total >= 3) {
+    const c = {}; let max = 0;
+    asc.forEach(it => { const k = it.cat || '其他'; c[k] = (c[k] || 0) + 1; if (c[k] > max) { max = c[k]; topCat = k; } });
+  }
+  const perWeek = (total / Math.max(1, journeyDays / 7)).toFixed(1).replace(/\.0$/, '');
+  let html = '';
+  html += '<div class="stats-line">' + TP('gains.stat.total', total) + '</div>';
+  html += '<div class="stats-line">' + TP('gains.stat.days', journeyDays) + '</div>';
+  html += '<div class="stats-line">' + T('gains.stat.first', { date: formatDate(firstTs) }) + '</div>';
+  if (topCat) html += '<div class="stats-line">' + T('gains.stat.top', { cat: escapeHtml(catLabel(topCat)), icon: CAT_ICONS[topCat] || '✨' }) + '</div>';
+  html += '<div class="stats-line">' + T('gains.stat.perWeek', { n: perWeek }) + '</div>';
+  body.innerHTML = html;
+
+  list.innerHTML = items.slice().sort((a,b) => b.ts - a.ts).map(it => {
+    const badge = it.cat ? '<span class="gain-badge">' + (CAT_ICONS[it.cat] || '🌸') + ' ' + escapeHtml(catLabel(it.cat)) + '</span>' : '';
+    return '<li class="gain-item"><span class="gain-text">' + escapeHtml(it.text) + '</span>' +
+      '<div class="gain-foot">' + badge + '<span class="gain-meta">' + fullDate(it.ts) + '</span></div></li>';
+  }).join('');
+}
+
+(async function init() {
+  const u = await getUserAndToken();
+  if (!u) { document.getElementById('statsBody').innerHTML = '<div class="empty">' + s('login') + '</div>'; return; }
+  // 先显示收获本存在手机里的缓存，再拉云端
+  try { const c = JSON.parse(localStorage.getItem('freed_gains_cache_' + u.id) || 'null'); if (Array.isArray(c)) render(c); } catch(_) {}
+  try {
+    const res = await (window.freedFetch || fetch)(SUPA_URL + '/rest/v1/gain_entries?user_id=eq.' + u.id + '&select=text,cat,ts&order=ts.desc&limit=1000',
+      { headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + u.token } });
+    if (res.ok) render(await res.json());
+  } catch(e) { console.error('summary load error', e); }
+})();
+</script>
+<script src="nav-orb.js"></script>
+</body>
+</html>
