@@ -880,6 +880,17 @@ body.lang-en .device-multi figcaption{font-family:'Quicksand',sans-serif;font-we
 .lede{max-width:640px;text-wrap:pretty}
 
 .nw{white-space:nowrap}
+
+/* ===== 功能区：文字在上、截图在下 ===== */
+#features .feature{grid-template-columns:1fr;gap:32px;padding:56px 0}
+#features .feature .device,#features .feature .device-multi{order:0}
+#features .feature > div:first-child{max-width:640px}
+#features .feature p{max-width:640px}
+#features .device-multi{justify-content:flex-start;padding-bottom:20px}
+#features .device-multi > :first-child{margin-left:0}
+#features .device-multi.two > :first-child{margin-left:auto}
+#features .device-multi.two > :last-child{margin-right:auto}
+@media(min-width:821px){#features .device-multi figure.mini{width:230px}}
 </style>
 </head>
 <body>
