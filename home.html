@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>释放 Freed — 圣多纳释放法 App</title>
+<meta name="description" content="Freed（释放）是一款基于圣多纳释放法的情绪释放 App。放下情绪，回到平静。7天免费试用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freedreleasing.com/">
+<meta property="og:title" content="释放 Freed — 圣多纳释放法 App">
+<meta property="og:description" content="放下情绪，回到平静。7天免费试用。">
+<meta property="og:image" content="https://freedreleasing.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://freedreleasing.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2a7abf">
+<meta name="apple-itunes-app" content="app-id=6768422531">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "释放 Freed",
+  "alternateName": [
+   "Freed",
+   "Freed Releasing"
+  ],
+  "url": "https://freedreleasing.com/",
+  "image": "https://freedreleasing.com/og-image.jpg",
+  "description": "Freed（释放）是一款基于圣多纳释放法的情绪释放 App，用画面、音乐与互动引导，帮你放下情绪、欲望与限制性信念。",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS, Android",
+  "inLanguage": [
+   "zh-CN",
+   "en"
+  ],
+  "installUrl": "https://apps.apple.com/app/id6768422531",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD",
+   "description": "免费下载，会员含 7 天免费试用"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "释放 Freed",
+  "url": "https://freedreleasing.com/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "释放法和冥想有什么区别？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "冥想通常是观察念头、训练专注，多在当下带来平静；释放法更进一步——它不只处理眼前的情绪，还会释放情绪底下的欲望、限制性信念与内在阻力，放掉的部分不会再回来。两者不冲突，很多人会同时练习。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "免费试用会自动扣费吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "试用期结束后会按所选方案续订。你可以随时在 App Store 的订阅管理中取消，试用期内取消不会产生任何费用。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "我的数据安全吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "你的释放记录与收获只属于你自己。我们不会出售或与第三方共享你的个人数据，你也可以随时在 App 内删除账号和全部数据。"
+    }
+   }
+  ]
+ }
+]
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --mist:#EEF5FA;
+  --deep:#3A7CB8;
+  --deep-2:#2E6899;
+  --blue:#2a7abf;
+  --blue-soft:#8FC4E8;
+  --ink:#0a2860;
+  --ink-2:#3A6288;
+  --ink-3:#8aa8c0;
+  --line:rgba(100,160,220,0.4);
+  --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans SC',-apple-system,sans-serif;
+  font-weight:400;font-size:16px;
+  color:var(--ink);background:var(--paper);
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+h1,h2,h3{font-family:'Noto Serif SC',serif;font-weight:400;color:var(--ink)}
+body.lang-en h1,body.lang-en h2,body.lang-en h3{font-family:'DM Sans',serif;font-weight:300}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ─── nav ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:transparent;border-bottom:1px solid transparent;
+  transition:background .35s,border-color .35s;
+}
+nav.scrolled{
+  background:rgba(251,253,254,0.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 24px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.05rem;
+  letter-spacing:0.06em;color:var(--deep);text-decoration:none;
+  display:flex;align-items:baseline;gap:10px;
+}
+.logo .zh-name{font-family:'Noto Serif SC',serif;font-weight:400;font-size:0.9rem;letter-spacing:0.4em;color:var(--ink-2)}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{
+  color:var(--ink-2);text-decoration:none;font-size:0.88rem;transition:color .25s;
+}
+.nav-links a:hover{color:var(--ink)}
+.lang-btn{
+  border:none;background:none;color:var(--ink-3);
+  font-size:0.82rem;cursor:pointer;font-family:inherit;
+  padding:4px 0;transition:color .25s;letter-spacing:0.05em;
+}
+.lang-btn:hover{color:var(--ink)}
+.nav-cta{
+  background:linear-gradient(135deg,#4a9fd4 0%,#2a7abf 100%);color:#fff;
+  border-radius:10px;padding:9px 20px;font-size:0.86rem;text-decoration:none;
+  transition:all .2s;white-space:nowrap;
+  text-shadow:0 1px 2px rgba(10,40,96,0.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(10,40,96,0.25),
+             0 3px 8px rgba(42,122,191,0.35);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(10,40,96,0.25),0 5px 12px rgba(42,122,191,0.42)}
+@media(max-width:860px){.nav-links{display:none}.nav-right{gap:18px}}
+
+/* ─── buttons ─── */
+.btn{
+  display:inline-block;border-radius:14px;padding:14px 32px;
+  text-decoration:none;font-size:0.95rem;transition:all .2s ease;
+  position:relative;
+}
+/* 主转化按钮：订阅蓝绿渐变，立体 */
+.btn-solid{
+  background:linear-gradient(135deg,#4a9fd4 0%,#3ab8a0 100%);
+  color:#fff;text-shadow:0 1px 2px rgba(10,40,96,0.3);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.55),
+             inset 0 -2.5px 0 rgba(10,40,96,0.22),
+             0 6px 16px rgba(42,122,191,0.4),
+             0 2px 4px rgba(42,122,191,0.28);
+}
+.btn-solid:hover{
+  transform:translateY(-2px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.55),
+             inset 0 -2.5px 0 rgba(10,40,96,0.22),
+             0 10px 24px rgba(42,122,191,0.45),
+             0 3px 6px rgba(42,122,191,0.3);
+}
+.btn-solid:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 2px 4px rgba(10,40,96,0.3),
+             0 2px 6px rgba(42,122,191,0.3);
+}
+/* 次级按钮：玻璃质感 */
+.btn-line{
+  background:rgba(220,235,250,0.7);
+  border:1px solid rgba(100,160,220,0.4);
+  color:#2a7abf;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 3px 10px rgba(42,122,191,0.12);
+  backdrop-filter:blur(6px);
+}
+.btn-line:hover{background:rgba(230,242,252,0.9);border-color:rgba(100,160,220,0.6);color:var(--ink);transform:translateY(-1px)}
+.btn-line:active{transform:translateY(1px)}
+/* 深色带上的白色按钮 */
+.btn-white{
+  background:linear-gradient(180deg,#ffffff 0%,#e8f3fc 100%);
+  color:#2a7abf;
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 rgba(100,160,220,0.35),
+             0 6px 16px rgba(5,20,60,0.35);
+}
+.btn-white:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 rgba(100,160,220,0.35),0 10px 22px rgba(5,20,60,0.4)}
+.btn-white:active{transform:translateY(1px)}
+
+/* ─── hero ─── */
+.hero{
+  position:relative;overflow:hidden;
+  padding:150px 24px 96px;text-align:center;
+  background:linear-gradient(180deg,#AFDCF3 0%,#7FBEE3 50%,#5CA6D6 100%);
+}
+}
+.hero > *{position:relative;z-index:2}
+.hero .kicker{
+  font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;
+  letter-spacing:0.45em;text-transform:uppercase;color:#1F5A8C;
+  margin-bottom:36px;
+}
+.hero h1{
+  font-size:clamp(2.5rem,6.2vw,4rem);font-weight:300;
+  letter-spacing:0.3em;text-indent:0.3em;color:#173D5E;
+  line-height:1.4;
+}
+body.lang-en .hero h1{letter-spacing:0.06em;text-indent:0}
+.hero .sub{
+  margin:32px auto 0;max-width:500px;
+  color:#26547D;font-size:1.02rem;
+}
+.hero-actions{margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .trial-line{
+  margin-top:22px;font-size:0.85rem;color:#2B5F8A;
+}
+.hero .trial-line b{color:#14405F;font-weight:500}
+.hero .platforms{
+  margin-top:44px;font-size:0.8rem;
+  display:flex;gap:30px;justify-content:center;flex-wrap:wrap;
+}
+.hero .platforms a{color:#1F5A8C;text-decoration:none;border-bottom:1px solid rgba(31,90,140,0.4);padding-bottom:2px;transition:all .25s}
+.hero .platforms a:hover{color:#0F3A5C;border-color:#0F3A5C}
+
+/* ─── section base ─── */
+section{padding:76px 0}
+
+.band-mist{background:#E3F1FC}
+.band-blue{background:#cdeeff}
+.band-mid{background:linear-gradient(170deg,#4a9fd4 0%,#2a7abf 100%)}
+.band-mid .eyebrow{color:rgba(255,255,255,0.8)}
+.band-mid h2{color:#fff}
+.band-mid p{color:rgba(235,249,255,0.95)!important}
+.band-deep{background:linear-gradient(180deg,#2a7abf 0%,#123c78 100%)}
+.eyebrow{
+  font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:500;
+  letter-spacing:0.42em;text-transform:uppercase;color:var(--blue);
+  margin-bottom:20px;
+}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:0.1em;line-height:1.5;margin-bottom:20px}
+.lede{max-width:560px;color:var(--ink-2);margin-bottom:44px;font-size:1rem}
+
+/* ─── method: three questions ─── */
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+@media(max-width:820px){.q-grid{grid-template-columns:1fr;gap:32px}}
+.q-item .num{
+  font-family:'Noto Serif SC',serif;font-size:0.95rem;color:var(--blue);
+  letter-spacing:0.3em;margin-bottom:16px;
+}
+.q-item h3{font-size:1.2rem;letter-spacing:0.05em;margin-bottom:12px}
+.q-item p{font-size:0.92rem;color:var(--ink-2)}
+.method-note{
+  margin-top:48px;padding-top:26px;border-top:1px solid var(--line);
+  max-width:640px;font-size:0.92rem;color:var(--ink-2);
+}
+.method-note strong{color:var(--ink);font-weight:500}
+
+/* ─── why ─── */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+@media(max-width:820px){.why-grid{grid-template-columns:1fr;gap:34px}}
+.why-item .pain{
+  font-size:0.85rem;color:var(--ink-3);margin-bottom:14px;font-style:normal;
+}
+.why-item h3{font-size:1.15rem;letter-spacing:0.05em;margin-bottom:12px}
+.why-item p{font-size:0.92rem;color:var(--ink-2)}
+
+/* ─── features ─── */
+.feature{
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+  padding:46px 0;
+}
+.feature + .feature{border-top:1px solid var(--line)}
+.feature:nth-child(even) .device{order:-1}
+@media(max-width:820px){
+  .feature{grid-template-columns:1fr;gap:28px;padding:38px 0}
+  .feature:nth-child(even) .device{order:0}
+}
+.feature .label{
+  font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:500;
+  letter-spacing:0.3em;text-transform:uppercase;margin-bottom:18px;
+}
+.label-free{color:var(--blue)}
+.label-pro{color:var(--ink-3)}
+.feature h3{font-size:1.5rem;letter-spacing:0.06em;margin-bottom:16px}
+.feature p{color:var(--ink-2);font-size:0.95rem;max-width:420px}
+.device{display:flex;justify-content:center}
+.device .frame{
+  width:min(250px,70vw);aspect-ratio:9/19.5;
+  border-radius:36px;padding:10px;
+  background:#fff;border:1px solid rgba(200,230,255,0.9);
+  box-shadow:0 30px 60px -20px rgba(13,72,112,0.18);
+}
+.device .screen{
+  width:100%;height:100%;border-radius:28px;
+  background:linear-gradient(180deg,#D6ECFA 0%,#A9D6EF 50%,#7FBCE0 100%);
+  display:flex;align-items:center;justify-content:center;
+  color:#4A7BA5;font-size:0.72rem;letter-spacing:0.12em;
+  text-align:center;line-height:1.8;overflow:hidden;
+}
+.device .screen img{width:100%;height:100%;object-fit:cover}
+
+/* ─── plans compare ─── */
+.compare{max-width:720px}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.93rem}
+.compare-table th{
+  font-family:'Noto Serif SC',serif;font-weight:400;font-size:0.92rem;
+  letter-spacing:0.15em;color:var(--ink);
+  text-align:center;padding:0 0 18px;
+}
+body.lang-en .compare-table th{font-family:'DM Sans',sans-serif}
+.compare-table th:first-child{text-align:left}
+.compare-table td{
+  padding:16px 0;border-top:1px solid var(--line);color:var(--ink-2);
+}
+.compare-table td:nth-child(2),.compare-table td:nth-child(3){text-align:center;width:120px}
+.check{color:var(--blue);font-size:1rem}
+.dash{color:#C3D4DF}
+.compare-note{font-size:0.8rem;color:var(--ink-3);margin-top:20px}
+
+/* ─── pricing ─── */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.price-grid{grid-template-columns:1fr;max-width:380px}}
+.price-card{
+  background:rgba(255,255,255,0.92);border:1px solid rgba(200,230,255,0.7);border-radius:14px;
+  padding:40px 32px;transition:box-shadow .3s,transform .3s;
+}
+.price-card:hover{box-shadow:0 24px 50px -22px rgba(13,72,112,0.18);transform:translateY(-2px)}
+.price-card.featured{border:1.5px solid rgba(210,160,20,0.55);box-shadow:0 10px 30px rgba(210,160,20,0.12)}
+.price-card .head-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.price-card .plan-name{
+  font-family:'Noto Serif SC',serif;font-size:1rem;letter-spacing:0.2em;color:var(--ink);
+}
+body.lang-en .price-card .plan-name{font-family:'DM Sans',sans-serif}
+.price-card .save{
+  font-size:0.72rem;color:rgba(210,160,20,0.95);letter-spacing:0.08em;font-weight:500;
+}
+.price-card .price{
+  font-family:'DM Sans',sans-serif;font-size:2.6rem;font-weight:300;color:var(--deep);
+  line-height:1;
+}
+.price-card .price small{font-size:1rem;font-weight:400;color:var(--ink-3);margin-left:2px;letter-spacing:0}
+.price-card .per{font-size:0.82rem;color:var(--ink-3);margin-top:8px}
+.price-card .trial{
+  margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:0.84rem;color:var(--ink-2);
+}
+.price-note{font-size:0.8rem;color:var(--ink-3);margin-top:28px}
+
+/* ─── quote ─── */
+.quote{padding:96px 24px;text-align:center}
+.quote blockquote{
+  font-family:'Noto Serif SC',serif;font-weight:300;
+  font-size:clamp(1.3rem,3.2vw,1.9rem);letter-spacing:0.12em;line-height:2.2;
+  color:#FFFFFF;max-width:720px;margin:0 auto;
+}
+body.lang-en .quote blockquote{font-family:'DM Sans',serif}
+.quote cite{
+  display:block;margin-top:36px;font-style:normal;
+  font-size:0.8rem;letter-spacing:0.3em;color:rgba(230,244,255,0.85);
+}
+
+/* ─── faq ─── */
+.faq{max-width:720px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{
+  cursor:pointer;padding:24px 0;font-size:1rem;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;
+  font-family:'Noto Serif SC',serif;letter-spacing:0.04em;
+}
+body.lang-en .faq summary{font-family:'DM Sans',sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--ink-3);font-size:0.95rem;transition:transform .3s;font-family:sans-serif}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .body{padding:0 0 26px;font-size:0.92rem;color:var(--ink-2);max-width:600px}
+
+/* ─── final ─── */
+.final{padding:96px 24px 88px;text-align:center}
+.final h2{color:#fff;letter-spacing:0.22em}
+.final p{color:rgba(240,250,255,0.92);margin:22px auto 44px;max-width:420px;font-size:0.95rem}
+.final-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.final .btn-line{background:transparent;border-color:rgba(255,255,255,0.55);color:#fff}
+.final .btn-line:hover{border-color:#fff;color:#fff}
+
+/* ─── footer ─── */
+footer{background:#0a2860;border-top:1px solid rgba(255,255,255,0.12);padding:48px 24px 56px}
+.foot-inner{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.foot-brand{font-family:'DM Sans',sans-serif;font-weight:700;color:#fff;font-size:1rem;letter-spacing:0.06em}
+.foot-brand .zh-name{font-family:'Noto Serif SC',serif;font-weight:400;font-size:0.85rem;letter-spacing:0.35em;color:rgba(200,228,245,0.7);margin-left:10px}
+.foot-motto{margin-top:10px;font-size:0.72rem;letter-spacing:0.1em;color:rgba(160,200,225,0.5);font-family:'DM Sans',sans-serif}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap;font-size:0.82rem}
+.foot-links a{color:rgba(200,228,245,0.75);text-decoration:none;transition:color .25s}
+.foot-links a:hover{color:#fff}
+.foot-copy{width:100%;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.75rem;color:rgba(160,200,225,0.5)}
+
+/* ─── reveal on scroll ─── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* 色带上的元素适配 */
+.band-blue .compare-table td{border-top:1px solid rgba(26,122,181,0.18)}
+.band-mist .price-card{border-color:rgba(220,235,250,0.7);box-shadow:0 10px 30px rgba(26,122,181,0.08)}
+.band-mist .price-card.featured{border-color:var(--blue)}
+.band-mist .faq details{border-color:rgba(26,122,181,0.16)}
+
+/* Freed 里有什么：金色文字 */
+#features{
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 32%,rgba(255,250,235,0.9) 0%,rgba(255,255,255,0) 70%),
+    #FFFFFF;
+}
+#features .eyebrow{color:rgba(210,160,20,0.85)}
+#features h2{color:rgba(210,160,20,0.85)}
+#features .label-free{color:rgba(210,160,20,0.85)}
+#features .label-pro{color:rgba(210,160,20,0.85)}
+#features h3{color:rgba(210,160,20,0.85)}
+
+/* ══════════ 三色块配色：金 · 主蓝 · 最深墨蓝 ══════════ */
+:root{--gold:#D2A014;--blue-main:#2a7abf;--ink-deep:#0a2860}
+
+/* ── 背景色块分配 ── */
+.hero{background:linear-gradient(180deg,#3A8CCF 0%,#2a7abf 100%)}
+#why{background:#D2A014}
+#features{background:#FFFFFF}
+#plans{background:#0a2860}
+#pricing{background:#D2A014}
+#method{background:linear-gradient(170deg,#3A8CCF 0%,#2a7abf 100%)}
+.quote{background:#0a2860}
+#faq{background:#2a7abf}
+.final{background:#0a2860}
+footer{background:#0a2860}
+
+/* ── 深色块上的文字统一为白 ── */
+.hero h1,#why h2,#plans h2,#pricing h2,#method h2,#faq h2,.final h2{color:#fff}
+.hero .sub,#why .lede,#plans .lede,#pricing .lede,#faq .lede{color:rgba(255,255,255,0.92)}
+#why .eyebrow,#plans .eyebrow,#pricing .eyebrow,#faq .eyebrow,#method .eyebrow{color:rgba(255,255,255,0.8)}
+#why .why-item h3{color:#fff}
+#why .why-item p,#why .why-item .pain{color:rgba(255,255,255,0.9)}
+#why .why-item .pain{border-bottom-color:rgba(255,255,255,0.3)}
+.hero .trial-line{color:rgba(255,255,255,0.85)}
+.hero .trial-line b{color:#FFE9A8}
+.hero .platforms a{color:rgba(255,255,255,0.9);border-bottom-color:rgba(255,255,255,0.4)}
+.hero .platforms a:hover{color:#fff;border-color:#fff}
+#method p{color:#fff!important}
+.quote blockquote{color:#fff}
+.quote cite{color:rgba(200,220,245,0.75)}
+.final p{color:rgba(220,235,255,0.9)}
+
+/* ── 金色块上的深字（金底配墨蓝更清晰）── */
+#why h2,#why .why-item h3{color:#0a2860}
+#why .lede,#why .why-item p{color:rgba(10,40,96,0.85)}
+#why .eyebrow{color:rgba(10,40,96,0.7)}
+#why .why-item .pain{color:rgba(10,40,96,0.65);border-bottom-color:rgba(10,40,96,0.25)}
+#pricing h2{color:#0a2860}
+#pricing .lede{color:rgba(10,40,96,0.85)}
+#pricing .eyebrow{color:rgba(10,40,96,0.7)}
+#pricing .price-note{color:rgba(10,40,96,0.7)}
+
+/* ── 白色块（Freed 里有什么）保持墨蓝字 + 金标题 ── */
+#features .eyebrow,#features h2,#features h3,#features .label-free,#features .label-pro{color:#D2A014}
+#features p{color:#3A6288}
+#features .feature + .feature{border-top:1px solid rgba(10,40,96,0.12)}
+
+/* ── 墨蓝块上的对比表 ── */
+#plans .compare-table th{color:#fff}
+#plans .compare-table td{color:rgba(255,255,255,0.9);border-top:1px solid rgba(255,255,255,0.18)}
+#plans .check{color:#FFD75E}
+#plans .dash{color:rgba(255,255,255,0.35)}
+#plans .compare-note{color:rgba(200,220,245,0.7)}
+
+/* ── 主蓝块上的 FAQ ── */
+#faq details{border-color:rgba(255,255,255,0.28)}
+#faq summary{color:#fff}
+#faq summary::after{color:rgba(255,255,255,0.7)}
+#faq .body{color:rgba(255,255,255,0.9)}
+
+/* ── 金色块上的定价卡（白卡）── */
+#pricing .price-card{background:#fff;border:1px solid rgba(10,40,96,0.12);box-shadow:0 14px 34px rgba(120,90,10,0.18)}
+#pricing .price-card.featured{border:1.5px solid #0a2860;box-shadow:0 16px 40px rgba(10,40,96,0.22)}
+#pricing .price-card .plan-name{color:#0a2860}
+#pricing .price-card .price{color:#0a2860}
+#pricing .price-card .save{color:#B8850C}
+#pricing .price-card .per,#pricing .price-card .trial{color:#3A6288}
+
+/* ── 按钮：订阅蓝绿 + 按钮蓝 ── */
+.btn-solid{
+  background:linear-gradient(135deg,#4a9fd4 0%,#3ab8a0 100%)!important;
+  color:#fff;text-shadow:0 1px 2px rgba(10,40,96,0.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.5),
+             inset 0 -2.5px 0 rgba(10,40,96,0.25),
+             0 6px 16px rgba(10,40,96,0.3),
+             0 2px 4px rgba(10,40,96,0.2);
+}
+.btn-line,.nav-cta{
+  background:linear-gradient(135deg,#4a9fd4 0%,#2a7abf 100%)!important;
+  color:#fff!important;border:none!important;
+  text-shadow:0 1px 2px rgba(10,40,96,0.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.45),
+             inset 0 -2.5px 0 rgba(10,40,96,0.28),
+             0 5px 14px rgba(10,40,96,0.28)!important;
+  backdrop-filter:none;
+}
+.btn-line:hover,.nav-cta:hover{transform:translateY(-2px);opacity:0.95}
+.btn-line:active{transform:translateY(1px)}
+.btn-white{
+  background:linear-gradient(135deg,#4a9fd4 0%,#3ab8a0 100%)!important;color:#fff!important;
+  text-shadow:0 1px 2px rgba(10,40,96,0.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.5),inset 0 -2.5px 0 rgba(10,40,96,0.25),0 6px 18px rgba(0,0,0,0.3);
+}
+.final .btn-line{border:none!important}
+
+/* ── 导航 ── */
+nav.scrolled{background:rgba(255,255,255,0.95);border-bottom:1px solid rgba(10,40,96,0.1)}
+nav:not(.scrolled) .logo,nav:not(.scrolled) .logo .zh-name{color:#fff}
+nav:not(.scrolled) .nav-links a{color:rgba(255,255,255,0.9)}
+nav:not(.scrolled) .nav-links a:hover{color:#fff}
+nav:not(.scrolled) .lang-btn{color:rgba(255,255,255,0.85)}
+.logo{color:#0a2860}
+.logo .zh-name{color:#3A6288}
+
+/* ── 页脚 ── */
+.foot-links a{color:rgba(210,228,250,0.8)}
+.foot-brand{color:#fff}
+.foot-brand .zh-name{color:rgba(200,220,245,0.7)}
+.foot-motto,.foot-copy{color:rgba(160,190,225,0.5)}
+
+/* ══════════ 气泡背景 + 半透明色块 ══════════ */
+#seabg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+nav,header,section,footer,.quote,.final{position:relative;z-index:1}
+
+/* 色块半透明化，往下滑露出后面的气泡 */
+.hero{background:linear-gradient(180deg,rgba(58,140,207,0.72) 0%,rgba(42,122,191,0.80) 100%)}
+#why{background:rgba(210,160,20,0.88)}
+#features{background:rgba(255,255,255,0.93)}
+#plans{background:rgba(10,40,96,0.86)}
+#pricing{background:rgba(210,160,20,0.88)}
+#method{background:linear-gradient(170deg,rgba(58,140,207,0.72) 0%,rgba(42,122,191,0.80) 100%)}
+.quote{background:rgba(10,40,96,0.80)}
+#faq{background:rgba(42,122,191,0.82)}
+.final{background:rgba(10,40,96,0.86)}
+footer{background:rgba(10,40,96,0.92)}
+
+/* 板块之间留出透明缝隙，露出气泡背景 */
+.gap{height:110px;background:transparent;position:relative;z-index:1}
+@media(max-width:820px){.gap{height:80px}}
+
+nav.scrolled{background:rgba(255,255,255,0.92)}
+
+/* ── Freed 里有什么：文字改深墨蓝 ── */
+#features .eyebrow{color:#3A6288!important}
+#features h2,#features h3{color:#0a2860!important}
+#features .label-free,#features .label-pro{color:#3A6288!important}
+#features p{color:#3A6288!important}
+
+/* ── 真实手机外框 ── */
+.device .frame{
+  position:relative;
+  width:min(268px,74vw);aspect-ratio:9/19.5;
+  padding:11px 9px;border-radius:44px;
+  background:linear-gradient(160deg,#3d4a57 0%,#1c242c 45%,#2f3a45 100%);
+  border:none;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,255,255,0.22),
+    inset 0 0 0 3.5px rgba(0,0,0,0.55),
+    0 30px 60px -18px rgba(10,40,96,0.45),
+    0 8px 20px rgba(10,40,96,0.25);
+}
+/* 刘海 */
+.device .frame::before{
+  content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);
+  width:38%;height:20px;background:#12181e;
+  border-radius:0 0 14px 14px;z-index:3;
+}
+/* 侧边按键 */
+.device .frame::after{
+  content:"";position:absolute;right:-2px;top:26%;
+  width:2.5px;height:64px;border-radius:2px;
+  background:linear-gradient(180deg,#4a5763,#2a333c);
+}
+.device .screen{
+  width:100%;height:100%;border-radius:35px;overflow:hidden;
+  background:#c2ecf8;position:relative;
+}
+.device .screen img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 修复：flex 拉伸导致手机框变形 */
+.device{display:flex;justify-content:center;align-items:center}
+#features .device .frame{
+  align-self:center;flex:0 0 auto;
+  width:min(268px,74vw);aspect-ratio:9/19.5;height:auto;
+  padding:11px 9px;border-radius:44px;
+  background:linear-gradient(160deg,#3d4a57 0%,#1c242c 45%,#2f3a45 100%);
+  border:none;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,255,255,0.22),
+    inset 0 0 0 3.5px rgba(0,0,0,0.55),
+    0 30px 60px -18px rgba(10,40,96,0.45),
+    0 8px 20px rgba(10,40,96,0.25);
+}
+#features .device .screen{
+  width:100%;height:100%;border-radius:35px;overflow:hidden;
+  background:#c2ecf8;display:block;
+}
+#features .device .screen img{width:100%;height:100%;object-fit:cover;display:block;border-radius:35px}
+
+/* 金色块上的文字改为白色 */
+#why h2,#why .why-item h3{color:#fff!important}
+#why .lede,#why .why-item p{color:rgba(255,255,255,0.94)!important}
+#why .eyebrow{color:rgba(255,255,255,0.85)!important}
+#why .why-item .pain{color:rgba(255,255,255,0.8)!important;border-bottom-color:rgba(255,255,255,0.35)!important}
+#pricing h2{color:#fff!important}
+#pricing .lede{color:rgba(255,255,255,0.94)!important}
+#pricing .eyebrow{color:rgba(255,255,255,0.85)!important}
+#pricing .price-note{color:rgba(255,255,255,0.85)!important}
+
+/* ══ ITC Bauhaus ══ */
+
+
+
+/* 英文一律使用 Bauhaus */
+/* logo 保留 Bauhaus，其他英文模式全部用 DM Sans */
+.logo,.foot-brand{font-family:'Bauhaus',sans-serif!important;font-weight:700;letter-spacing:0.04em}
+.eyebrow{font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.3em}
+.price-card .price{font-family:'DM Sans',sans-serif;font-weight:400}
+.foot-motto{font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0.08em}
+.feature .label{font-family:'DM Sans',sans-serif;font-weight:400}
+body.lang-en,
+body.lang-en h1,body.lang-en h2,body.lang-en h3,
+body.lang-en .btn,body.lang-en .nav-cta,body.lang-en .nav-links a,
+body.lang-en .price-card .plan-name,body.lang-en .compare-table th,
+body.lang-en .faq summary,body.lang-en .quote blockquote{
+  font-family:'DM Sans',sans-serif;
+}
+body.lang-en h1,body.lang-en h2,body.lang-en .quote blockquote{font-weight:600}
+
+body.lang-en .logo .zh-name,body.lang-en .foot-brand .zh-name{
+  font-family:'Bauhaus',sans-serif!important;letter-spacing:0.04em;
+  font-weight:700!important;margin-left:8px;
+}
+body.lang-en .logo .zh-name{font-size:1.05rem;color:inherit!important}
+body.lang-en .foot-brand .zh-name{font-size:1rem;color:#fff!important}
+
+/* 上架图平铺 */
+.device .shot{
+  width:min(300px,80vw);height:auto;border-radius:20px;display:block;
+  box-shadow:0 26px 55px -18px rgba(10,40,96,0.35);
+}
+#features .device .frame{display:none}
+
+/* 横向画廊 */
+#gallery{background:#fff}
+.gal-scroll{
+  display:flex;gap:18px;overflow-x:auto;padding:6px 6vw 26px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+}
+.gal-scroll::-webkit-scrollbar{height:6px}
+.gal-scroll::-webkit-scrollbar-thumb{background:rgba(42,122,191,0.3);border-radius:99px}
+.gal-item{
+  flex:0 0 auto;width:min(230px,62vw);height:auto;border-radius:16px;
+  scroll-snap-align:center;
+  box-shadow:0 18px 40px -16px rgba(10,40,96,0.3);
+  transition:transform .3s;
+}
+.gal-item:hover{transform:translateY(-4px)}
+#gallery .eyebrow{color:#3A6288}
+#gallery h2{color:#0a2860}
+#gallery .lede{color:#3A6288}
+
+/* 定价卡：统一无边框，年度用阴影+微微上浮突出 */
+#pricing .price-card{
+  border:none!important;
+  box-shadow:0 12px 30px rgba(120,90,10,0.16);
+}
+#pricing .price-card.featured{
+  border:none!important;
+  transform:translateY(-8px);
+  box-shadow:0 22px 48px rgba(90,65,5,0.28);
+}
+#pricing .price-card.featured:hover{transform:translateY(-10px)}
+
+/* 定价卡按钮 */
+.plan-btn{
+  display:block;margin-top:22px;text-align:center;text-decoration:none;
+  border-radius:12px;padding:13px 18px;font-size:0.92rem;letter-spacing:0.04em;
+  background:linear-gradient(135deg,#4a9fd4 0%,#3ab8a0 100%);color:#fff;
+  text-shadow:0 1px 2px rgba(10,40,96,0.3);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.5),
+             inset 0 -2.5px 0 rgba(10,40,96,0.25),
+             0 5px 14px rgba(10,40,96,0.22);
+  transition:all .2s;
+}
+.plan-btn:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.5),inset 0 -2.5px 0 rgba(10,40,96,0.25),0 8px 20px rgba(10,40,96,0.3)}
+.plan-btn:active{transform:translateY(1px)}
+#pricing .price-card .trial{margin-top:22px;padding-top:18px}
+
+.hero-pre{
+  font-size:0.9rem;letter-spacing:0.16em;color:rgba(255,255,255,0.85);
+  margin-bottom:26px;
+}
+
+/* 三张定价卡完全对齐、等高 */
+.price-grid{align-items:stretch}
+#pricing .price-card{
+  display:flex;flex-direction:column;
+  transform:none!important;
+  box-shadow:0 12px 30px rgba(120,90,10,0.16);
+}
+#pricing .price-card.featured{
+  transform:none!important;
+  box-shadow:0 18px 40px rgba(90,65,5,0.24);
+}
+#pricing .price-card:hover,#pricing .price-card.featured:hover{transform:translateY(-3px)!important}
+#pricing .price-card .head-row{min-height:32px}
+#pricing .price-card .trial{margin-top:auto}
+
+.hero-lead{
+  margin-top:20px;font-size:0.95rem;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.9);
+}
+
+#to-top{
+  position:fixed;right:22px;bottom:26px;z-index:120;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#4a9fd4 0%,#2a7abf 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.45),
+             inset 0 -2px 0 rgba(10,40,96,0.28),
+             0 6px 18px rgba(10,40,96,0.3);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .3s,visibility .3s,transform .3s;
+}
+#to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+#to-top:hover{transform:translateY(-2px)}
+#to-top:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+
+<canvas id="seabg"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.40 100.00" style="display:inline-block;height:1.05rem;width:auto;vertical-align:baseline"><path d="M30.8 30.0H45.5V49.599999999999994H31.900000000000002Q26.400000000000002 49.599999999999994 26.400000000000002 58.099999999999994H45.5V76.1H26.400000000000002V100.0H4.6000000000000005V57.099999999999994Q4.6000000000000005 39.599999999999994 13.600000000000001 33.8Q19.400000000000002 30.0 30.8 30.0Z M89.9 48.8V66.0H88.30000000000001Q79.0 66.0 75.3 69.35Q71.6 72.7 71.6 80.9V100.0H51.7V50.0H70.7V55.9H70.9Q73.7 51.699999999999996 76.75 50.25Q79.80000000000001 48.8 87.6 48.8Z M146.5 68.2 121.60000000000001 81.9 115.9 71.8 125.9 66.3Q123.7 64.19999999999999 120.5 64.19999999999999Q117.10000000000001 64.19999999999999 114.7 67.3Q112.4 70.3 112.4 73.4Q112.4 78.4 115.0 81.5Q117.60000000000001 84.6 122.4 84.6Q126.30000000000001 84.6 129.20000000000002 82.94999999999999Q132.10000000000002 81.3 135.2 77.9L146.5 89.3Q141.60000000000002 94.7 134.8 97.95Q128.0 101.2 120.5 101.2Q109.0 101.2 101.6 93.6Q94.2 86.0 94.2 74.3Q94.2 64.0 101.75 56.4Q109.30000000000001 48.8 119.60000000000001 48.8Q129.60000000000002 48.8 136.60000000000002 53.8Q143.60000000000002 58.8 146.5 68.2Z M205.8 68.2 180.9 81.9 175.2 71.8 185.2 66.3Q183.0 64.19999999999999 179.8 64.19999999999999Q176.4 64.19999999999999 174.0 67.3Q171.7 70.3 171.7 73.4Q171.7 78.4 174.3 81.5Q176.9 84.6 181.7 84.6Q185.6 84.6 188.5 82.94999999999999Q191.4 81.3 194.5 77.9L205.8 89.3Q200.9 94.7 194.10000000000002 97.95Q187.3 101.2 179.8 101.2Q168.3 101.2 160.9 93.6Q153.5 86.0 153.5 74.3Q153.5 64.0 161.05 56.4Q168.6 48.8 178.9 48.8Q188.9 48.8 195.9 53.8Q202.9 58.8 205.8 68.2Z M246.60000000000002 30.0H266.6V70.0Q266.6 84.3 259.3 92.75Q252.0 101.2 239.10000000000002 101.2Q228.0 101.2 220.60000000000002 93.55000000000001Q213.20000000000002 85.9 213.20000000000002 74.4Q213.20000000000002 63.3 220.05 56.05Q226.9 48.8 237.70000000000002 48.8Q241.3 48.8 244.4 49.199999999999996V68.9Q241.70000000000002 67.8 239.5 67.8Q236.60000000000002 67.8 234.40000000000003 69.85Q232.20000000000002 71.9 232.20000000000002 75.0Q232.20000000000002 78.2 234.20000000000002 80.2Q236.20000000000002 82.2 239.20000000000002 82.2Q242.60000000000002 82.2 244.60000000000002 79.95Q246.60000000000002 77.7 246.60000000000002 73.7Z" fill="currentColor"/></svg><span class="zh-name"><span class="zh">释放</span><span class="en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.80 100.00" style="display:inline-block;height:1.05rem;width:auto;vertical-align:baseline"><path d="M56.5 50.199999999999996Q56.5 54.3 54.75 58.2Q53.0 62.1 49.800000000000004 64.69999999999999Q57.5 67.6 57.5 78.6V100.0H35.7V82.1Q35.7 78.5 34.45 77.05Q33.2 75.6 29.5 75.6V58.8Q36.5 58.8 36.5 53.8Q36.5 48.599999999999994 31.5 48.599999999999994Q28.6 48.599999999999994 27.55 50.0Q26.5 51.4 26.5 54.8V100.0H4.7V55.3Q4.7 42.699999999999996 11.6 35.75Q18.5 28.799999999999997 31.3 28.799999999999997Q41.7 28.799999999999997 49.1 35.099999999999994Q56.5 41.4 56.5 50.199999999999996Z M116.9 68.2 92.0 81.9 86.30000000000001 71.8 96.30000000000001 66.3Q94.1 64.19999999999999 90.9 64.19999999999999Q87.5 64.19999999999999 85.1 67.3Q82.80000000000001 70.3 82.80000000000001 73.4Q82.80000000000001 78.4 85.4 81.5Q88.0 84.6 92.80000000000001 84.6Q96.7 84.6 99.6 82.94999999999999Q102.5 81.3 105.6 77.9L116.9 89.3Q112.0 94.7 105.2 97.95Q98.4 101.2 90.9 101.2Q79.4 101.2 72.0 93.6Q64.6 86.0 64.6 74.3Q64.6 64.0 72.15 56.4Q79.7 48.8 90.0 48.8Q100.0 48.8 107.0 53.8Q114.0 58.8 116.9 68.2Z M124.30000000000001 30.0H144.3V100.0H124.30000000000001Z M204.00000000000003 68.2 179.10000000000002 81.9 173.40000000000003 71.8 183.40000000000003 66.3Q181.20000000000002 64.19999999999999 178.00000000000003 64.19999999999999Q174.60000000000002 64.19999999999999 172.20000000000002 67.3Q169.90000000000003 70.3 169.90000000000003 73.4Q169.90000000000003 78.4 172.50000000000003 81.5Q175.10000000000002 84.6 179.90000000000003 84.6Q183.8 84.6 186.70000000000002 82.94999999999999Q189.60000000000002 81.3 192.70000000000002 77.9L204.00000000000003 89.3Q199.10000000000002 94.7 192.3 97.95Q185.50000000000003 101.2 178.00000000000003 101.2Q166.50000000000003 101.2 159.10000000000002 93.6Q151.70000000000002 86.0 151.70000000000002 74.3Q151.70000000000002 64.0 159.25 56.4Q166.8 48.8 177.10000000000002 48.8Q187.10000000000002 48.8 194.10000000000002 53.8Q201.10000000000002 58.8 204.00000000000003 68.2Z M265.40000000000003 80.0V100.0H245.20000000000005V74.8Q245.20000000000005 71.8 243.05000000000004 69.8Q240.90000000000003 67.8 237.80000000000004 67.8Q234.80000000000004 67.8 232.80000000000004 69.75Q230.80000000000004 71.7 230.80000000000004 75.0Q230.80000000000004 78.2 232.75000000000006 80.2Q234.70000000000005 82.2 237.30000000000004 82.2Q239.40000000000003 82.2 242.50000000000003 81.1V100.7Q238.40000000000003 101.2 235.60000000000002 101.2Q225.30000000000004 101.2 217.95000000000005 93.9Q210.60000000000002 86.6 210.60000000000002 76.5Q210.60000000000002 64.5 218.10000000000002 56.65Q225.60000000000002 48.8 236.60000000000002 48.8Q249.70000000000005 48.8 257.55000000000007 57.24999999999999Q265.40000000000003 65.69999999999999 265.40000000000003 80.0Z M287.40000000000003 50.0H308.20000000000005V66.0H296.5Q295.90000000000003 66.0 295.35 66.4Q294.8 66.8 294.8 67.4Q294.8 68.7 299.1 70.9Q304.1 73.5 307.0 77.0Q309.90000000000003 80.5 309.90000000000003 86.1Q309.90000000000003 92.8 305.30000000000007 96.4Q300.70000000000005 100.0 292.70000000000005 100.0H271.6V83.2H283.90000000000003Q287.5 83.2 287.5 81.3Q287.5 79.8 282.5 77.5Q277.3 75.1 274.55 71.8Q271.8 68.5 271.8 63.3Q271.8 57.5 276.5 53.699999999999996Q281.20000000000005 50.0 287.40000000000003 50.0Z M326.9 46.0Q322.1 46.0 318.6 42.5Q315.1 39.0 315.1 34.2Q315.1 29.5 318.6 25.949999999999996Q322.1 22.39999999999999 326.9 22.39999999999999Q331.7 22.39999999999999 335.2 25.89999999999999Q338.7 29.39999999999999 338.7 34.199999999999996Q338.7 39.0 335.15 42.5Q331.6 46.0 326.9 46.0ZM316.9 50.0H336.9V100.0H316.9Z M391.20000000000005 69.7V100.0H371.2V72.7Q371.2 67.19999999999999 367.6 67.19999999999999Q364.0 67.19999999999999 364.0 72.7V100.0H344.0V69.7Q344.0 60.599999999999994 350.35 54.699999999999996Q356.7 48.8 367.6 48.8Q378.7 48.8 384.95000000000005 54.75Q391.20000000000005 60.699999999999996 391.20000000000005 69.7Z M450.6 72.4V97.9Q450.6 108.6 443.45000000000005 115.0Q436.3 121.4 422.9 121.4Q413.7 121.4 402.8 118.8V101.9Q414.7 104.6 419.2 104.6Q424.2 104.6 427.29999999999995 102.65Q430.4 100.7 430.4 97.7V74.4Q430.4 71.8 428.54999999999995 70.0Q426.7 68.2 423.9 68.2Q421.3 68.2 419.4 69.85Q417.5 71.5 417.5 74.6Q417.5 77.7 419.4 79.35Q421.3 81.0 423.9 81.0Q426.0 81.0 427.7 80.3V98.6Q424.0 100.0 420.5 100.0Q410.9 100.0 404.29999999999995 92.55Q397.7 85.1 397.7 74.8Q397.7 64.0 405.4 56.4Q413.1 48.8 424.2 48.8Q434.4 48.8 442.5 56.05Q450.6 63.3 450.6 72.4Z" fill="currentColor"/></svg></span></span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#method"><span class="zh">释放法</span><span class="en">The Method</span></a>
+        <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
+        <a href="#pricing"><span class="zh">定价</span><span class="en">Pricing</span></a>
+        <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+      </div>
+      <button class="lang-btn" id="langToggle">EN</button>
+      <a class="nav-cta" href="#pricing"><span class="zh">免费试用</span><span class="en">Free trial</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>
+    <span class="zh">你有多久<br>没和自己的内心对话了？</span>
+    <span class="en">How long has it been<br>since you talked with yourself?</span>
+  </h1>
+  <p class="hero-lead">
+    <span class="zh">Freed 释放 · 沉浸式圣多纳释放法辅助工具</span>
+    <span class="en">Freed · an immersive companion for the Sedona Method</span>
+  </p>
+  <p class="sub">
+    <span class="zh">我们用画面、音乐与互动小游戏，带你绕过头脑直达感受，在放松中自然进入释放状态。</span>
+    <span class="en">Visuals, music, and gentle interaction guide you past the thinking mind, straight to the feeling — releasing happens naturally, in a state of ease.</span>
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="#download" id="dl-ios">
+      <span class="zh">开始释放</span><span class="en">Start releasing</span>
+    </a>
+    <a class="btn btn-line" href="#why">
+      <span class="zh">它如何帮到我</span><span class="en">How it helps</span>
+    </a>
+  </div>
+  <p class="trial-line">
+    <span class="zh">新用户享 <b>7 天免费试用</b> · 基于圣多纳释放法</span>
+    <span class="en"><b>7-day free trial</b> · based on the Sedona Method</span>
+  </p>
+  <div class="platforms">
+    <a href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-p"><span class="zh">iOS 下载</span><span class="en">iOS</span></a>
+    <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-p"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
+    <a href="web.html"><span class="zh">线上版</span><span class="en">Web version</span></a>
+  </div>
+</header>
+
+
+
+<section id="why" class="band-mist">
+  <div class="wrap">
+    <div class="eyebrow reveal">Why Freed</div>
+    <h2 class="reveal"><span class="zh">这些时刻，Freed 帮得上</span><span class="en">The moments Freed is built for</span></h2>
+    <p class="lede reveal">
+      <span class="zh">情绪管理最难的不是方法，是做不到。Freed 针对的就是这三个最常见的卡点。</span>
+      <span class="en">The hard part of working with emotions isn't the method — it's actually doing it. Freed is built for the three most common sticking points.</span>
+    </p>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <p class="pain"><span class="zh">「总是拖延，逃避释放」</span><span class="en">"I keep putting it off"</span></p>
+        <h3><span class="zh">碎片时间，随时释放</span><span class="en">Release in spare moments</span></h3>
+        <p><span class="zh">通勤、排队、睡前——几分钟就能完成一次高效释放，门槛低到没有理由逃避。</span><span class="en">On the commute, in a queue, before sleep — an effective release takes minutes. The bar is too low to avoid.</span></p>
+      </div>
+      <div class="why-item reveal">
+        <p class="pain"><span class="zh">「容易走神，没法专注」</span><span class="en">"My mind keeps wandering"</span></p>
+        <h3><span class="zh">沉浸式深度释放</span><span class="en">Immersive deep releasing</span></h3>
+        <p><span class="zh">流动的海洋与一步步的引导把你稳稳带在当下，释放得更深、更久，不走神。</span><span class="en">The flowing ocean and step-by-step guidance hold you in the present — deeper, longer, without drifting.</span></p>
+      </div>
+      <div class="why-item reveal">
+        <p class="pain"><span class="zh">「卡在头脑里，找不到感觉」</span><span class="en">"I can't find the feeling"</span></p>
+        <h3><span class="zh">绕过头脑，直达感受</span><span class="en">Bypass the mind</span></h3>
+        <p><span class="zh">释放不靠分析。Freed 的引导帮你放下头脑的干扰，直接触碰当下的感受，让它自然离开。</span><span class="en">Releasing isn't analysis. Freed sets thinking aside so you can touch the feeling directly and let it leave.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gap"></div>
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow reveal">Inside Freed</div>
+    <h2 class="reveal"><span class="zh">Freed 里有什么</span><span class="en">What's inside Freed</span></h2>
+    <p class="lede reveal">
+      <span class="zh">从升起一份感受，到放下它，再到看见自己的变化——Freed 陪你走完整个过程。</span>
+      <span class="en">From noticing a feeling, to releasing it, to seeing your own change — Freed walks the whole path with you.</span>
+    </p>
+
+    <div class="feature reveal">
+      <div>
+        <div class="label label-free"><span class="zh">情绪释放 · 欲望释放 免费</span><span class="en">Emotions &amp; desires — free</span></div>
+        <h3><span class="zh">八种释放工具</span><span class="en">Eight release tools</span></h3>
+        <p><span class="zh">情绪释放与欲望释放免费使用。会员解锁识别即释放、好处坏处释放、财富释放、人际关系释放、身体健康释放等全部工具——覆盖生活的每个角落。</span><span class="en">Emotion and desire releasing are free. Premium unlocks all eight guided tools — abundance, relationships, body, and more.</span></p>
+      </div>
+      <div class="device"><img class="shot" src="home-shot-1.webp" width="520" height="1125" loading="lazy" decoding="async" alt="八种释放工具"></div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <div class="label label-pro"><span class="zh">会员</span><span class="en">Premium</span></div>
+        <h3><span class="zh">释放助手</span><span class="en">Release assistant</span></h3>
+        <p><span class="zh">卡点释放、限制性信念释放、自我允许释放——当你不知道从哪里开始，释放助手会一步一步引导你放下当下这份感受。</span><span class="en">Stuck points, limiting beliefs, self-permission — when you don't know where to begin, the assistant guides you step by step.</span></p>
+      </div>
+      <div class="device"><img class="shot" src="home-shot-2.webp" width="520" height="1125" loading="lazy" decoding="async" alt="释放助手"></div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <div class="label label-pro"><span class="zh">会员</span><span class="en">Premium</span></div>
+        <h3><span class="zh">收获本与情绪趋势</span><span class="en">Gains journal &amp; trends</span></h3>
+        <p><span class="zh">记录每一次释放带来的收获，追踪情绪能量从万念俱灰到平和的变化轨迹。日积月累，你会看见自己一点点向上走。</span><span class="en">Journal what each release brings, and watch your emotional energy climb — from despair toward peace — over time.</span></p>
+      </div>
+      <div class="device"><img class="shot" src="home-shot-3.webp" width="520" height="1125" loading="lazy" decoding="async" alt="收获本与情绪趋势"></div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <div class="label label-free"><span class="zh">免费 3 个 · 会员无限</span><span class="en">3 free · unlimited with premium</span></div>
+        <h3><span class="zh">目标表</span><span class="en">Goals</span></h3>
+        <p><span class="zh">写下你真正想要的，围绕目标持续释放阻碍它的感受。释放法的精神是：不做作为者，一切经由释放而来。</span><span class="en">Write down what you truly want, and keep releasing whatever stands in its way. Be not the doer — get everything by releasing.</span></p>
+      </div>
+      <div class="device"><img class="shot" src="home-shot-4.webp" width="520" height="1125" loading="lazy" decoding="async" alt="目标表"></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="gap"></div>
+<section id="gallery">
+  <div class="wrap">
+    <div class="eyebrow reveal">Screens</div>
+    <h2 class="reveal"><span class="zh">每一个释放场景</span><span class="en">Every releasing moment</span></h2>
+    <p class="lede reveal"><span class="zh">情绪、欲望、财富、关系、身体——八种工具，各自有专属的引导与氛围。</span><span class="en">Emotions, desires, abundance, relationships, body — each tool has its own guidance and atmosphere.</span></p>
+  </div>
+  <div class="gal-scroll"><img class="gal-item" src="home-gallery-1.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-2.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-3.webp" width="360" height="780" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-4.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-5.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-6.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-7.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-8.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-9.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-10.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-11.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"></div>
+</section>
+<div class="gap"></div>
+<section id="plans" class="band-blue">
+  <div class="wrap">
+    <div class="eyebrow reveal">Free &amp; Premium</div>
+    <h2 class="reveal"><span class="zh">免费开始，随时升级</span><span class="en">Start free, upgrade anytime</span></h2>
+    <p class="lede reveal">
+      <span class="zh">Freed 的核心释放练习免费使用，会员解锁完整的工具与成长记录。</span>
+      <span class="en">Freed's core releasing practice is free. Premium unlocks the full toolset and growth journaling.</span>
+    </p>
+    <div class="compare reveal">
+      <table class="compare-table">
+        <tr>
+          <th></th>
+          <th><span class="zh">免费</span><span class="en">Free</span></th>
+          <th><span class="zh">会员</span><span class="en">Premium</span></th>
+        </tr>
+        <tr>
+          <td><span class="zh">情绪释放 · 欲望释放</span><span class="en">Emotion &amp; desire releasing</span></td>
+          <td><span class="check">●</span></td><td><span class="check">●</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">每日莱斯特语录提醒</span><span class="en">Daily Lester quote reminders</span></td>
+          <td><span class="check">●</span></td><td><span class="check">●</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">目标表</span><span class="en">Goals</span></td>
+          <td><span class="zh" style="font-size:0.85rem">3 个</span><span class="en" style="font-size:0.85rem">3</span></td>
+          <td><span class="zh" style="font-size:0.85rem">无限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">全部八种释放工具</span><span class="en">All eight release tools</span></td>
+          <td><span class="dash">—</span></td><td><span class="check">●</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">释放助手</span><span class="en">Release assistant</span></td>
+          <td><span class="dash">—</span></td><td><span class="check">●</span></td>
+        </tr>
+        <tr>
+          <td><span class="zh">收获本与情绪趋势</span><span class="en">Gains journal &amp; trends</span></td>
+          <td><span class="dash">—</span></td><td><span class="check">●</span></td>
+        </tr>
+      </table>
+      <p class="compare-note">
+        <span class="zh">具体功能划分以 App 内实际显示为准。</span>
+        <span class="en">Feature availability as shown in the app.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="gap"></div>
+<section id="pricing" class="band-mist">
+  <div class="wrap">
+    <div class="eyebrow reveal">Pricing</div>
+    <h2 class="reveal"><span class="zh">会员定价</span><span class="en">Premium plans</span></h2>
+    <p class="lede reveal">
+      <span class="zh">所有方案均含 7 天免费试用，试用期内取消不收取任何费用。</span>
+      <span class="en">Every plan includes a 7-day free trial. Cancel during the trial and pay nothing.</span>
+    </p>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="head-row">
+          <span class="plan-name"><span class="zh">月度</span><span class="en">Monthly</span></span>
+        </div>
+        <div class="price" id="price-monthly"><small>¥</small>8</div>
+        <div class="per"><span class="zh">每月</span><span class="en">per month</span></div>
+        <div class="trial"><span class="zh">7 天免费试用</span><span class="en">7-day free trial</span></div>
+        <a class="plan-btn" href="web.html?paywall=1&plan=monthly"><span class="zh">开始 7 天免费试用</span><span class="en">Start 7-day free trial</span></a>
+      </div>
+      <div class="price-card reveal">
+        <div class="head-row">
+          <span class="plan-name"><span class="zh">季度</span><span class="en">Quarterly</span></span>
+          <span class="save"><span class="zh">省 25%</span><span class="en">Save 25%</span></span>
+        </div>
+        <div class="price" id="price-quarterly"><small>¥</small>18</div>
+        <div class="per"><span class="zh">每三个月</span><span class="en">per 3 months</span></div>
+        <div class="trial"><span class="zh">7 天免费试用</span><span class="en">7-day free trial</span></div>
+        <a class="plan-btn" href="web.html?paywall=1&plan=quarterly"><span class="zh">开始 7 天免费试用</span><span class="en">Start 7-day free trial</span></a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="head-row">
+          <span class="plan-name"><span class="zh">年度</span><span class="en">Annual</span></span>
+          <span class="save"><span class="zh">最划算 · 省 29%</span><span class="en">Best value · 29%</span></span>
+        </div>
+        <div class="price" id="price-yearly"><small>¥</small>68</div>
+        <div class="per"><span class="zh">每年</span><span class="en">per year</span></div>
+        <div class="trial"><span class="zh">7 天免费试用</span><span class="en">7-day free trial</span></div>
+        <a class="plan-btn" href="web.html?paywall=1&plan=yearly"><span class="zh">开始 7 天免费试用</span><span class="en">Start 7-day free trial</span></a>
+      </div>
+    </div>
+    <p class="price-note reveal">
+      <span class="zh">价格因地区略有差异，以 App Store 显示为准。订阅可随时取消。</span>
+      <span class="en">Prices vary slightly by region — see the App Store for your local price. Cancel anytime.</span>
+    </p>
+  </div>
+</section>
+
+
+<section id="method" class="band-mid">
+  <div class="wrap" style="max-width:760px;text-align:center">
+    <div class="eyebrow reveal">The Sedona Method</div>
+    <h2 class="reveal"><span class="zh">背后的方法</span><span class="en">The method behind it</span></h2>
+    <p class="reveal" style="font-size:0.98rem;margin-top:8px">
+      <span class="zh">Freed 基于圣多纳释放法——由莱斯特·雷文森创立、传承六十余年的释放练习。它释放的不只是当下的情绪，更是情绪底下长期积压的欲望、限制性信念与内在阻力。不分析、不对抗，只是问：我能欢迎它吗？我愿意放下它吗？什么时候？——现在。放下的部分，就永远地放下了。</span>
+      <span class="en">Freed is based on the Sedona Method — a releasing practice founded by Lester Levenson over sixty years ago. It releases not just the feeling of the moment, but the wants, limiting beliefs, and inner resistance beneath it. No analyzing, no fighting — simply: could I welcome it? Could I let it go? When? — Now. What is released is released for good.</span>
+    </p>
+  </div>
+</section>
+
+<div class="gap"></div>
+<div class="quote band-deep">
+  <blockquote class="reveal">
+    <span class="zh">悲伤其实一直都只停留在表面，<br>而让人畏惧的里层，是满满一片爱的海洋。</span>
+    <span class="en">Sorrow only ever rests on the surface.<br>Beneath what we fear to face lies an ocean full of love.</span>
+  </blockquote>
+  <cite class="reveal">《圣多纳释放法》</cite>
+</div>
+
+<div class="gap"></div>
+<section id="faq" class="band-mist">
+  <div class="wrap">
+    <div class="eyebrow reveal">FAQ</div>
+    <h2 class="reveal"><span class="zh">常见问题</span><span class="en">Frequently asked</span></h2>
+    <div class="faq" style="margin-top:36px">
+      <details class="reveal">
+        <summary><span class="zh">释放法和冥想有什么区别？</span><span class="en">How is releasing different from meditation?</span></summary>
+        <div class="body"><span class="zh">冥想通常是观察念头、训练专注，多在当下带来平静；释放法更进一步——它不只处理眼前的情绪，还会释放情绪底下的欲望、限制性信念与内在阻力，放掉的部分不会再回来。两者不冲突，很多人会同时练习。</span><span class="en">Meditation observes thoughts and trains attention, bringing calm in the moment. Releasing goes further — it works on the wants, limiting beliefs, and inner resistance beneath a feeling, and what's released doesn't come back. Many people practice both.</span></div>
+      </details>
+      <details class="reveal">
+        <summary><span class="zh">免费试用会自动扣费吗？</span><span class="en">Will the free trial charge me automatically?</span></summary>
+        <div class="body"><span class="zh">试用期结束后会按所选方案续订。你可以随时在 App Store 的订阅管理中取消，试用期内取消不会产生任何费用。</span><span class="en">The subscription starts after the trial ends. Cancel anytime in your App Store settings — cancel during the trial and you pay nothing.</span></div>
+      </details>
+      <details class="reveal">
+        <summary><span class="zh">我的数据安全吗？</span><span class="en">Is my data private?</span></summary>
+        <div class="body"><span class="zh">你的释放记录与收获只属于你自己。我们不会出售或与第三方共享你的个人数据，你也可以随时在 App 内删除账号和全部数据。</span><span class="en">Your releases and gains belong to you alone. We never sell or share your personal data, and you can delete your account and all data anytime.</span></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="final band-deep" id="download">
+  <h2 class="reveal"><span class="zh">今天，放下一点点</span><span class="en">Let go a little, today</span></h2>
+  <p class="reveal"><span class="zh">免费试用 7 天，亲自感受释放之后的轻盈。</span><span class="en">Try free for 7 days and feel the lightness for yourself.</span></p>
+  <div class="final-actions reveal">
+    <a class="btn btn-white" href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-2"><span class="zh">iOS 下载</span><span class="en">Download for iOS</span></a>
+    <a class="btn btn-line" href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-2"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
+    <a class="btn btn-line" href="web.html"><span class="zh">线上版</span><span class="en">Web version</span></a>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.40 100.00" style="display:inline-block;height:1rem;width:auto;vertical-align:baseline"><path d="M30.8 30.0H45.5V49.599999999999994H31.900000000000002Q26.400000000000002 49.599999999999994 26.400000000000002 58.099999999999994H45.5V76.1H26.400000000000002V100.0H4.6000000000000005V57.099999999999994Q4.6000000000000005 39.599999999999994 13.600000000000001 33.8Q19.400000000000002 30.0 30.8 30.0Z M89.9 48.8V66.0H88.30000000000001Q79.0 66.0 75.3 69.35Q71.6 72.7 71.6 80.9V100.0H51.7V50.0H70.7V55.9H70.9Q73.7 51.699999999999996 76.75 50.25Q79.80000000000001 48.8 87.6 48.8Z M146.5 68.2 121.60000000000001 81.9 115.9 71.8 125.9 66.3Q123.7 64.19999999999999 120.5 64.19999999999999Q117.10000000000001 64.19999999999999 114.7 67.3Q112.4 70.3 112.4 73.4Q112.4 78.4 115.0 81.5Q117.60000000000001 84.6 122.4 84.6Q126.30000000000001 84.6 129.20000000000002 82.94999999999999Q132.10000000000002 81.3 135.2 77.9L146.5 89.3Q141.60000000000002 94.7 134.8 97.95Q128.0 101.2 120.5 101.2Q109.0 101.2 101.6 93.6Q94.2 86.0 94.2 74.3Q94.2 64.0 101.75 56.4Q109.30000000000001 48.8 119.60000000000001 48.8Q129.60000000000002 48.8 136.60000000000002 53.8Q143.60000000000002 58.8 146.5 68.2Z M205.8 68.2 180.9 81.9 175.2 71.8 185.2 66.3Q183.0 64.19999999999999 179.8 64.19999999999999Q176.4 64.19999999999999 174.0 67.3Q171.7 70.3 171.7 73.4Q171.7 78.4 174.3 81.5Q176.9 84.6 181.7 84.6Q185.6 84.6 188.5 82.94999999999999Q191.4 81.3 194.5 77.9L205.8 89.3Q200.9 94.7 194.10000000000002 97.95Q187.3 101.2 179.8 101.2Q168.3 101.2 160.9 93.6Q153.5 86.0 153.5 74.3Q153.5 64.0 161.05 56.4Q168.6 48.8 178.9 48.8Q188.9 48.8 195.9 53.8Q202.9 58.8 205.8 68.2Z M246.60000000000002 30.0H266.6V70.0Q266.6 84.3 259.3 92.75Q252.0 101.2 239.10000000000002 101.2Q228.0 101.2 220.60000000000002 93.55000000000001Q213.20000000000002 85.9 213.20000000000002 74.4Q213.20000000000002 63.3 220.05 56.05Q226.9 48.8 237.70000000000002 48.8Q241.3 48.8 244.4 49.199999999999996V68.9Q241.70000000000002 67.8 239.5 67.8Q236.60000000000002 67.8 234.40000000000003 69.85Q232.20000000000002 71.9 232.20000000000002 75.0Q232.20000000000002 78.2 234.20000000000002 80.2Q236.20000000000002 82.2 239.20000000000002 82.2Q242.60000000000002 82.2 244.60000000000002 79.95Q246.60000000000002 77.7 246.60000000000002 73.7Z" fill="currentColor"/></svg><span class="zh-name"><span class="zh">释放</span><span class="en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.80 100.00" style="display:inline-block;height:1rem;width:auto;vertical-align:baseline"><path d="M56.5 50.199999999999996Q56.5 54.3 54.75 58.2Q53.0 62.1 49.800000000000004 64.69999999999999Q57.5 67.6 57.5 78.6V100.0H35.7V82.1Q35.7 78.5 34.45 77.05Q33.2 75.6 29.5 75.6V58.8Q36.5 58.8 36.5 53.8Q36.5 48.599999999999994 31.5 48.599999999999994Q28.6 48.599999999999994 27.55 50.0Q26.5 51.4 26.5 54.8V100.0H4.7V55.3Q4.7 42.699999999999996 11.6 35.75Q18.5 28.799999999999997 31.3 28.799999999999997Q41.7 28.799999999999997 49.1 35.099999999999994Q56.5 41.4 56.5 50.199999999999996Z M116.9 68.2 92.0 81.9 86.30000000000001 71.8 96.30000000000001 66.3Q94.1 64.19999999999999 90.9 64.19999999999999Q87.5 64.19999999999999 85.1 67.3Q82.80000000000001 70.3 82.80000000000001 73.4Q82.80000000000001 78.4 85.4 81.5Q88.0 84.6 92.80000000000001 84.6Q96.7 84.6 99.6 82.94999999999999Q102.5 81.3 105.6 77.9L116.9 89.3Q112.0 94.7 105.2 97.95Q98.4 101.2 90.9 101.2Q79.4 101.2 72.0 93.6Q64.6 86.0 64.6 74.3Q64.6 64.0 72.15 56.4Q79.7 48.8 90.0 48.8Q100.0 48.8 107.0 53.8Q114.0 58.8 116.9 68.2Z M124.30000000000001 30.0H144.3V100.0H124.30000000000001Z M204.00000000000003 68.2 179.10000000000002 81.9 173.40000000000003 71.8 183.40000000000003 66.3Q181.20000000000002 64.19999999999999 178.00000000000003 64.19999999999999Q174.60000000000002 64.19999999999999 172.20000000000002 67.3Q169.90000000000003 70.3 169.90000000000003 73.4Q169.90000000000003 78.4 172.50000000000003 81.5Q175.10000000000002 84.6 179.90000000000003 84.6Q183.8 84.6 186.70000000000002 82.94999999999999Q189.60000000000002 81.3 192.70000000000002 77.9L204.00000000000003 89.3Q199.10000000000002 94.7 192.3 97.95Q185.50000000000003 101.2 178.00000000000003 101.2Q166.50000000000003 101.2 159.10000000000002 93.6Q151.70000000000002 86.0 151.70000000000002 74.3Q151.70000000000002 64.0 159.25 56.4Q166.8 48.8 177.10000000000002 48.8Q187.10000000000002 48.8 194.10000000000002 53.8Q201.10000000000002 58.8 204.00000000000003 68.2Z M265.40000000000003 80.0V100.0H245.20000000000005V74.8Q245.20000000000005 71.8 243.05000000000004 69.8Q240.90000000000003 67.8 237.80000000000004 67.8Q234.80000000000004 67.8 232.80000000000004 69.75Q230.80000000000004 71.7 230.80000000000004 75.0Q230.80000000000004 78.2 232.75000000000006 80.2Q234.70000000000005 82.2 237.30000000000004 82.2Q239.40000000000003 82.2 242.50000000000003 81.1V100.7Q238.40000000000003 101.2 235.60000000000002 101.2Q225.30000000000004 101.2 217.95000000000005 93.9Q210.60000000000002 86.6 210.60000000000002 76.5Q210.60000000000002 64.5 218.10000000000002 56.65Q225.60000000000002 48.8 236.60000000000002 48.8Q249.70000000000005 48.8 257.55000000000007 57.24999999999999Q265.40000000000003 65.69999999999999 265.40000000000003 80.0Z M287.40000000000003 50.0H308.20000000000005V66.0H296.5Q295.90000000000003 66.0 295.35 66.4Q294.8 66.8 294.8 67.4Q294.8 68.7 299.1 70.9Q304.1 73.5 307.0 77.0Q309.90000000000003 80.5 309.90000000000003 86.1Q309.90000000000003 92.8 305.30000000000007 96.4Q300.70000000000005 100.0 292.70000000000005 100.0H271.6V83.2H283.90000000000003Q287.5 83.2 287.5 81.3Q287.5 79.8 282.5 77.5Q277.3 75.1 274.55 71.8Q271.8 68.5 271.8 63.3Q271.8 57.5 276.5 53.699999999999996Q281.20000000000005 50.0 287.40000000000003 50.0Z M326.9 46.0Q322.1 46.0 318.6 42.5Q315.1 39.0 315.1 34.2Q315.1 29.5 318.6 25.949999999999996Q322.1 22.39999999999999 326.9 22.39999999999999Q331.7 22.39999999999999 335.2 25.89999999999999Q338.7 29.39999999999999 338.7 34.199999999999996Q338.7 39.0 335.15 42.5Q331.6 46.0 326.9 46.0ZM316.9 50.0H336.9V100.0H316.9Z M391.20000000000005 69.7V100.0H371.2V72.7Q371.2 67.19999999999999 367.6 67.19999999999999Q364.0 67.19999999999999 364.0 72.7V100.0H344.0V69.7Q344.0 60.599999999999994 350.35 54.699999999999996Q356.7 48.8 367.6 48.8Q378.7 48.8 384.95000000000005 54.75Q391.20000000000005 60.699999999999996 391.20000000000005 69.7Z M450.6 72.4V97.9Q450.6 108.6 443.45000000000005 115.0Q436.3 121.4 422.9 121.4Q413.7 121.4 402.8 118.8V101.9Q414.7 104.6 419.2 104.6Q424.2 104.6 427.29999999999995 102.65Q430.4 100.7 430.4 97.7V74.4Q430.4 71.8 428.54999999999995 70.0Q426.7 68.2 423.9 68.2Q421.3 68.2 419.4 69.85Q417.5 71.5 417.5 74.6Q417.5 77.7 419.4 79.35Q421.3 81.0 423.9 81.0Q426.0 81.0 427.7 80.3V98.6Q424.0 100.0 420.5 100.0Q410.9 100.0 404.29999999999995 92.55Q397.7 85.1 397.7 74.8Q397.7 64.0 405.4 56.4Q413.1 48.8 424.2 48.8Q434.4 48.8 442.5 56.05Q450.6 63.3 450.6 72.4Z" fill="currentColor"/></svg></span></span></div>
+      <div class="foot-motto">Be not the doer, get everything only by releasing.</div>
+    </div>
+    <div class="foot-links">
+      <a href="#method"><span class="zh">释放法</span><span class="en">Method</span></a>
+      <a href="#pricing"><span class="zh">定价</span><span class="en">Pricing</span></a>
+      <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-3"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
+      <a href="web.html"><span class="zh">线上版</span><span class="en">Web</span></a>
+      <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
+      <a href="terms.html"><span class="zh">用户协议</span><span class="en">Terms</span></a>
+      <a href="mailto:info@freedreleasing.com"><span class="zh">联系我们</span><span class="en">Contact</span></a>
+    </div>
+    <div class="foot-copy">© 2026 <span class="zh">Freed 释放</span><span class="en">Freed Releasing</span> · freedreleasing.com</div>
+  </div>
+</footer>
+
+<script>
+const langBtn = document.getElementById('langToggle');
+langBtn.addEventListener('click', () => {
+  document.body.classList.toggle('lang-en');
+  const en = document.body.classList.contains('lang-en');
+  langBtn.textContent = en ? '中' : 'EN';
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+});
+
+const nav = document.querySelector('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<button id="to-top" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<script>
+(function(){
+  const canvas = document.getElementById('seabg');
+  const ctx = canvas.getContext('2d');
+  let W,H;
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  function drawBg(){
+    const bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0.00,'#c2ecf8');
+    bg.addColorStop(0.25,'#8ed4ee');
+    bg.addColorStop(0.55,'#4aaed8');
+    bg.addColorStop(0.80,'#1a7ab5');
+    bg.addColorStop(1.00,'#0d4870');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  }
+  const rays = [
+    {x:0.25,width:0.12,drift:0.015},{x:0.45,width:0.08,drift:-0.010},
+    {x:0.62,width:0.14,drift:0.012},{x:0.80,width:0.07,drift:-0.008},
+    {x:0.15,width:0.06,drift:0.018}
+  ];
+  function drawRays(t){
+    ctx.save();
+    rays.forEach((r,i)=>{
+      const cx=(r.x+Math.sin(t*0.3+i)*r.drift)*W, hw=r.width*W*0.5;
+      const g=ctx.createLinearGradient(0,0,0,H*0.75);
+      g.addColorStop(0,`rgba(180,240,255,${0.055+Math.sin(t*0.4+i)*0.015})`);
+      g.addColorStop(0.6,'rgba(180,240,255,0.035)');
+      g.addColorStop(1,'rgba(180,240,255,0)');
+      ctx.beginPath();
+      ctx.moveTo(cx-hw*0.2,0); ctx.lineTo(cx+hw*0.2,0);
+      ctx.lineTo(cx+hw,H*0.75); ctx.lineTo(cx-hw,H*0.75);
+      ctx.closePath(); ctx.fillStyle=g; ctx.fill();
+    });
+    ctx.restore();
+  }
+  const EMOTION_COLORS = [
+    {r:144,g:96,b:208},{r:48,g:80,b:176},{r:80,g:110,b:160},
+    {r:192,g:96,b:16},{r:192,g:32,b:32},{r:176,g:128,b:0},
+    {r:16,g:160,b:144},{r:16,g:160,b:80},{r:74,g:176,b:224}
+  ];
+  class Bubble{
+    constructor(fb){ this.reset(fb); }
+    reset(bottom){
+      this.x=Math.random()*W;
+      this.y=bottom? H+20+Math.random()*100 : Math.random()*H;
+      this.r=2+Math.random()*22;
+      this.vy=-(0.4+Math.random()*1.2);
+      this.wobbleAmp=0.4+Math.random()*1.2;
+      this.wobbleFreq=0.8+Math.random()*1.5;
+      this.wobblePhase=Math.random()*Math.PI*2;
+      this.opacity=0.20+Math.random()*0.20;
+      this.life=0;
+      this.maxLife=(H+200)/Math.abs(this.vy)*(0.7+Math.random()*0.5);
+      this.vy*=(0.8+this.r/30);
+      this.color=EMOTION_COLORS[Math.floor(Math.random()*EMOTION_COLORS.length)];
+    }
+    update(t){
+      this.life++;
+      this.x+=Math.sin(t*this.wobbleFreq+this.wobblePhase)*this.wobbleAmp;
+      this.y+=this.vy;
+      const p=this.life/this.maxLife;
+      if(p<0.08) this.opacity=(p/0.08)*0.25;
+      else if(p>0.85) this.opacity*=0.97;
+      if(this.y<-this.r*3||this.life>this.maxLife) this.reset(true);
+    }
+    draw(){
+      const x=this.x,y=this.y,r=this.r,a=this.opacity;
+      const {r:cr,g:cg,b:cb}=this.color;
+      const glow=ctx.createRadialGradient(x,y,r*0.4,x,y,r*2.2);
+      glow.addColorStop(0,`rgba(${cr},${cg},${cb},${a*0.65})`);
+      glow.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
+      ctx.beginPath(); ctx.arc(x,y,r*2.2,0,Math.PI*2); ctx.fillStyle=glow; ctx.fill();
+      const shell=ctx.createRadialGradient(x-r*0.32,y-r*0.32,r*0.01,x,y,r);
+      shell.addColorStop(0.00,`rgba(255,255,255,${a*0.70})`);
+      shell.addColorStop(0.12,`rgba(255,255,255,${a*0.15})`);
+      shell.addColorStop(0.55,`rgba(${cr},${cg},${cb},${a*0.48})`);
+      shell.addColorStop(0.82,`rgba(${cr},${cg},${cb},${a*0.62})`);
+      shell.addColorStop(1.00,`rgba(${cr},${cg},${cb},${a*0.75})`);
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=shell; ctx.fill();
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(${cr},${cg},${cb},${a*0.90})`;
+      ctx.lineWidth=Math.max(0.5,r*0.06); ctx.stroke();
+      const sp=ctx.createRadialGradient(x-r*0.35,y-r*0.35,0,x-r*0.30,y-r*0.30,r*0.32);
+      sp.addColorStop(0,`rgba(255,255,255,${Math.min(1,a*1.6)})`);
+      sp.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=sp; ctx.fill();
+    }
+  }
+  const BUBBLES = Array.from({length:45},(_,i)=>new Bubble(i>18));
+  let running=true;
+  function loop(ts){
+    if(!running) return;
+    const t=ts*0.001;
+    drawBg(); drawRays(t);
+    BUBBLES.forEach(b=>{b.update(t); b.draw();});
+    requestAnimationFrame(loop);
+  }
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){ drawBg(); drawRays(0); }
+  else{
+    requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){ running=false; }
+      else if(!running){ running=true; requestAnimationFrame(loop); }
+    });
+  }
+})();
+
+// 回到顶部
+(function(){
+  const t = document.getElementById('to-top');
+  const onS = () => t.classList.toggle('show', window.scrollY > window.innerHeight * 0.6);
+  onS();
+  window.addEventListener('scroll', onS, {passive:true});
+  t.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+})();
+
+// 根据访问者所在地区，动态更新首页价格区块显示的货币和数字
+(function() {
+  fetch('https://api.freedreleasing.com/pricing')
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      if (!data) return;
+      const symbol = data.symbol || '¥';
+      const setPrice = (id, amount) => {
+        const el = document.getElementById(id);
+        if (el && amount != null) el.innerHTML = `<small>${symbol}</small>${amount}`;
+      };
+      setPrice('price-monthly', data.monthly);
+      setPrice('price-quarterly', data.quarterly);
+      setPrice('price-yearly', data.yearly);
+    })
+    .catch(() => { /* 请求失败就保留页面默认的人民币价格 */ });
+})();
+</script>
+
+</body>
+</html>
