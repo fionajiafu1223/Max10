@@ -94,13 +94,13 @@
 ]
 </script>
 
-<link rel="preload" href="noto-serif-sc-home.woff2?v=1207d" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="noto-serif-sc-home.woff2?v=1207e" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Noto Serif SC';src:url('noto-serif-sc-home.woff2?v=1207d') format('woff2');font-weight:200 500;font-style:normal;font-display:swap}
-@font-face{font-family:'Noto Sans SC';src:url('noto-sans-sc-home.woff2?v=1207d') format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
-@font-face{font-family:'Lora';src:url('lora.woff2?v=1207d') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:'Quicksand';src:url('quicksand.woff2?v=1207d') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('dm-sans.woff2?v=1207d') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url('noto-serif-sc-home.woff2?v=1207e') format('woff2');font-weight:200 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('noto-sans-sc-home.woff2?v=1207e') format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('lora.woff2?v=1207e') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Quicksand';src:url('quicksand.woff2?v=1207e') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('dm-sans.woff2?v=1207e') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 </style>
 <style>
 :root{
@@ -854,8 +854,9 @@ body.lang-tw .device img.shot.zh,body.lang-en .device img.shot.zh{display:none}
 body.lang-en .device figcaption b{font-family:'Lora',serif;letter-spacing:0}
 body.lang-en .device figcaption{font-family:'Quicksand',sans-serif;font-weight:500}
 
-/* 英文版没有每日语录推送 */
-body.lang-en .compare-table tr.zh-only{display:none}
+
+/* 对比表：数值文字与圆点同为黄色 */
+#plans .compare-table td:not(:first-child) span:not(.dash){color:#FFD75E}
 </style>
 </head>
 <body>
@@ -960,9 +961,9 @@ body.lang-en .compare-table tr.zh-only{display:none}
 
     <div class="feature reveal">
       <div>
-        <div class="label label-free"><span class="zh">情绪释放 · 欲望释放 免费</span><span class="tw">情緒釋放 · 欲望釋放 免費</span><span class="en">Emotions &amp; desires — free</span></div>
+        <div class="label label-free"><span class="zh">情绪释放 · 欲望释放 每天免费 1 次</span><span class="tw">情緒釋放 · 欲望釋放 每天免費 1 次</span><span class="en">Emotions &amp; desires — free once a day</span></div>
         <h3><span class="zh">八种释放工具</span><span class="tw">八種釋放工具</span><span class="en">Eight release tools</span></h3>
-        <p><span class="zh">情绪释放与欲望释放免费使用。会员解锁识别即释放、好处坏处释放、财富释放、人际关系释放、身体健康释放等全部工具——覆盖生活的每个角落。</span><span class="tw">情緒釋放與欲望釋放免費使用。會員解鎖識別即釋放、好處壞處釋放、財富釋放、人際關係釋放、身體健康釋放等全部工具——覆蓋生活的每個角落。</span><span class="en">Emotion and desire releasing are free. Premium unlocks all eight guided tools — abundance, relationships, body, and more.</span></p>
+        <p><span class="zh">情绪释放与欲望释放每天可免费使用 1 次。会员不限次数，并解锁识别即释放、好处坏处释放、财富释放、人际关系释放、身体健康释放等其余工具——覆盖生活的每个角落。</span><span class="tw">情緒釋放與欲望釋放每天可免費使用 1 次。會員不限次數，並解鎖識別即釋放、好處壞處釋放、財富釋放、人際關係釋放、身體健康釋放等其餘工具——覆蓋生活的每個角落。</span><span class="en">Emotion and desire releasing are free once a day. Premium removes the limit and unlocks the other guided tools — abundance, relationships, body, and more.</span></p>
       </div>
       <figure class="device"><img class="shot zh" src="feat-menu-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="从情绪到人生课题"><img class="shot tw" src="feat-menu-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="從情緒到人生課題"><img class="shot en" src="feat-menu-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="From emotions to life’s big themes"><figcaption><b><span class="zh">从情绪到人生课题</span><span class="tw">從情緒到人生課題</span><span class="en">From emotions to life’s big themes</span></b><span class="zh">帮助你释放不同层面的压力与卡点</span><span class="tw">幫助你釋放不同層面的壓力與卡點</span><span class="en">Release pressure and blocks at every level</span></figcaption></figure>
     </div>
@@ -1056,13 +1057,14 @@ body.lang-en .compare-table tr.zh-only{display:none}
           <th><span class="zh">会员</span><span class="tw">會員</span><span class="en">Premium</span></th>
         </tr>
         <tr>
-          <td><span class="zh">情绪释放 · 欲望释放</span><span class="tw">情緒釋放 · 欲望釋放</span><span class="en">Emotion &amp; desire releasing</span></td>
-          <td><span class="zh" style="font-size:0.85rem">每天各 1 次</span><span class="tw" style="font-size:0.85rem">每天各 1 次</span><span class="en" style="font-size:0.85rem">Once a day each</span></td>
+          <td><span class="zh">情绪释放</span><span class="tw">情緒釋放</span><span class="en">Emotion release</span></td>
+          <td><span class="zh" style="font-size:0.85rem">每天 1 次</span><span class="tw" style="font-size:0.85rem">每天 1 次</span><span class="en" style="font-size:0.85rem">Once a day</span></td>
           <td><span class="zh" style="font-size:0.85rem">不限</span><span class="tw" style="font-size:0.85rem">不限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
         </tr>
-        <tr class="zh-only">
-          <td><span class="zh">每日莱斯特语录提醒</span><span class="tw">每日萊斯特語錄提醒</span><span class="en">Daily Lester quote reminders</span></td>
-          <td><span class="check">●</span></td><td><span class="check">●</span></td>
+        <tr>
+          <td><span class="zh">欲望释放</span><span class="tw">欲望釋放</span><span class="en">Desire release</span></td>
+          <td><span class="zh" style="font-size:0.85rem">每天 1 次</span><span class="tw" style="font-size:0.85rem">每天 1 次</span><span class="en" style="font-size:0.85rem">Once a day</span></td>
+          <td><span class="zh" style="font-size:0.85rem">不限</span><span class="tw" style="font-size:0.85rem">不限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
         </tr>
         <tr>
           <td><span class="zh">目标表</span><span class="tw">目標表</span><span class="en">Goals</span></td>
@@ -1070,7 +1072,7 @@ body.lang-en .compare-table tr.zh-only{display:none}
           <td><span class="zh" style="font-size:0.85rem">无限</span><span class="tw" style="font-size:0.85rem">無限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
         </tr>
         <tr>
-          <td><span class="zh">全部八种释放工具</span><span class="tw">全部八種釋放工具</span><span class="en">All eight release tools</span></td>
+          <td><span class="zh">其余六种释放工具</span><span class="tw">其餘六種釋放工具</span><span class="en">The other six release tools</span></td>
           <td><span class="dash">—</span></td><td><span class="check">●</span></td>
         </tr>
         <tr>
