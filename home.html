@@ -812,6 +812,20 @@ nav{z-index:100}
 }
 .lang-menu button:hover{background:rgba(42,122,191,0.08)}
 .lang-menu button.on{color:#2a7abf;font-weight:500}
+
+/* ===== 画廊：真实页面截图 + 文字说明 ===== */
+.gal-card{flex:0 0 auto;width:min(230px,62vw);margin:0;scroll-snap-align:center}
+.gal-card img{width:100%;height:auto;border-radius:16px;box-shadow:0 18px 40px -16px rgba(10,40,96,0.3);transition:transform .3s}
+.gal-card img.zh{display:block}
+body.lang-tw .gal-card img.tw,body.lang-en .gal-card img.en{display:block}
+body.lang-tw .gal-card img.zh,body.lang-en .gal-card img.zh{display:none}
+.gal-card:hover img{transform:translateY(-4px)}
+.gal-card figcaption{margin-top:16px;padding:0 4px;font-size:0.88rem;line-height:1.7;color:#3A6288}
+.gal-card figcaption b{display:block;font-family:'Noto Serif SC',serif;font-weight:500;font-size:1.02rem;color:#0a2860;margin-bottom:6px;letter-spacing:0.03em}
+body.lang-en .gal-card figcaption b{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:0}
+
+/* 英文 hero 副标题：宽屏两行 */
+body.lang-en .hero .sub{max-width:660px}
 </style>
 </head>
 <body>
@@ -960,7 +974,32 @@ nav{z-index:100}
     <h2 class="reveal"><span class="zh">每一个释放场景</span><span class="tw">每一個釋放場景</span><span class="en">Every releasing moment</span></h2>
     <p class="lede reveal"><span class="zh">情绪、欲望、财富、关系、身体——八种工具，各自有专属的引导与氛围。</span><span class="tw">情緒、欲望、財富、關係、身體——八種工具，各自有專屬的引導與氛圍。</span><span class="en">Emotions, desires, abundance, relationships, body — each tool has its own guidance and atmosphere.</span></p>
   </div>
-  <div class="gal-scroll"><img class="gal-item" src="home-gallery-2.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-7.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-6.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-3.webp" width="360" height="780" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-5.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-1.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-8.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"></div>
+  <div class="gal-scroll">
+    <figure class="gal-card"><img class="zh" src="scene-desire-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="不再被看不见的欲望牵引"><img class="tw" src="scene-desire-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="不再被看不見的欲望牽引"><img class="en" src="scene-desire-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Stop being pulled by unseen wants">
+      <figcaption><b><span class="zh">不再被看不见的欲望牵引</span><span class="tw">不再被看不見的欲望牽引</span><span class="en">Stop being pulled by unseen wants</span></b><span class="zh">让潜藏的驱动力浮现，并自然释放</span><span class="tw">讓潛藏的驅動力浮現，並自然釋放</span><span class="en">Let hidden drives surface and release on their own</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-identify-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="识别即释放，看见就放下"><img class="tw" src="scene-identify-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="識別即釋放，看見就放下"><img class="en" src="scene-identify-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Recognize it, release it">
+      <figcaption><b><span class="zh">识别即释放，看见就放下</span><span class="tw">識別即釋放，看見就放下</span><span class="en">Recognize it, release it</span></b><span class="zh">觉察此刻升起的欲望，识别的瞬间就是释放</span><span class="tw">覺察此刻升起的欲望，識別的瞬間就是釋放</span><span class="en">Notice the want arising now. Recognizing it is releasing it</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-relationship-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="关系释放，让爱更自由流动"><img class="tw" src="scene-relationship-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="關係釋放，讓愛更自由流動"><img class="en" src="scene-relationship-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Let love flow more freely">
+      <figcaption><b><span class="zh">关系释放，让爱更自由流动</span><span class="tw">關係釋放，讓愛更自由流動</span><span class="en">Let love flow more freely</span></b><span class="zh">打破关系压力，找回尊重与爱，建立轻松真诚的连接</span><span class="tw">打破關係壓力，找回尊重與愛，建立輕鬆真誠的連線</span><span class="en">Ease relationship pressure, recover respect and love, and build light, genuine connection</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-wealth-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="释放财富阻力，打开丰盛流动"><img class="tw" src="scene-wealth-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="釋放財富阻力，開啟豐盛流動"><img class="en" src="scene-wealth-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Release money resistance, open to abundance">
+      <figcaption><b><span class="zh">释放财富阻力，打开丰盛流动</span><span class="tw">釋放財富阻力，開啟豐盛流動</span><span class="en">Release money resistance, open to abundance</span></b><span class="zh">看见潜藏的匮乏与恐惧，回归更自在的金钱关系</span><span class="tw">看見潛藏的匱乏與恐懼，迴歸更自在的金錢關係</span><span class="en">See the hidden lack and fear, and return to an easier relationship with money</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-beliefs-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="信念大扫描，发现隐藏阻力"><img class="tw" src="scene-beliefs-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="信念大掃描，發現隱藏阻力"><img class="en" src="scene-beliefs-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Scan your beliefs, find hidden resistance">
+      <figcaption><b><span class="zh">信念大扫描，发现隐藏阻力</span><span class="tw">信念大掃描，發現隱藏阻力</span><span class="en">Scan your beliefs, find hidden resistance</span></b><span class="zh">海量限制性信念库，系统筛查潜意识中的隐藏阻力</span><span class="tw">海量限制性信念庫，系統篩查潛意識中的隱藏阻力</span><span class="en">A large library of limiting beliefs to uncover what holds you back</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-doublesides-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="放下执着与抗拒，看见事情本身"><img class="tw" src="scene-doublesides-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="放下執著與抗拒，看見事情本身"><img class="en" src="scene-doublesides-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Let go of clinging and resisting">
+      <figcaption><b><span class="zh">放下执着与抗拒，看见事情本身</span><span class="tw">放下執著與抗拒，看見事情本身</span><span class="en">Let go of clinging and resisting</span></b><span class="zh">释放对好处与坏处的欲望，帮助你更清晰理智地选择</span><span class="tw">釋放對好處與壞處的欲望，幫助你更清晰理智地選擇</span><span class="en">Release the wants on both sides so you can choose with a clear head</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-emotion-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="减少思维干扰，进入真实感受"><img class="tw" src="scene-emotion-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="減少思維干擾，進入真實感受"><img class="en" src="scene-emotion-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Less thinking, more feeling">
+      <figcaption><b><span class="zh">减少思维干扰，进入真实感受</span><span class="tw">減少思維干擾，進入真實感受</span><span class="en">Less thinking, more feeling</span></b><span class="zh">音乐与视觉引导，帮助你专注身体情绪</span><span class="tw">音樂與視覺引導，幫助你專注身體情緒</span><span class="en">Music and visuals help you stay with the emotion in your body</span></figcaption>
+    </figure>
+    <figure class="gal-card"><img class="zh" src="scene-body-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="松动内在限制，给身体更多空间"><img class="tw" src="scene-body-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="鬆動內在限制，給身體更多空間"><img class="en" src="scene-body-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Loosen inner limits, give your body room">
+      <figcaption><b><span class="zh">松动内在限制，给身体更多空间</span><span class="tw">鬆動內在限制，給身體更多空間</span><span class="en">Loosen inner limits, give your body room</span></b><span class="zh">释放旧有信念与压力，帮助身心回到自然节奏</span><span class="tw">釋放舊有信念與壓力，幫助身心回到自然節奏</span><span class="en">Release old beliefs and stress so body and mind find their natural rhythm</span></figcaption>
+    </figure>
+  </div>
 </section>
 <div class="gap"></div>
 <section id="plans" class="band-blue">
