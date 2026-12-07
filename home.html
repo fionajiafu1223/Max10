@@ -94,13 +94,13 @@
 ]
 </script>
 
-<link rel="preload" href="noto-serif-sc-home.woff2?v=1207" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="noto-serif-sc-home.woff2?v=1207d" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Noto Serif SC';src:url('noto-serif-sc-home.woff2?v=1207') format('woff2');font-weight:200 500;font-style:normal;font-display:swap}
-@font-face{font-family:'Noto Sans SC';src:url('noto-sans-sc-home.woff2?v=1207') format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
-@font-face{font-family:'Lora';src:url('lora.woff2?v=1207') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:'Quicksand';src:url('quicksand.woff2?v=1207') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('dm-sans.woff2?v=1207') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Serif SC';src:url('noto-serif-sc-home.woff2?v=1207d') format('woff2');font-weight:200 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('noto-sans-sc-home.woff2?v=1207d') format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('lora.woff2?v=1207d') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Quicksand';src:url('quicksand.woff2?v=1207d') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('dm-sans.woff2?v=1207d') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 </style>
 <style>
 :root{
@@ -838,6 +838,24 @@ body.lang-en .btn,body.lang-en .nav-cta,body.lang-en .plan-btn{font-weight:600}
 body.lang-en h1,body.lang-en h2,body.lang-en h3,body.lang-en .quote blockquote,body.lang-en .quote cite,
 body.lang-en .price-card .plan-name,body.lang-en .gal-card figcaption b,body.lang-en .faq summary{font-family:'Lora',serif;font-weight:500}
 body.lang-en .hero h1{font-weight:400}
+
+/* 对比表圆点：用图形画，不受字体影响，三种语言大小一致 */
+.check{display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;font-size:0;line-height:0;vertical-align:middle}
+
+/* ===== 功能区：真实页面截图 + 文字说明 ===== */
+figure.device{margin:0 auto;width:min(300px,80vw);flex-direction:column;align-items:center}
+figure.device img.shot{width:100%}
+.device img.shot.zh{display:block}
+.device img.shot.tw,.device img.shot.en{display:none}
+body.lang-tw .device img.shot.tw,body.lang-en .device img.shot.en{display:block}
+body.lang-tw .device img.shot.zh,body.lang-en .device img.shot.zh{display:none}
+.device figcaption{margin-top:18px;text-align:center;font-size:0.88rem;line-height:1.7;color:var(--ink-2)}
+.device figcaption b{display:block;font-family:'Noto Serif SC',serif;font-weight:500;font-size:1.05rem;color:var(--ink);margin-bottom:4px;letter-spacing:0.04em}
+body.lang-en .device figcaption b{font-family:'Lora',serif;letter-spacing:0}
+body.lang-en .device figcaption{font-family:'Quicksand',sans-serif;font-weight:500}
+
+/* 英文版没有每日语录推送 */
+body.lang-en .compare-table tr.zh-only{display:none}
 </style>
 </head>
 <body>
@@ -946,7 +964,7 @@ body.lang-en .hero h1{font-weight:400}
         <h3><span class="zh">八种释放工具</span><span class="tw">八種釋放工具</span><span class="en">Eight release tools</span></h3>
         <p><span class="zh">情绪释放与欲望释放免费使用。会员解锁识别即释放、好处坏处释放、财富释放、人际关系释放、身体健康释放等全部工具——覆盖生活的每个角落。</span><span class="tw">情緒釋放與欲望釋放免費使用。會員解鎖識別即釋放、好處壞處釋放、財富釋放、人際關係釋放、身體健康釋放等全部工具——覆蓋生活的每個角落。</span><span class="en">Emotion and desire releasing are free. Premium unlocks all eight guided tools — abundance, relationships, body, and more.</span></p>
       </div>
-      <div class="device"><img class="shot" src="home-shot-1.webp" width="520" height="1125" loading="lazy" decoding="async" alt="八种释放工具"></div>
+      <figure class="device"><img class="shot zh" src="feat-menu-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="从情绪到人生课题"><img class="shot tw" src="feat-menu-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="從情緒到人生課題"><img class="shot en" src="feat-menu-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="From emotions to life’s big themes"><figcaption><b><span class="zh">从情绪到人生课题</span><span class="tw">從情緒到人生課題</span><span class="en">From emotions to life’s big themes</span></b><span class="zh">帮助你释放不同层面的压力与卡点</span><span class="tw">幫助你釋放不同層面的壓力與卡點</span><span class="en">Release pressure and blocks at every level</span></figcaption></figure>
     </div>
 
     <div class="feature reveal">
@@ -955,7 +973,15 @@ body.lang-en .hero h1{font-weight:400}
         <h3><span class="zh">释放助手</span><span class="tw">釋放助手</span><span class="en">Release assistant</span></h3>
         <p><span class="zh">卡点释放、限制性信念释放、自我允许释放——当你不知道从哪里开始，释放助手会一步一步引导你放下当下这份感受。</span><span class="tw">卡點釋放、限制性信念釋放、自我允許釋放——當你不知道從哪裡開始，釋放助手會一步一步引導你放下當下這份感受。</span><span class="en">Stuck points, limiting beliefs, self-permission — when you don't know where to begin, the assistant guides you step by step.</span></p>
       </div>
-      <div class="device"><img class="shot" src="home-shot-2.webp" width="520" height="1125" loading="lazy" decoding="async" alt="释放助手"></div>
+      <figure class="device"><img class="shot zh" src="feat-assistant-zh.webp?v=2" width="520" height="1125" loading="lazy" decoding="async" alt="看见问题背后的卡点"><img class="shot tw" src="feat-assistant-zh-TW.webp?v=2" width="520" height="1125" loading="lazy" decoding="async" alt="看見問題背後的卡點"><img class="shot en" src="feat-assistant-en.webp?v=2" width="520" height="1125" loading="lazy" decoding="async" alt="See the block behind the problem"><figcaption><b><span class="zh">看见问题背后的卡点</span><span class="tw">看見問題背後的卡點</span><span class="en">See the block behind the problem</span></b><span class="zh">帮助你识别欲望模式与内在阻力</span><span class="tw">幫助你識別欲望模式與內在阻力</span><span class="en">Recognize your patterns of wanting and inner resistance</span></figcaption></figure>
+    </div>
+    <div class="feature reveal">
+      <div>
+        <div class="label label-pro"><span class="zh">会员</span><span class="tw">會員</span><span class="en">Premium</span></div>
+        <h3><span class="zh">步骤释放</span><span class="tw">步驟釋放</span><span class="en">Step release</span></h3>
+        <p><span class="zh">把一个目标拆成几个行动步骤，再逐一释放每一步里的欲望。不再被“太难了”卡住，一步一步走向你想要的结果。</span><span class="tw">把一個目標拆成幾個行動步驟，再逐一釋放每一步裡的欲望。不再被「太難了」卡住，一步一步走向你想要的結果。</span><span class="en">Break a goal into action steps, then release the wants in each one. Instead of getting stuck on “it’s too hard,” you move toward what you want one step at a time.</span></p>
+      </div>
+      <figure class="device"><img class="shot zh" src="feat-steps-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="把目标拆成一步一步"><img class="shot tw" src="feat-steps-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="把目標拆成一步一步"><img class="shot en" src="feat-steps-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Break goals into small steps"><figcaption><b><span class="zh">把目标拆成一步一步</span><span class="tw">把目標拆成一步一步</span><span class="en">Break goals into small steps</span></b><span class="zh">逐一释放每个步骤里的欲望，行动变得轻松</span><span class="tw">逐一釋放每個步驟裡的欲望，行動變得輕鬆</span><span class="en">Release the wants in each step, and action gets easier</span></figcaption></figure>
     </div>
 
     <div class="feature reveal">
@@ -964,16 +990,16 @@ body.lang-en .hero h1{font-weight:400}
         <h3><span class="zh">收获本与情绪趋势</span><span class="tw">收穫本與情緒趨勢</span><span class="en">Gains journal &amp; trends</span></h3>
         <p><span class="zh">记录每一次释放带来的收获，追踪情绪能量从万念俱灰到平和的变化轨迹。日积月累，你会看见自己一点点向上走。</span><span class="tw">記錄每一次釋放帶來的收穫，追蹤情緒能量從萬念俱灰到平靜的變化軌跡。日積月累，你會看見自己一點點向上走。</span><span class="en">Journal what each release brings, and watch your emotional energy climb — from despair toward peace — over time.</span></p>
       </div>
-      <div class="device"><img class="shot" src="home-shot-3.webp" width="520" height="1125" loading="lazy" decoding="async" alt="收获本与情绪趋势"></div>
+      <figure class="device"><img class="shot zh" src="feat-gains-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="看见释放带来的改变"><img class="shot tw" src="feat-gains-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="看見釋放帶來的改變"><img class="shot en" src="feat-gains-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="See what releasing changes"><figcaption><b><span class="zh">看见释放带来的改变</span><span class="tw">看見釋放帶來的改變</span><span class="en">See what releasing changes</span></b><span class="zh">记录每一次微小变化，让真实的收获鼓励你继续前行</span><span class="tw">記錄每一次微小變化，讓真實的收穫鼓勵你繼續前行</span><span class="en">Record every small shift, and let real gains keep you going</span></figcaption></figure>
     </div>
 
     <div class="feature reveal">
       <div>
-        <div class="label label-free"><span class="zh">免费 3 个 · 会员无限</span><span class="tw">免費 3 個 · 會員無限</span><span class="en">3 free · unlimited with premium</span></div>
+        <div class="label label-free"><span class="zh">免费 1 个 · 会员无限</span><span class="tw">免費 1 個 · 會員無限</span><span class="en">1 free · unlimited with premium</span></div>
         <h3><span class="zh">目标表</span><span class="tw">目標表</span><span class="en">Goals</span></h3>
         <p><span class="zh">写下你真正想要的，围绕目标持续释放阻碍它的感受。释放法的精神是：不做作为者，一切经由释放而来。</span><span class="tw">寫下你真正想要的，圍繞目標持續釋放阻礙它的感受。釋放法的精神是：不做作為者，一切經由釋放而來。</span><span class="en">Write down what you truly want, and keep releasing whatever stands in its way. Be not the doer — get everything by releasing.</span></p>
       </div>
-      <div class="device"><img class="shot" src="home-shot-4.webp" width="520" height="1125" loading="lazy" decoding="async" alt="目标表"></div>
+      <figure class="device"><img class="shot zh" src="feat-goals-zh.webp" width="520" height="1125" loading="lazy" decoding="async" alt="设定属于你的释放目标"><img class="shot tw" src="feat-goals-zh-TW.webp" width="520" height="1125" loading="lazy" decoding="async" alt="設定屬於你的釋放目標"><img class="shot en" src="feat-goals-en.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Set your own releasing goals"><figcaption><b><span class="zh">设定属于你的释放目标</span><span class="tw">設定屬於你的釋放目標</span><span class="en">Set your own releasing goals</span></b><span class="zh">让释放更清晰、更容易坚持与管理</span><span class="tw">讓釋放更清晰、更容易堅持與管理</span><span class="en">Make releasing clearer and easier to keep up</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1031,15 +1057,16 @@ body.lang-en .hero h1{font-weight:400}
         </tr>
         <tr>
           <td><span class="zh">情绪释放 · 欲望释放</span><span class="tw">情緒釋放 · 欲望釋放</span><span class="en">Emotion &amp; desire releasing</span></td>
-          <td><span class="check">●</span></td><td><span class="check">●</span></td>
+          <td><span class="zh" style="font-size:0.85rem">每天各 1 次</span><span class="tw" style="font-size:0.85rem">每天各 1 次</span><span class="en" style="font-size:0.85rem">Once a day each</span></td>
+          <td><span class="zh" style="font-size:0.85rem">不限</span><span class="tw" style="font-size:0.85rem">不限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
         </tr>
-        <tr>
+        <tr class="zh-only">
           <td><span class="zh">每日莱斯特语录提醒</span><span class="tw">每日萊斯特語錄提醒</span><span class="en">Daily Lester quote reminders</span></td>
           <td><span class="check">●</span></td><td><span class="check">●</span></td>
         </tr>
         <tr>
           <td><span class="zh">目标表</span><span class="tw">目標表</span><span class="en">Goals</span></td>
-          <td><span class="zh" style="font-size:0.85rem">3 个</span><span class="tw" style="font-size:0.85rem">3 個</span><span class="en" style="font-size:0.85rem">3</span></td>
+          <td><span class="zh" style="font-size:0.85rem">1 个</span><span class="tw" style="font-size:0.85rem">1 個</span><span class="en" style="font-size:0.85rem">1</span></td>
           <td><span class="zh" style="font-size:0.85rem">无限</span><span class="tw" style="font-size:0.85rem">無限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
         </tr>
         <tr>
