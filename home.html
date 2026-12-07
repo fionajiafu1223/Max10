@@ -98,6 +98,8 @@
 <style>
 @font-face{font-family:'Noto Serif SC';src:url('noto-serif-sc-home.woff2') format('woff2');font-weight:200 500;font-style:normal;font-display:swap}
 @font-face{font-family:'Noto Sans SC';src:url('noto-sans-sc-home.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('lora.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Quicksand';src:url('quicksand.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Sans';src:url('dm-sans.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 </style>
 <style>
@@ -826,6 +828,16 @@ body.lang-en .gal-card figcaption b{font-family:'DM Sans',sans-serif;font-weight
 
 /* 英文 hero 副标题：宽屏两行 */
 body.lang-en .hero .sub{max-width:660px}
+
+/* ===== 英文字体与 App 统一：Lora（标题/金句）+ Quicksand 500（其余） ===== */
+body.lang-en,body.lang-en p,body.lang-en a,body.lang-en .btn,body.lang-en .nav-cta,body.lang-en .nav-links a,
+body.lang-en .eyebrow,body.lang-en .price-card .price,body.lang-en .price-card .per,body.lang-en .foot-motto,
+body.lang-en .feature .label,body.lang-en .compare-table,body.lang-en .compare-table th,body.lang-en .faq summary,
+body.lang-en .lang-btn,body.lang-en .gal-card figcaption{font-family:'Quicksand',sans-serif;font-weight:500}
+body.lang-en .btn,body.lang-en .nav-cta,body.lang-en .plan-btn{font-weight:600}
+body.lang-en h1,body.lang-en h2,body.lang-en h3,body.lang-en .quote blockquote,body.lang-en .quote cite,
+body.lang-en .price-card .plan-name,body.lang-en .gal-card figcaption b,body.lang-en .faq summary{font-family:'Lora',serif;font-weight:500}
+body.lang-en .hero h1{font-weight:400}
 </style>
 </head>
 <body>
