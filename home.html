@@ -39,7 +39,14 @@
    "zh-CN",
    "en"
   ],
-  "installUrl": "https://apps.apple.com/app/id6768422531",
+  "installUrl": [
+   "https://apps.apple.com/app/id6768422531",
+   "https://play.google.com/store/apps/details?id=com.freedreleasing.app"
+  ],
+  "sameAs": [
+   "https://apps.apple.com/app/id6768422531",
+   "https://play.google.com/store/apps/details?id=com.freedreleasing.app"
+  ],
   "offers": {
    "@type": "Offer",
    "price": "0",
@@ -86,9 +93,12 @@
 ]
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="preload" href="noto-serif-sc-home.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('noto-serif-sc-home.woff2') format('woff2');font-weight:200 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('noto-sans-sc-home.woff2') format('woff2');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('dm-sans.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+</style>
 <style>
 :root{
   --paper:#FFFFFF;
@@ -811,6 +821,7 @@ body.lang-en .foot-brand .zh-name{font-size:1rem;color:#fff!important}
   </p>
   <div class="platforms">
     <a href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-p"><span class="zh">iOS 下载</span><span class="en">iOS</span></a>
+    <a href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-p"><span class="zh">Google Play</span><span class="en">Google Play</span></a>
     <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-p"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
     <a href="web.html"><span class="zh">线上版</span><span class="en">Web version</span></a>
   </div>
@@ -1049,6 +1060,7 @@ body.lang-en .foot-brand .zh-name{font-size:1rem;color:#fff!important}
   <p class="reveal"><span class="zh">免费试用 7 天，亲自感受释放之后的轻盈。</span><span class="en">Try free for 7 days and feel the lightness for yourself.</span></p>
   <div class="final-actions reveal">
     <a class="btn btn-white" href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-2"><span class="zh">iOS 下载</span><span class="en">Download for iOS</span></a>
+    <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-2"><span class="zh">Google Play</span><span class="en">Get it on Google Play</span></a>
     <a class="btn btn-line" href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-2"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
     <a class="btn btn-line" href="web.html"><span class="zh">线上版</span><span class="en">Web version</span></a>
   </div>
@@ -1063,6 +1075,7 @@ body.lang-en .foot-brand .zh-name{font-size:1rem;color:#fff!important}
     <div class="foot-links">
       <a href="#method"><span class="zh">释放法</span><span class="en">Method</span></a>
       <a href="#pricing"><span class="zh">定价</span><span class="en">Pricing</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-3">Google Play</a>
       <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-3"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
       <a href="web.html"><span class="zh">线上版</span><span class="en">Web</span></a>
       <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
