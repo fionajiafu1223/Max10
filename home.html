@@ -37,6 +37,7 @@
   "operatingSystem": "iOS, Android",
   "inLanguage": [
    "zh-CN",
+   "zh-TW",
    "en"
   ],
   "installUrl": [
@@ -122,9 +123,11 @@ body{
   line-height:1.9;
   -webkit-font-smoothing:antialiased;
 }
-.en{display:none}
+.en,.tw{display:none}
 body.lang-en .en{display:inline}
 body.lang-en .zh{display:none}
+body.lang-tw .tw{display:inline}
+body.lang-tw .zh{display:none}
 h1,h2,h3{font-family:'Noto Serif SC',serif;font-weight:400;color:var(--ink)}
 body.lang-en h1,body.lang-en h2,body.lang-en h3{font-family:'DM Sans',serif;font-weight:300}
 a{color:inherit}
@@ -792,6 +795,23 @@ body{font-size:17px}
 .foot-links{font-size:0.9rem}
 .foot-copy{font-size:0.82rem}
 .foot-motto{font-size:0.78rem}
+
+/* ===== 三语切换（第5步） ===== */
+nav{z-index:100}
+.lang-wrap{position:relative}
+.lang-menu{
+  position:absolute;top:calc(100% + 10px);right:-8px;min-width:128px;
+  background:#fff;border-radius:12px;padding:6px;
+  box-shadow:0 14px 34px -10px rgba(10,40,96,0.35);
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:all .2s;z-index:200;
+}
+.lang-wrap.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu button{
+  display:block;width:100%;text-align:left;border:none;background:none;cursor:pointer;
+  padding:10px 12px;border-radius:8px;font-size:0.92rem;color:#173D5E;font-family:'Noto Sans SC',-apple-system,sans-serif;
+}
+.lang-menu button:hover{background:rgba(42,122,191,0.08)}
+.lang-menu button.on{color:#2a7abf;font-weight:500}
 </style>
 </head>
 <body>
@@ -800,50 +820,57 @@ body{font-size:17px}
 
 <nav>
   <div class="nav-inner">
-    <a class="logo" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.40 100.00" style="display:inline-block;height:1.05rem;width:auto;vertical-align:baseline"><path d="M30.8 30.0H45.5V49.599999999999994H31.900000000000002Q26.400000000000002 49.599999999999994 26.400000000000002 58.099999999999994H45.5V76.1H26.400000000000002V100.0H4.6000000000000005V57.099999999999994Q4.6000000000000005 39.599999999999994 13.600000000000001 33.8Q19.400000000000002 30.0 30.8 30.0Z M89.9 48.8V66.0H88.30000000000001Q79.0 66.0 75.3 69.35Q71.6 72.7 71.6 80.9V100.0H51.7V50.0H70.7V55.9H70.9Q73.7 51.699999999999996 76.75 50.25Q79.80000000000001 48.8 87.6 48.8Z M146.5 68.2 121.60000000000001 81.9 115.9 71.8 125.9 66.3Q123.7 64.19999999999999 120.5 64.19999999999999Q117.10000000000001 64.19999999999999 114.7 67.3Q112.4 70.3 112.4 73.4Q112.4 78.4 115.0 81.5Q117.60000000000001 84.6 122.4 84.6Q126.30000000000001 84.6 129.20000000000002 82.94999999999999Q132.10000000000002 81.3 135.2 77.9L146.5 89.3Q141.60000000000002 94.7 134.8 97.95Q128.0 101.2 120.5 101.2Q109.0 101.2 101.6 93.6Q94.2 86.0 94.2 74.3Q94.2 64.0 101.75 56.4Q109.30000000000001 48.8 119.60000000000001 48.8Q129.60000000000002 48.8 136.60000000000002 53.8Q143.60000000000002 58.8 146.5 68.2Z M205.8 68.2 180.9 81.9 175.2 71.8 185.2 66.3Q183.0 64.19999999999999 179.8 64.19999999999999Q176.4 64.19999999999999 174.0 67.3Q171.7 70.3 171.7 73.4Q171.7 78.4 174.3 81.5Q176.9 84.6 181.7 84.6Q185.6 84.6 188.5 82.94999999999999Q191.4 81.3 194.5 77.9L205.8 89.3Q200.9 94.7 194.10000000000002 97.95Q187.3 101.2 179.8 101.2Q168.3 101.2 160.9 93.6Q153.5 86.0 153.5 74.3Q153.5 64.0 161.05 56.4Q168.6 48.8 178.9 48.8Q188.9 48.8 195.9 53.8Q202.9 58.8 205.8 68.2Z M246.60000000000002 30.0H266.6V70.0Q266.6 84.3 259.3 92.75Q252.0 101.2 239.10000000000002 101.2Q228.0 101.2 220.60000000000002 93.55000000000001Q213.20000000000002 85.9 213.20000000000002 74.4Q213.20000000000002 63.3 220.05 56.05Q226.9 48.8 237.70000000000002 48.8Q241.3 48.8 244.4 49.199999999999996V68.9Q241.70000000000002 67.8 239.5 67.8Q236.60000000000002 67.8 234.40000000000003 69.85Q232.20000000000002 71.9 232.20000000000002 75.0Q232.20000000000002 78.2 234.20000000000002 80.2Q236.20000000000002 82.2 239.20000000000002 82.2Q242.60000000000002 82.2 244.60000000000002 79.95Q246.60000000000002 77.7 246.60000000000002 73.7Z" fill="currentColor"/></svg><span class="zh-name"><span class="zh">释放</span><span class="en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.80 100.00" style="display:inline-block;height:1.05rem;width:auto;vertical-align:baseline"><path d="M56.5 50.199999999999996Q56.5 54.3 54.75 58.2Q53.0 62.1 49.800000000000004 64.69999999999999Q57.5 67.6 57.5 78.6V100.0H35.7V82.1Q35.7 78.5 34.45 77.05Q33.2 75.6 29.5 75.6V58.8Q36.5 58.8 36.5 53.8Q36.5 48.599999999999994 31.5 48.599999999999994Q28.6 48.599999999999994 27.55 50.0Q26.5 51.4 26.5 54.8V100.0H4.7V55.3Q4.7 42.699999999999996 11.6 35.75Q18.5 28.799999999999997 31.3 28.799999999999997Q41.7 28.799999999999997 49.1 35.099999999999994Q56.5 41.4 56.5 50.199999999999996Z M116.9 68.2 92.0 81.9 86.30000000000001 71.8 96.30000000000001 66.3Q94.1 64.19999999999999 90.9 64.19999999999999Q87.5 64.19999999999999 85.1 67.3Q82.80000000000001 70.3 82.80000000000001 73.4Q82.80000000000001 78.4 85.4 81.5Q88.0 84.6 92.80000000000001 84.6Q96.7 84.6 99.6 82.94999999999999Q102.5 81.3 105.6 77.9L116.9 89.3Q112.0 94.7 105.2 97.95Q98.4 101.2 90.9 101.2Q79.4 101.2 72.0 93.6Q64.6 86.0 64.6 74.3Q64.6 64.0 72.15 56.4Q79.7 48.8 90.0 48.8Q100.0 48.8 107.0 53.8Q114.0 58.8 116.9 68.2Z M124.30000000000001 30.0H144.3V100.0H124.30000000000001Z M204.00000000000003 68.2 179.10000000000002 81.9 173.40000000000003 71.8 183.40000000000003 66.3Q181.20000000000002 64.19999999999999 178.00000000000003 64.19999999999999Q174.60000000000002 64.19999999999999 172.20000000000002 67.3Q169.90000000000003 70.3 169.90000000000003 73.4Q169.90000000000003 78.4 172.50000000000003 81.5Q175.10000000000002 84.6 179.90000000000003 84.6Q183.8 84.6 186.70000000000002 82.94999999999999Q189.60000000000002 81.3 192.70000000000002 77.9L204.00000000000003 89.3Q199.10000000000002 94.7 192.3 97.95Q185.50000000000003 101.2 178.00000000000003 101.2Q166.50000000000003 101.2 159.10000000000002 93.6Q151.70000000000002 86.0 151.70000000000002 74.3Q151.70000000000002 64.0 159.25 56.4Q166.8 48.8 177.10000000000002 48.8Q187.10000000000002 48.8 194.10000000000002 53.8Q201.10000000000002 58.8 204.00000000000003 68.2Z M265.40000000000003 80.0V100.0H245.20000000000005V74.8Q245.20000000000005 71.8 243.05000000000004 69.8Q240.90000000000003 67.8 237.80000000000004 67.8Q234.80000000000004 67.8 232.80000000000004 69.75Q230.80000000000004 71.7 230.80000000000004 75.0Q230.80000000000004 78.2 232.75000000000006 80.2Q234.70000000000005 82.2 237.30000000000004 82.2Q239.40000000000003 82.2 242.50000000000003 81.1V100.7Q238.40000000000003 101.2 235.60000000000002 101.2Q225.30000000000004 101.2 217.95000000000005 93.9Q210.60000000000002 86.6 210.60000000000002 76.5Q210.60000000000002 64.5 218.10000000000002 56.65Q225.60000000000002 48.8 236.60000000000002 48.8Q249.70000000000005 48.8 257.55000000000007 57.24999999999999Q265.40000000000003 65.69999999999999 265.40000000000003 80.0Z M287.40000000000003 50.0H308.20000000000005V66.0H296.5Q295.90000000000003 66.0 295.35 66.4Q294.8 66.8 294.8 67.4Q294.8 68.7 299.1 70.9Q304.1 73.5 307.0 77.0Q309.90000000000003 80.5 309.90000000000003 86.1Q309.90000000000003 92.8 305.30000000000007 96.4Q300.70000000000005 100.0 292.70000000000005 100.0H271.6V83.2H283.90000000000003Q287.5 83.2 287.5 81.3Q287.5 79.8 282.5 77.5Q277.3 75.1 274.55 71.8Q271.8 68.5 271.8 63.3Q271.8 57.5 276.5 53.699999999999996Q281.20000000000005 50.0 287.40000000000003 50.0Z M326.9 46.0Q322.1 46.0 318.6 42.5Q315.1 39.0 315.1 34.2Q315.1 29.5 318.6 25.949999999999996Q322.1 22.39999999999999 326.9 22.39999999999999Q331.7 22.39999999999999 335.2 25.89999999999999Q338.7 29.39999999999999 338.7 34.199999999999996Q338.7 39.0 335.15 42.5Q331.6 46.0 326.9 46.0ZM316.9 50.0H336.9V100.0H316.9Z M391.20000000000005 69.7V100.0H371.2V72.7Q371.2 67.19999999999999 367.6 67.19999999999999Q364.0 67.19999999999999 364.0 72.7V100.0H344.0V69.7Q344.0 60.599999999999994 350.35 54.699999999999996Q356.7 48.8 367.6 48.8Q378.7 48.8 384.95000000000005 54.75Q391.20000000000005 60.699999999999996 391.20000000000005 69.7Z M450.6 72.4V97.9Q450.6 108.6 443.45000000000005 115.0Q436.3 121.4 422.9 121.4Q413.7 121.4 402.8 118.8V101.9Q414.7 104.6 419.2 104.6Q424.2 104.6 427.29999999999995 102.65Q430.4 100.7 430.4 97.7V74.4Q430.4 71.8 428.54999999999995 70.0Q426.7 68.2 423.9 68.2Q421.3 68.2 419.4 69.85Q417.5 71.5 417.5 74.6Q417.5 77.7 419.4 79.35Q421.3 81.0 423.9 81.0Q426.0 81.0 427.7 80.3V98.6Q424.0 100.0 420.5 100.0Q410.9 100.0 404.29999999999995 92.55Q397.7 85.1 397.7 74.8Q397.7 64.0 405.4 56.4Q413.1 48.8 424.2 48.8Q434.4 48.8 442.5 56.05Q450.6 63.3 450.6 72.4Z" fill="currentColor"/></svg></span></span></a>
+    <a class="logo" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.40 100.00" style="display:inline-block;height:1.05rem;width:auto;vertical-align:baseline"><path d="M30.8 30.0H45.5V49.599999999999994H31.900000000000002Q26.400000000000002 49.599999999999994 26.400000000000002 58.099999999999994H45.5V76.1H26.400000000000002V100.0H4.6000000000000005V57.099999999999994Q4.6000000000000005 39.599999999999994 13.600000000000001 33.8Q19.400000000000002 30.0 30.8 30.0Z M89.9 48.8V66.0H88.30000000000001Q79.0 66.0 75.3 69.35Q71.6 72.7 71.6 80.9V100.0H51.7V50.0H70.7V55.9H70.9Q73.7 51.699999999999996 76.75 50.25Q79.80000000000001 48.8 87.6 48.8Z M146.5 68.2 121.60000000000001 81.9 115.9 71.8 125.9 66.3Q123.7 64.19999999999999 120.5 64.19999999999999Q117.10000000000001 64.19999999999999 114.7 67.3Q112.4 70.3 112.4 73.4Q112.4 78.4 115.0 81.5Q117.60000000000001 84.6 122.4 84.6Q126.30000000000001 84.6 129.20000000000002 82.94999999999999Q132.10000000000002 81.3 135.2 77.9L146.5 89.3Q141.60000000000002 94.7 134.8 97.95Q128.0 101.2 120.5 101.2Q109.0 101.2 101.6 93.6Q94.2 86.0 94.2 74.3Q94.2 64.0 101.75 56.4Q109.30000000000001 48.8 119.60000000000001 48.8Q129.60000000000002 48.8 136.60000000000002 53.8Q143.60000000000002 58.8 146.5 68.2Z M205.8 68.2 180.9 81.9 175.2 71.8 185.2 66.3Q183.0 64.19999999999999 179.8 64.19999999999999Q176.4 64.19999999999999 174.0 67.3Q171.7 70.3 171.7 73.4Q171.7 78.4 174.3 81.5Q176.9 84.6 181.7 84.6Q185.6 84.6 188.5 82.94999999999999Q191.4 81.3 194.5 77.9L205.8 89.3Q200.9 94.7 194.10000000000002 97.95Q187.3 101.2 179.8 101.2Q168.3 101.2 160.9 93.6Q153.5 86.0 153.5 74.3Q153.5 64.0 161.05 56.4Q168.6 48.8 178.9 48.8Q188.9 48.8 195.9 53.8Q202.9 58.8 205.8 68.2Z M246.60000000000002 30.0H266.6V70.0Q266.6 84.3 259.3 92.75Q252.0 101.2 239.10000000000002 101.2Q228.0 101.2 220.60000000000002 93.55000000000001Q213.20000000000002 85.9 213.20000000000002 74.4Q213.20000000000002 63.3 220.05 56.05Q226.9 48.8 237.70000000000002 48.8Q241.3 48.8 244.4 49.199999999999996V68.9Q241.70000000000002 67.8 239.5 67.8Q236.60000000000002 67.8 234.40000000000003 69.85Q232.20000000000002 71.9 232.20000000000002 75.0Q232.20000000000002 78.2 234.20000000000002 80.2Q236.20000000000002 82.2 239.20000000000002 82.2Q242.60000000000002 82.2 244.60000000000002 79.95Q246.60000000000002 77.7 246.60000000000002 73.7Z" fill="currentColor"/></svg><span class="zh-name"><span class="zh">释放</span><span class="tw">釋放</span><span class="en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.80 100.00" style="display:inline-block;height:1.05rem;width:auto;vertical-align:baseline"><path d="M56.5 50.199999999999996Q56.5 54.3 54.75 58.2Q53.0 62.1 49.800000000000004 64.69999999999999Q57.5 67.6 57.5 78.6V100.0H35.7V82.1Q35.7 78.5 34.45 77.05Q33.2 75.6 29.5 75.6V58.8Q36.5 58.8 36.5 53.8Q36.5 48.599999999999994 31.5 48.599999999999994Q28.6 48.599999999999994 27.55 50.0Q26.5 51.4 26.5 54.8V100.0H4.7V55.3Q4.7 42.699999999999996 11.6 35.75Q18.5 28.799999999999997 31.3 28.799999999999997Q41.7 28.799999999999997 49.1 35.099999999999994Q56.5 41.4 56.5 50.199999999999996Z M116.9 68.2 92.0 81.9 86.30000000000001 71.8 96.30000000000001 66.3Q94.1 64.19999999999999 90.9 64.19999999999999Q87.5 64.19999999999999 85.1 67.3Q82.80000000000001 70.3 82.80000000000001 73.4Q82.80000000000001 78.4 85.4 81.5Q88.0 84.6 92.80000000000001 84.6Q96.7 84.6 99.6 82.94999999999999Q102.5 81.3 105.6 77.9L116.9 89.3Q112.0 94.7 105.2 97.95Q98.4 101.2 90.9 101.2Q79.4 101.2 72.0 93.6Q64.6 86.0 64.6 74.3Q64.6 64.0 72.15 56.4Q79.7 48.8 90.0 48.8Q100.0 48.8 107.0 53.8Q114.0 58.8 116.9 68.2Z M124.30000000000001 30.0H144.3V100.0H124.30000000000001Z M204.00000000000003 68.2 179.10000000000002 81.9 173.40000000000003 71.8 183.40000000000003 66.3Q181.20000000000002 64.19999999999999 178.00000000000003 64.19999999999999Q174.60000000000002 64.19999999999999 172.20000000000002 67.3Q169.90000000000003 70.3 169.90000000000003 73.4Q169.90000000000003 78.4 172.50000000000003 81.5Q175.10000000000002 84.6 179.90000000000003 84.6Q183.8 84.6 186.70000000000002 82.94999999999999Q189.60000000000002 81.3 192.70000000000002 77.9L204.00000000000003 89.3Q199.10000000000002 94.7 192.3 97.95Q185.50000000000003 101.2 178.00000000000003 101.2Q166.50000000000003 101.2 159.10000000000002 93.6Q151.70000000000002 86.0 151.70000000000002 74.3Q151.70000000000002 64.0 159.25 56.4Q166.8 48.8 177.10000000000002 48.8Q187.10000000000002 48.8 194.10000000000002 53.8Q201.10000000000002 58.8 204.00000000000003 68.2Z M265.40000000000003 80.0V100.0H245.20000000000005V74.8Q245.20000000000005 71.8 243.05000000000004 69.8Q240.90000000000003 67.8 237.80000000000004 67.8Q234.80000000000004 67.8 232.80000000000004 69.75Q230.80000000000004 71.7 230.80000000000004 75.0Q230.80000000000004 78.2 232.75000000000006 80.2Q234.70000000000005 82.2 237.30000000000004 82.2Q239.40000000000003 82.2 242.50000000000003 81.1V100.7Q238.40000000000003 101.2 235.60000000000002 101.2Q225.30000000000004 101.2 217.95000000000005 93.9Q210.60000000000002 86.6 210.60000000000002 76.5Q210.60000000000002 64.5 218.10000000000002 56.65Q225.60000000000002 48.8 236.60000000000002 48.8Q249.70000000000005 48.8 257.55000000000007 57.24999999999999Q265.40000000000003 65.69999999999999 265.40000000000003 80.0Z M287.40000000000003 50.0H308.20000000000005V66.0H296.5Q295.90000000000003 66.0 295.35 66.4Q294.8 66.8 294.8 67.4Q294.8 68.7 299.1 70.9Q304.1 73.5 307.0 77.0Q309.90000000000003 80.5 309.90000000000003 86.1Q309.90000000000003 92.8 305.30000000000007 96.4Q300.70000000000005 100.0 292.70000000000005 100.0H271.6V83.2H283.90000000000003Q287.5 83.2 287.5 81.3Q287.5 79.8 282.5 77.5Q277.3 75.1 274.55 71.8Q271.8 68.5 271.8 63.3Q271.8 57.5 276.5 53.699999999999996Q281.20000000000005 50.0 287.40000000000003 50.0Z M326.9 46.0Q322.1 46.0 318.6 42.5Q315.1 39.0 315.1 34.2Q315.1 29.5 318.6 25.949999999999996Q322.1 22.39999999999999 326.9 22.39999999999999Q331.7 22.39999999999999 335.2 25.89999999999999Q338.7 29.39999999999999 338.7 34.199999999999996Q338.7 39.0 335.15 42.5Q331.6 46.0 326.9 46.0ZM316.9 50.0H336.9V100.0H316.9Z M391.20000000000005 69.7V100.0H371.2V72.7Q371.2 67.19999999999999 367.6 67.19999999999999Q364.0 67.19999999999999 364.0 72.7V100.0H344.0V69.7Q344.0 60.599999999999994 350.35 54.699999999999996Q356.7 48.8 367.6 48.8Q378.7 48.8 384.95000000000005 54.75Q391.20000000000005 60.699999999999996 391.20000000000005 69.7Z M450.6 72.4V97.9Q450.6 108.6 443.45000000000005 115.0Q436.3 121.4 422.9 121.4Q413.7 121.4 402.8 118.8V101.9Q414.7 104.6 419.2 104.6Q424.2 104.6 427.29999999999995 102.65Q430.4 100.7 430.4 97.7V74.4Q430.4 71.8 428.54999999999995 70.0Q426.7 68.2 423.9 68.2Q421.3 68.2 419.4 69.85Q417.5 71.5 417.5 74.6Q417.5 77.7 419.4 79.35Q421.3 81.0 423.9 81.0Q426.0 81.0 427.7 80.3V98.6Q424.0 100.0 420.5 100.0Q410.9 100.0 404.29999999999995 92.55Q397.7 85.1 397.7 74.8Q397.7 64.0 405.4 56.4Q413.1 48.8 424.2 48.8Q434.4 48.8 442.5 56.05Q450.6 63.3 450.6 72.4Z" fill="currentColor"/></svg></span></span></a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="#method"><span class="zh">释放法</span><span class="en">The Method</span></a>
-        <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
-        <a href="#pricing"><span class="zh">定价</span><span class="en">Pricing</span></a>
-        <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+        <a href="#method"><span class="zh">释放法</span><span class="tw">釋放法</span><span class="en">The Method</span></a>
+        <a href="#features"><span class="zh">功能</span><span class="tw">功能</span><span class="en">Features</span></a>
+        <a href="#pricing"><span class="zh">定价</span><span class="tw">定價</span><span class="en">Pricing</span></a>
+        <a href="#faq"><span class="zh">常见问题</span><span class="tw">常見問題</span><span class="en">FAQ</span></a>
       </div>
-      <button class="lang-btn" id="langToggle">EN</button>
-      <a class="nav-cta" href="#pricing"><span class="zh">免费试用</span><span class="en">Free trial</span></a>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="langToggle" aria-haspopup="true" aria-expanded="false">简 ▾</button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <button data-lang="zh" role="menuitem">简体中文</button>
+          <button data-lang="zh-TW" role="menuitem">繁體中文</button>
+          <button data-lang="en" role="menuitem">English</button>
+        </div>
+      </div>
+      <a class="nav-cta" href="#pricing"><span class="zh">免费试用</span><span class="tw">免費試用</span><span class="en">Free trial</span></a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <h1>
-    <span class="zh">你有多久<br>没和自己的内心对话了？</span>
+    <span class="zh">你有多久<br>没和自己的内心对话了？</span><span class="tw">你有多久<br>沒和自己的內心對話了？</span>
     <span class="en">How long has it been<br>since you talked with yourself?</span>
   </h1>
   <p class="hero-lead">
-    <span class="zh">Freed 释放 · 沉浸式圣多纳释放法辅助工具</span>
+    <span class="zh">Freed 释放 · 沉浸式圣多纳释放法辅助工具</span><span class="tw">Freed 釋放 · 沉浸式瑟多納釋放法輔助工具</span>
     <span class="en">Freed · an immersive companion for the Sedona Method</span>
   </p>
   <p class="sub">
-    <span class="zh">我们用画面、音乐与互动小游戏，带你绕过头脑直达感受，在放松中自然进入释放状态。</span>
+    <span class="zh">我们用画面、音乐与互动小游戏，带你绕过头脑直达感受，在放松中自然进入释放状态。</span><span class="tw">我們用畫面、音樂與互動小遊戲，帶你繞過頭腦直達感受，在放鬆中自然進入釋放狀態。</span>
     <span class="en">Visuals, music, and gentle interaction guide you past the thinking mind, straight to the feeling — releasing happens naturally, in a state of ease.</span>
   </p>
   <div class="hero-actions">
     <a class="btn btn-solid" href="#download" id="dl-ios">
-      <span class="zh">开始释放</span><span class="en">Start releasing</span>
+      <span class="zh">开始释放</span><span class="tw">開始釋放</span><span class="en">Start releasing</span>
     </a>
     <a class="btn btn-line" href="#why">
-      <span class="zh">它如何帮到我</span><span class="en">How it helps</span>
+      <span class="zh">它如何帮到我</span><span class="tw">它如何幫到我</span><span class="en">How it helps</span>
     </a>
   </div>
   <p class="trial-line">
-    <span class="zh">新用户享 <b>7 天免费试用</b> · 基于圣多纳释放法</span>
+    <span class="zh">新用户享 <b>7 天免费试用</b> · 基于圣多纳释放法</span><span class="tw">新使用者享 <b>7 天免費試用</b> · 基於瑟多納釋放法</span>
     <span class="en"><b>7-day free trial</b> · based on the Sedona Method</span>
   </p>
   <div class="platforms">
-    <a href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-p"><span class="zh">iOS 下载</span><span class="en">iOS</span></a>
-    <a href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-p"><span class="zh">Google Play</span><span class="en">Google Play</span></a>
-    <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-p"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
-    <a href="web.html"><span class="zh">线上版</span><span class="en">Web version</span></a>
+    <a href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-p"><span class="zh">iOS 下载</span><span class="tw">iOS 下載</span><span class="en">iOS</span></a>
+    <a href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-p"><span class="zh">Google Play</span><span class="tw">Google Play</span><span class="en">Google Play</span></a>
+    <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-p"><span class="zh">安卓 APK</span><span class="tw">Android APK</span><span class="en">Android APK</span></a>
+    <a href="web.html"><span class="zh">线上版</span><span class="tw">網頁版</span><span class="en">Web version</span></a>
   </div>
 </header>
 
@@ -852,26 +879,26 @@ body{font-size:17px}
 <section id="why" class="band-mist">
   <div class="wrap">
     <div class="eyebrow reveal">Why Freed</div>
-    <h2 class="reveal"><span class="zh">这些时刻，Freed 帮得上</span><span class="en">The moments Freed is built for</span></h2>
+    <h2 class="reveal"><span class="zh">这些时刻，Freed 帮得上</span><span class="tw">這些時刻，Freed 幫得上</span><span class="en">The moments Freed is built for</span></h2>
     <p class="lede reveal">
-      <span class="zh">情绪管理最难的不是方法，是做不到。Freed 针对的就是这三个最常见的卡点。</span>
+      <span class="zh">情绪管理最难的不是方法，是做不到。Freed 针对的就是这三个最常见的卡点。</span><span class="tw">情緒管理最難的不是方法，是做不到。Freed 針對的就是這三個最常見的卡點。</span>
       <span class="en">The hard part of working with emotions isn't the method — it's actually doing it. Freed is built for the three most common sticking points.</span>
     </p>
     <div class="why-grid">
       <div class="why-item reveal">
-        <p class="pain"><span class="zh">「总是拖延，逃避释放」</span><span class="en">"I keep putting it off"</span></p>
-        <h3><span class="zh">碎片时间，随时释放</span><span class="en">Release in spare moments</span></h3>
-        <p><span class="zh">通勤、排队、睡前——几分钟就能完成一次高效释放，门槛低到没有理由逃避。</span><span class="en">On the commute, in a queue, before sleep — an effective release takes minutes. The bar is too low to avoid.</span></p>
+        <p class="pain"><span class="zh">「总是拖延，逃避释放」</span><span class="tw">「總是拖延，逃避釋放」</span><span class="en">"I keep putting it off"</span></p>
+        <h3><span class="zh">碎片时间，随时释放</span><span class="tw">碎片時間，隨時釋放</span><span class="en">Release in spare moments</span></h3>
+        <p><span class="zh">通勤、排队、睡前——几分钟就能完成一次高效释放，门槛低到没有理由逃避。</span><span class="tw">通勤、排隊、睡前——幾分鐘就能完成一次高效釋放，門檻低到沒有理由逃避。</span><span class="en">On the commute, in a queue, before sleep — an effective release takes minutes. The bar is too low to avoid.</span></p>
       </div>
       <div class="why-item reveal">
-        <p class="pain"><span class="zh">「容易走神，没法专注」</span><span class="en">"My mind keeps wandering"</span></p>
-        <h3><span class="zh">沉浸式深度释放</span><span class="en">Immersive deep releasing</span></h3>
-        <p><span class="zh">流动的海洋与一步步的引导把你稳稳带在当下，释放得更深、更久，不走神。</span><span class="en">The flowing ocean and step-by-step guidance hold you in the present — deeper, longer, without drifting.</span></p>
+        <p class="pain"><span class="zh">「容易走神，没法专注」</span><span class="tw">「容易走神，沒法專注」</span><span class="en">"My mind keeps wandering"</span></p>
+        <h3><span class="zh">沉浸式深度释放</span><span class="tw">沉浸式深度釋放</span><span class="en">Immersive deep releasing</span></h3>
+        <p><span class="zh">流动的海洋与一步步的引导把你稳稳带在当下，释放得更深、更久，不走神。</span><span class="tw">流動的海洋與一步步的引導把你穩穩帶在當下，釋放得更深、更久，不走神。</span><span class="en">The flowing ocean and step-by-step guidance hold you in the present — deeper, longer, without drifting.</span></p>
       </div>
       <div class="why-item reveal">
-        <p class="pain"><span class="zh">「卡在头脑里，找不到感觉」</span><span class="en">"I can't find the feeling"</span></p>
-        <h3><span class="zh">绕过头脑，直达感受</span><span class="en">Bypass the mind</span></h3>
-        <p><span class="zh">释放不靠分析。Freed 的引导帮你放下头脑的干扰，直接触碰当下的感受，让它自然离开。</span><span class="en">Releasing isn't analysis. Freed sets thinking aside so you can touch the feeling directly and let it leave.</span></p>
+        <p class="pain"><span class="zh">「卡在头脑里，找不到感觉」</span><span class="tw">「卡在頭腦裡，找不到感覺」</span><span class="en">"I can't find the feeling"</span></p>
+        <h3><span class="zh">绕过头脑，直达感受</span><span class="tw">繞過頭腦，直達感受</span><span class="en">Bypass the mind</span></h3>
+        <p><span class="zh">释放不靠分析。Freed 的引导帮你放下头脑的干扰，直接触碰当下的感受，让它自然离开。</span><span class="tw">釋放不靠分析。Freed 的引導幫你放下頭腦的干擾，直接觸碰當下的感受，讓它自然離開。</span><span class="en">Releasing isn't analysis. Freed sets thinking aside so you can touch the feeling directly and let it leave.</span></p>
       </div>
     </div>
   </div>
@@ -881,44 +908,44 @@ body{font-size:17px}
 <section id="features">
   <div class="wrap">
     <div class="eyebrow reveal">Inside Freed</div>
-    <h2 class="reveal"><span class="zh">Freed 里有什么</span><span class="en">What's inside Freed</span></h2>
+    <h2 class="reveal"><span class="zh">Freed 里有什么</span><span class="tw">Freed 裡有什麼</span><span class="en">What's inside Freed</span></h2>
     <p class="lede reveal">
-      <span class="zh">从升起一份感受，到放下它，再到看见自己的变化——Freed 陪你走完整个过程。</span>
+      <span class="zh">从升起一份感受，到放下它，再到看见自己的变化——Freed 陪你走完整个过程。</span><span class="tw">從升起一份感受，到放下它，再到看見自己的變化——Freed 陪你走完整個過程。</span>
       <span class="en">From noticing a feeling, to releasing it, to seeing your own change — Freed walks the whole path with you.</span>
     </p>
 
     <div class="feature reveal">
       <div>
-        <div class="label label-free"><span class="zh">情绪释放 · 欲望释放 免费</span><span class="en">Emotions &amp; desires — free</span></div>
-        <h3><span class="zh">八种释放工具</span><span class="en">Eight release tools</span></h3>
-        <p><span class="zh">情绪释放与欲望释放免费使用。会员解锁识别即释放、好处坏处释放、财富释放、人际关系释放、身体健康释放等全部工具——覆盖生活的每个角落。</span><span class="en">Emotion and desire releasing are free. Premium unlocks all eight guided tools — abundance, relationships, body, and more.</span></p>
+        <div class="label label-free"><span class="zh">情绪释放 · 欲望释放 免费</span><span class="tw">情緒釋放 · 欲望釋放 免費</span><span class="en">Emotions &amp; desires — free</span></div>
+        <h3><span class="zh">八种释放工具</span><span class="tw">八種釋放工具</span><span class="en">Eight release tools</span></h3>
+        <p><span class="zh">情绪释放与欲望释放免费使用。会员解锁识别即释放、好处坏处释放、财富释放、人际关系释放、身体健康释放等全部工具——覆盖生活的每个角落。</span><span class="tw">情緒釋放與欲望釋放免費使用。會員解鎖識別即釋放、好處壞處釋放、財富釋放、人際關係釋放、身體健康釋放等全部工具——覆蓋生活的每個角落。</span><span class="en">Emotion and desire releasing are free. Premium unlocks all eight guided tools — abundance, relationships, body, and more.</span></p>
       </div>
       <div class="device"><img class="shot" src="home-shot-1.webp" width="520" height="1125" loading="lazy" decoding="async" alt="八种释放工具"></div>
     </div>
 
     <div class="feature reveal">
       <div>
-        <div class="label label-pro"><span class="zh">会员</span><span class="en">Premium</span></div>
-        <h3><span class="zh">释放助手</span><span class="en">Release assistant</span></h3>
-        <p><span class="zh">卡点释放、限制性信念释放、自我允许释放——当你不知道从哪里开始，释放助手会一步一步引导你放下当下这份感受。</span><span class="en">Stuck points, limiting beliefs, self-permission — when you don't know where to begin, the assistant guides you step by step.</span></p>
+        <div class="label label-pro"><span class="zh">会员</span><span class="tw">會員</span><span class="en">Premium</span></div>
+        <h3><span class="zh">释放助手</span><span class="tw">釋放助手</span><span class="en">Release assistant</span></h3>
+        <p><span class="zh">卡点释放、限制性信念释放、自我允许释放——当你不知道从哪里开始，释放助手会一步一步引导你放下当下这份感受。</span><span class="tw">卡點釋放、限制性信念釋放、自我允許釋放——當你不知道從哪裡開始，釋放助手會一步一步引導你放下當下這份感受。</span><span class="en">Stuck points, limiting beliefs, self-permission — when you don't know where to begin, the assistant guides you step by step.</span></p>
       </div>
       <div class="device"><img class="shot" src="home-shot-2.webp" width="520" height="1125" loading="lazy" decoding="async" alt="释放助手"></div>
     </div>
 
     <div class="feature reveal">
       <div>
-        <div class="label label-pro"><span class="zh">会员</span><span class="en">Premium</span></div>
-        <h3><span class="zh">收获本与情绪趋势</span><span class="en">Gains journal &amp; trends</span></h3>
-        <p><span class="zh">记录每一次释放带来的收获，追踪情绪能量从万念俱灰到平和的变化轨迹。日积月累，你会看见自己一点点向上走。</span><span class="en">Journal what each release brings, and watch your emotional energy climb — from despair toward peace — over time.</span></p>
+        <div class="label label-pro"><span class="zh">会员</span><span class="tw">會員</span><span class="en">Premium</span></div>
+        <h3><span class="zh">收获本与情绪趋势</span><span class="tw">收穫本與情緒趨勢</span><span class="en">Gains journal &amp; trends</span></h3>
+        <p><span class="zh">记录每一次释放带来的收获，追踪情绪能量从万念俱灰到平和的变化轨迹。日积月累，你会看见自己一点点向上走。</span><span class="tw">記錄每一次釋放帶來的收穫，追蹤情緒能量從萬念俱灰到平靜的變化軌跡。日積月累，你會看見自己一點點向上走。</span><span class="en">Journal what each release brings, and watch your emotional energy climb — from despair toward peace — over time.</span></p>
       </div>
       <div class="device"><img class="shot" src="home-shot-3.webp" width="520" height="1125" loading="lazy" decoding="async" alt="收获本与情绪趋势"></div>
     </div>
 
     <div class="feature reveal">
       <div>
-        <div class="label label-free"><span class="zh">免费 3 个 · 会员无限</span><span class="en">3 free · unlimited with premium</span></div>
-        <h3><span class="zh">目标表</span><span class="en">Goals</span></h3>
-        <p><span class="zh">写下你真正想要的，围绕目标持续释放阻碍它的感受。释放法的精神是：不做作为者，一切经由释放而来。</span><span class="en">Write down what you truly want, and keep releasing whatever stands in its way. Be not the doer — get everything by releasing.</span></p>
+        <div class="label label-free"><span class="zh">免费 3 个 · 会员无限</span><span class="tw">免費 3 個 · 會員無限</span><span class="en">3 free · unlimited with premium</span></div>
+        <h3><span class="zh">目标表</span><span class="tw">目標表</span><span class="en">Goals</span></h3>
+        <p><span class="zh">写下你真正想要的，围绕目标持续释放阻碍它的感受。释放法的精神是：不做作为者，一切经由释放而来。</span><span class="tw">寫下你真正想要的，圍繞目標持續釋放阻礙它的感受。釋放法的精神是：不做作為者，一切經由釋放而來。</span><span class="en">Write down what you truly want, and keep releasing whatever stands in its way. Be not the doer — get everything by releasing.</span></p>
       </div>
       <div class="device"><img class="shot" src="home-shot-4.webp" width="520" height="1125" loading="lazy" decoding="async" alt="目标表"></div>
     </div>
@@ -930,8 +957,8 @@ body{font-size:17px}
 <section id="gallery">
   <div class="wrap">
     <div class="eyebrow reveal">Screens</div>
-    <h2 class="reveal"><span class="zh">每一个释放场景</span><span class="en">Every releasing moment</span></h2>
-    <p class="lede reveal"><span class="zh">情绪、欲望、财富、关系、身体——八种工具，各自有专属的引导与氛围。</span><span class="en">Emotions, desires, abundance, relationships, body — each tool has its own guidance and atmosphere.</span></p>
+    <h2 class="reveal"><span class="zh">每一个释放场景</span><span class="tw">每一個釋放場景</span><span class="en">Every releasing moment</span></h2>
+    <p class="lede reveal"><span class="zh">情绪、欲望、财富、关系、身体——八种工具，各自有专属的引导与氛围。</span><span class="tw">情緒、欲望、財富、關係、身體——八種工具，各自有專屬的引導與氛圍。</span><span class="en">Emotions, desires, abundance, relationships, body — each tool has its own guidance and atmosphere.</span></p>
   </div>
   <div class="gal-scroll"><img class="gal-item" src="home-gallery-1.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-2.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-3.webp" width="360" height="780" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-4.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-5.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-6.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-7.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-8.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-9.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-10.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"><img class="gal-item" src="home-gallery-11.webp" width="360" height="779" loading="lazy" decoding="async" alt="Freed 功能截图"></div>
 </section>
@@ -939,46 +966,46 @@ body{font-size:17px}
 <section id="plans" class="band-blue">
   <div class="wrap">
     <div class="eyebrow reveal">Free &amp; Premium</div>
-    <h2 class="reveal"><span class="zh">免费开始，随时升级</span><span class="en">Start free, upgrade anytime</span></h2>
+    <h2 class="reveal"><span class="zh">免费开始，随时升级</span><span class="tw">免費開始，隨時升級</span><span class="en">Start free, upgrade anytime</span></h2>
     <p class="lede reveal">
-      <span class="zh">Freed 的核心释放练习免费使用，会员解锁完整的工具与成长记录。</span>
+      <span class="zh">Freed 的核心释放练习免费使用，会员解锁完整的工具与成长记录。</span><span class="tw">Freed 的核心釋放練習免費使用，會員解鎖完整的工具與成長記錄。</span>
       <span class="en">Freed's core releasing practice is free. Premium unlocks the full toolset and growth journaling.</span>
     </p>
     <div class="compare reveal">
       <table class="compare-table">
         <tr>
           <th></th>
-          <th><span class="zh">免费</span><span class="en">Free</span></th>
-          <th><span class="zh">会员</span><span class="en">Premium</span></th>
+          <th><span class="zh">免费</span><span class="tw">免費</span><span class="en">Free</span></th>
+          <th><span class="zh">会员</span><span class="tw">會員</span><span class="en">Premium</span></th>
         </tr>
         <tr>
-          <td><span class="zh">情绪释放 · 欲望释放</span><span class="en">Emotion &amp; desire releasing</span></td>
+          <td><span class="zh">情绪释放 · 欲望释放</span><span class="tw">情緒釋放 · 欲望釋放</span><span class="en">Emotion &amp; desire releasing</span></td>
           <td><span class="check">●</span></td><td><span class="check">●</span></td>
         </tr>
         <tr>
-          <td><span class="zh">每日莱斯特语录提醒</span><span class="en">Daily Lester quote reminders</span></td>
+          <td><span class="zh">每日莱斯特语录提醒</span><span class="tw">每日萊斯特語錄提醒</span><span class="en">Daily Lester quote reminders</span></td>
           <td><span class="check">●</span></td><td><span class="check">●</span></td>
         </tr>
         <tr>
-          <td><span class="zh">目标表</span><span class="en">Goals</span></td>
-          <td><span class="zh" style="font-size:0.85rem">3 个</span><span class="en" style="font-size:0.85rem">3</span></td>
-          <td><span class="zh" style="font-size:0.85rem">无限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
+          <td><span class="zh">目标表</span><span class="tw">目標表</span><span class="en">Goals</span></td>
+          <td><span class="zh" style="font-size:0.85rem">3 个</span><span class="tw" style="font-size:0.85rem">3 個</span><span class="en" style="font-size:0.85rem">3</span></td>
+          <td><span class="zh" style="font-size:0.85rem">无限</span><span class="tw" style="font-size:0.85rem">無限</span><span class="en" style="font-size:0.85rem">Unlimited</span></td>
         </tr>
         <tr>
-          <td><span class="zh">全部八种释放工具</span><span class="en">All eight release tools</span></td>
+          <td><span class="zh">全部八种释放工具</span><span class="tw">全部八種釋放工具</span><span class="en">All eight release tools</span></td>
           <td><span class="dash">—</span></td><td><span class="check">●</span></td>
         </tr>
         <tr>
-          <td><span class="zh">释放助手</span><span class="en">Release assistant</span></td>
+          <td><span class="zh">释放助手</span><span class="tw">釋放助手</span><span class="en">Release assistant</span></td>
           <td><span class="dash">—</span></td><td><span class="check">●</span></td>
         </tr>
         <tr>
-          <td><span class="zh">收获本与情绪趋势</span><span class="en">Gains journal &amp; trends</span></td>
+          <td><span class="zh">收获本与情绪趋势</span><span class="tw">收穫本與情緒趨勢</span><span class="en">Gains journal &amp; trends</span></td>
           <td><span class="dash">—</span></td><td><span class="check">●</span></td>
         </tr>
       </table>
       <p class="compare-note">
-        <span class="zh">具体功能划分以 App 内实际显示为准。</span>
+        <span class="zh">具体功能划分以 App 内实际显示为准。</span><span class="tw">具體功能劃分以 App 內實際顯示為準。</span>
         <span class="en">Feature availability as shown in the app.</span>
       </p>
     </div>
@@ -989,44 +1016,44 @@ body{font-size:17px}
 <section id="pricing" class="band-mist">
   <div class="wrap">
     <div class="eyebrow reveal">Pricing</div>
-    <h2 class="reveal"><span class="zh">会员定价</span><span class="en">Premium plans</span></h2>
+    <h2 class="reveal"><span class="zh">会员定价</span><span class="tw">會員定價</span><span class="en">Premium plans</span></h2>
     <p class="lede reveal">
-      <span class="zh">所有方案均含 7 天免费试用，试用期内取消不收取任何费用。</span>
+      <span class="zh">所有方案均含 7 天免费试用，试用期内取消不收取任何费用。</span><span class="tw">所有方案均含 7 天免費試用，試用期內取消不收取任何費用。</span>
       <span class="en">Every plan includes a 7-day free trial. Cancel during the trial and pay nothing.</span>
     </p>
     <div class="price-grid">
       <div class="price-card reveal">
         <div class="head-row">
-          <span class="plan-name"><span class="zh">月度</span><span class="en">Monthly</span></span>
+          <span class="plan-name"><span class="zh">月度</span><span class="tw">月度</span><span class="en">Monthly</span></span>
         </div>
         <div class="price" id="price-monthly"><small>¥</small>8</div>
-        <div class="per"><span class="zh">每月</span><span class="en">per month</span></div>
-        <div class="trial"><span class="zh">7 天免费试用</span><span class="en">7-day free trial</span></div>
-        <a class="plan-btn" href="web.html?paywall=1&plan=monthly"><span class="zh">开始 7 天免费试用</span><span class="en">Start 7-day free trial</span></a>
+        <div class="per"><span class="zh">每月</span><span class="tw">每月</span><span class="en">per month</span></div>
+        <div class="trial"><span class="zh">7 天免费试用</span><span class="tw">7 天免費試用</span><span class="en">7-day free trial</span></div>
+        <a class="plan-btn" href="web.html?paywall=1&plan=monthly"><span class="zh">开始 7 天免费试用</span><span class="tw">開始 7 天免費試用</span><span class="en">Start 7-day free trial</span></a>
       </div>
       <div class="price-card reveal">
         <div class="head-row">
-          <span class="plan-name"><span class="zh">季度</span><span class="en">Quarterly</span></span>
-          <span class="save"><span class="zh">省 25%</span><span class="en">Save 25%</span></span>
+          <span class="plan-name"><span class="zh">季度</span><span class="tw">季度</span><span class="en">Quarterly</span></span>
+          <span class="save"><span class="zh">省 25%</span><span class="tw">省 25%</span><span class="en">Save 25%</span></span>
         </div>
         <div class="price" id="price-quarterly"><small>¥</small>18</div>
-        <div class="per"><span class="zh">每三个月</span><span class="en">per 3 months</span></div>
-        <div class="trial"><span class="zh">7 天免费试用</span><span class="en">7-day free trial</span></div>
-        <a class="plan-btn" href="web.html?paywall=1&plan=quarterly"><span class="zh">开始 7 天免费试用</span><span class="en">Start 7-day free trial</span></a>
+        <div class="per"><span class="zh">每三个月</span><span class="tw">每三個月</span><span class="en">per 3 months</span></div>
+        <div class="trial"><span class="zh">7 天免费试用</span><span class="tw">7 天免費試用</span><span class="en">7-day free trial</span></div>
+        <a class="plan-btn" href="web.html?paywall=1&plan=quarterly"><span class="zh">开始 7 天免费试用</span><span class="tw">開始 7 天免費試用</span><span class="en">Start 7-day free trial</span></a>
       </div>
       <div class="price-card featured reveal">
         <div class="head-row">
-          <span class="plan-name"><span class="zh">年度</span><span class="en">Annual</span></span>
-          <span class="save"><span class="zh">最划算 · 省 29%</span><span class="en">Best value · 29%</span></span>
+          <span class="plan-name"><span class="zh">年度</span><span class="tw">年度</span><span class="en">Annual</span></span>
+          <span class="save"><span class="zh">最划算 · 省 29%</span><span class="tw">最划算 · 省 29%</span><span class="en">Best value · 29%</span></span>
         </div>
         <div class="price" id="price-yearly"><small>¥</small>68</div>
-        <div class="per"><span class="zh">每年</span><span class="en">per year</span></div>
-        <div class="trial"><span class="zh">7 天免费试用</span><span class="en">7-day free trial</span></div>
-        <a class="plan-btn" href="web.html?paywall=1&plan=yearly"><span class="zh">开始 7 天免费试用</span><span class="en">Start 7-day free trial</span></a>
+        <div class="per"><span class="zh">每年</span><span class="tw">每年</span><span class="en">per year</span></div>
+        <div class="trial"><span class="zh">7 天免费试用</span><span class="tw">7 天免費試用</span><span class="en">7-day free trial</span></div>
+        <a class="plan-btn" href="web.html?paywall=1&plan=yearly"><span class="zh">开始 7 天免费试用</span><span class="tw">開始 7 天免費試用</span><span class="en">Start 7-day free trial</span></a>
       </div>
     </div>
     <p class="price-note reveal">
-      <span class="zh">价格因地区略有差异，以 App Store 显示为准。订阅可随时取消。</span>
+      <span class="zh">价格因地区略有差异，以 App Store 显示为准。订阅可随时取消。</span><span class="tw">價格因地區略有差異，以 App Store 顯示為準。訂閱可隨時取消。</span>
       <span class="en">Prices vary slightly by region — see the App Store for your local price. Cancel anytime.</span>
     </p>
   </div>
@@ -1036,9 +1063,9 @@ body{font-size:17px}
 <section id="method" class="band-mid">
   <div class="wrap" style="max-width:760px;text-align:center">
     <div class="eyebrow reveal">The Sedona Method</div>
-    <h2 class="reveal"><span class="zh">背后的方法</span><span class="en">The method behind it</span></h2>
+    <h2 class="reveal"><span class="zh">背后的方法</span><span class="tw">背後的方法</span><span class="en">The method behind it</span></h2>
     <p class="reveal" style="font-size:0.98rem;margin-top:8px">
-      <span class="zh">Freed 基于圣多纳释放法——由莱斯特·雷文森创立、传承六十余年的释放练习。它释放的不只是当下的情绪，更是情绪底下长期积压的欲望、限制性信念与内在阻力。不分析、不对抗，只是问：我能欢迎它吗？我愿意放下它吗？什么时候？——现在。放下的部分，就永远地放下了。</span>
+      <span class="zh">Freed 基于圣多纳释放法——由莱斯特·雷文森创立、传承六十余年的释放练习。它释放的不只是当下的情绪，更是情绪底下长期积压的欲望、限制性信念与内在阻力。不分析、不对抗，只是问：我能欢迎它吗？我愿意放下它吗？什么时候？——现在。放下的部分，就永远地放下了。</span><span class="tw">Freed 基於瑟多納釋放法——由萊斯特·雷文森創立、傳承六十餘年的釋放練習。它釋放的不只是當下的情緒，更是情緒底下長期積壓的欲望、限制性信念與內在阻力。不分析、不對抗，只是問：我能歡迎它嗎？我願意放下它嗎？什麼時候？——現在。放下的部分，就永遠地放下了。</span>
       <span class="en">Freed is based on the Sedona Method — a releasing practice founded by Lester Levenson over sixty years ago. It releases not just the feeling of the moment, but the wants, limiting beliefs, and inner resistance beneath it. No analyzing, no fighting — simply: could I welcome it? Could I let it go? When? — Now. What is released is released for good.</span>
     </p>
   </div>
@@ -1047,73 +1074,100 @@ body{font-size:17px}
 <div class="gap"></div>
 <div class="quote band-deep">
   <blockquote class="reveal">
-    <span class="zh">悲伤其实一直都只停留在表面，<br>而让人畏惧的里层，是满满一片爱的海洋。</span>
+    <span class="zh">悲伤其实一直都只停留在表面，<br>而让人畏惧的里层，是满满一片爱的海洋。</span><span class="tw">悲傷其實一直都只停留在表面，<br>而讓人畏懼的裡層，是滿滿一片愛的海洋。</span>
     <span class="en">Sorrow only ever rests on the surface.<br>Beneath what we fear to face lies an ocean full of love.</span>
   </blockquote>
-  <cite class="reveal">《圣多纳释放法》</cite>
+  <cite class="reveal"><span class="zh">《圣多纳释放法》</span><span class="tw">《瑟多納釋放法》</span><span class="en">The Sedona Method</span></cite>
 </div>
 
 <div class="gap"></div>
 <section id="faq" class="band-mist">
   <div class="wrap">
     <div class="eyebrow reveal">FAQ</div>
-    <h2 class="reveal"><span class="zh">常见问题</span><span class="en">Frequently asked</span></h2>
+    <h2 class="reveal"><span class="zh">常见问题</span><span class="tw">常見問題</span><span class="en">Frequently asked</span></h2>
     <div class="faq" style="margin-top:36px">
       <details class="reveal">
-        <summary><span class="zh">释放法和冥想有什么区别？</span><span class="en">How is releasing different from meditation?</span></summary>
-        <div class="body"><span class="zh">冥想通常是观察念头、训练专注，多在当下带来平静；释放法更进一步——它不只处理眼前的情绪，还会释放情绪底下的欲望、限制性信念与内在阻力，放掉的部分不会再回来。两者不冲突，很多人会同时练习。</span><span class="en">Meditation observes thoughts and trains attention, bringing calm in the moment. Releasing goes further — it works on the wants, limiting beliefs, and inner resistance beneath a feeling, and what's released doesn't come back. Many people practice both.</span></div>
+        <summary><span class="zh">释放法和冥想有什么区别？</span><span class="tw">釋放法和冥想有什麼區別？</span><span class="en">How is releasing different from meditation?</span></summary>
+        <div class="body"><span class="zh">冥想通常是观察念头、训练专注，多在当下带来平静；释放法更进一步——它不只处理眼前的情绪，还会释放情绪底下的欲望、限制性信念与内在阻力，放掉的部分不会再回来。两者不冲突，很多人会同时练习。</span><span class="tw">冥想通常是觀察念頭、訓練專注，多在當下帶來平靜；釋放法更進一步——它不只處理眼前的情緒，還會釋放情緒底下的欲望、限制性信念與內在阻力，放掉的部分不會再回來。兩者不衝突，很多人會同時練習。</span><span class="en">Meditation observes thoughts and trains attention, bringing calm in the moment. Releasing goes further — it works on the wants, limiting beliefs, and inner resistance beneath a feeling, and what's released doesn't come back. Many people practice both.</span></div>
       </details>
       <details class="reveal">
-        <summary><span class="zh">免费试用会自动扣费吗？</span><span class="en">Will the free trial charge me automatically?</span></summary>
-        <div class="body"><span class="zh">试用期结束后会按所选方案续订。你可以随时在 App Store 的订阅管理中取消，试用期内取消不会产生任何费用。</span><span class="en">The subscription starts after the trial ends. Cancel anytime in your App Store settings — cancel during the trial and you pay nothing.</span></div>
+        <summary><span class="zh">免费试用会自动扣费吗？</span><span class="tw">免費試用會自動扣費嗎？</span><span class="en">Will the free trial charge me automatically?</span></summary>
+        <div class="body"><span class="zh">试用期结束后会按所选方案续订。你可以随时在 App Store 的订阅管理中取消，试用期内取消不会产生任何费用。</span><span class="tw">試用期結束後會按所選方案續訂。你可以隨時在 App Store 的訂閱管理中取消，試用期內取消不會產生任何費用。</span><span class="en">The subscription starts after the trial ends. Cancel anytime in your App Store settings — cancel during the trial and you pay nothing.</span></div>
       </details>
       <details class="reveal">
-        <summary><span class="zh">我的数据安全吗？</span><span class="en">Is my data private?</span></summary>
-        <div class="body"><span class="zh">你的释放记录与收获只属于你自己。我们不会出售或与第三方共享你的个人数据，你也可以随时在 App 内删除账号和全部数据。</span><span class="en">Your releases and gains belong to you alone. We never sell or share your personal data, and you can delete your account and all data anytime.</span></div>
+        <summary><span class="zh">我的数据安全吗？</span><span class="tw">我的資料安全嗎？</span><span class="en">Is my data private?</span></summary>
+        <div class="body"><span class="zh">你的释放记录与收获只属于你自己。我们不会出售或与第三方共享你的个人数据，你也可以随时在 App 内删除账号和全部数据。</span><span class="tw">你的釋放記錄與收穫只屬於你自己。我們不會出售或與第三方共享你的個人資料，你也可以隨時在 App 內刪除帳號和全部資料。</span><span class="en">Your releases and gains belong to you alone. We never sell or share your personal data, and you can delete your account and all data anytime.</span></div>
       </details>
     </div>
   </div>
 </section>
 
 <div class="final band-deep" id="download">
-  <h2 class="reveal"><span class="zh">今天，放下一点点</span><span class="en">Let go a little, today</span></h2>
-  <p class="reveal"><span class="zh">免费试用 7 天，亲自感受释放之后的轻盈。</span><span class="en">Try free for 7 days and feel the lightness for yourself.</span></p>
+  <h2 class="reveal"><span class="zh">今天，放下一点点</span><span class="tw">今天，放下一點點</span><span class="en">Let go a little, today</span></h2>
+  <p class="reveal"><span class="zh">免费试用 7 天，亲自感受释放之后的轻盈。</span><span class="tw">免費試用 7 天，親自感受釋放之後的輕盈。</span><span class="en">Try free for 7 days and feel the lightness for yourself.</span></p>
   <div class="final-actions reveal">
-    <a class="btn btn-white" href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-2"><span class="zh">iOS 下载</span><span class="en">Download for iOS</span></a>
-    <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-2"><span class="zh">Google Play</span><span class="en">Get it on Google Play</span></a>
-    <a class="btn btn-line" href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-2"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
-    <a class="btn btn-line" href="web.html"><span class="zh">线上版</span><span class="en">Web version</span></a>
+    <a class="btn btn-white" href="https://apps.apple.com/app/id6768422531" target="_blank" id="dl-ios-2"><span class="zh">iOS 下载</span><span class="tw">iOS 下載</span><span class="en">Download for iOS</span></a>
+    <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-2"><span class="zh">Google Play</span><span class="tw">Google Play</span><span class="en">Get it on Google Play</span></a>
+    <a class="btn btn-line" href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-2"><span class="zh">安卓 APK</span><span class="tw">Android APK</span><span class="en">Android APK</span></a>
+    <a class="btn btn-line" href="web.html"><span class="zh">线上版</span><span class="tw">網頁版</span><span class="en">Web version</span></a>
   </div>
 </div>
 
 <footer>
   <div class="foot-inner">
     <div>
-      <div class="foot-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.40 100.00" style="display:inline-block;height:1rem;width:auto;vertical-align:baseline"><path d="M30.8 30.0H45.5V49.599999999999994H31.900000000000002Q26.400000000000002 49.599999999999994 26.400000000000002 58.099999999999994H45.5V76.1H26.400000000000002V100.0H4.6000000000000005V57.099999999999994Q4.6000000000000005 39.599999999999994 13.600000000000001 33.8Q19.400000000000002 30.0 30.8 30.0Z M89.9 48.8V66.0H88.30000000000001Q79.0 66.0 75.3 69.35Q71.6 72.7 71.6 80.9V100.0H51.7V50.0H70.7V55.9H70.9Q73.7 51.699999999999996 76.75 50.25Q79.80000000000001 48.8 87.6 48.8Z M146.5 68.2 121.60000000000001 81.9 115.9 71.8 125.9 66.3Q123.7 64.19999999999999 120.5 64.19999999999999Q117.10000000000001 64.19999999999999 114.7 67.3Q112.4 70.3 112.4 73.4Q112.4 78.4 115.0 81.5Q117.60000000000001 84.6 122.4 84.6Q126.30000000000001 84.6 129.20000000000002 82.94999999999999Q132.10000000000002 81.3 135.2 77.9L146.5 89.3Q141.60000000000002 94.7 134.8 97.95Q128.0 101.2 120.5 101.2Q109.0 101.2 101.6 93.6Q94.2 86.0 94.2 74.3Q94.2 64.0 101.75 56.4Q109.30000000000001 48.8 119.60000000000001 48.8Q129.60000000000002 48.8 136.60000000000002 53.8Q143.60000000000002 58.8 146.5 68.2Z M205.8 68.2 180.9 81.9 175.2 71.8 185.2 66.3Q183.0 64.19999999999999 179.8 64.19999999999999Q176.4 64.19999999999999 174.0 67.3Q171.7 70.3 171.7 73.4Q171.7 78.4 174.3 81.5Q176.9 84.6 181.7 84.6Q185.6 84.6 188.5 82.94999999999999Q191.4 81.3 194.5 77.9L205.8 89.3Q200.9 94.7 194.10000000000002 97.95Q187.3 101.2 179.8 101.2Q168.3 101.2 160.9 93.6Q153.5 86.0 153.5 74.3Q153.5 64.0 161.05 56.4Q168.6 48.8 178.9 48.8Q188.9 48.8 195.9 53.8Q202.9 58.8 205.8 68.2Z M246.60000000000002 30.0H266.6V70.0Q266.6 84.3 259.3 92.75Q252.0 101.2 239.10000000000002 101.2Q228.0 101.2 220.60000000000002 93.55000000000001Q213.20000000000002 85.9 213.20000000000002 74.4Q213.20000000000002 63.3 220.05 56.05Q226.9 48.8 237.70000000000002 48.8Q241.3 48.8 244.4 49.199999999999996V68.9Q241.70000000000002 67.8 239.5 67.8Q236.60000000000002 67.8 234.40000000000003 69.85Q232.20000000000002 71.9 232.20000000000002 75.0Q232.20000000000002 78.2 234.20000000000002 80.2Q236.20000000000002 82.2 239.20000000000002 82.2Q242.60000000000002 82.2 244.60000000000002 79.95Q246.60000000000002 77.7 246.60000000000002 73.7Z" fill="currentColor"/></svg><span class="zh-name"><span class="zh">释放</span><span class="en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.80 100.00" style="display:inline-block;height:1rem;width:auto;vertical-align:baseline"><path d="M56.5 50.199999999999996Q56.5 54.3 54.75 58.2Q53.0 62.1 49.800000000000004 64.69999999999999Q57.5 67.6 57.5 78.6V100.0H35.7V82.1Q35.7 78.5 34.45 77.05Q33.2 75.6 29.5 75.6V58.8Q36.5 58.8 36.5 53.8Q36.5 48.599999999999994 31.5 48.599999999999994Q28.6 48.599999999999994 27.55 50.0Q26.5 51.4 26.5 54.8V100.0H4.7V55.3Q4.7 42.699999999999996 11.6 35.75Q18.5 28.799999999999997 31.3 28.799999999999997Q41.7 28.799999999999997 49.1 35.099999999999994Q56.5 41.4 56.5 50.199999999999996Z M116.9 68.2 92.0 81.9 86.30000000000001 71.8 96.30000000000001 66.3Q94.1 64.19999999999999 90.9 64.19999999999999Q87.5 64.19999999999999 85.1 67.3Q82.80000000000001 70.3 82.80000000000001 73.4Q82.80000000000001 78.4 85.4 81.5Q88.0 84.6 92.80000000000001 84.6Q96.7 84.6 99.6 82.94999999999999Q102.5 81.3 105.6 77.9L116.9 89.3Q112.0 94.7 105.2 97.95Q98.4 101.2 90.9 101.2Q79.4 101.2 72.0 93.6Q64.6 86.0 64.6 74.3Q64.6 64.0 72.15 56.4Q79.7 48.8 90.0 48.8Q100.0 48.8 107.0 53.8Q114.0 58.8 116.9 68.2Z M124.30000000000001 30.0H144.3V100.0H124.30000000000001Z M204.00000000000003 68.2 179.10000000000002 81.9 173.40000000000003 71.8 183.40000000000003 66.3Q181.20000000000002 64.19999999999999 178.00000000000003 64.19999999999999Q174.60000000000002 64.19999999999999 172.20000000000002 67.3Q169.90000000000003 70.3 169.90000000000003 73.4Q169.90000000000003 78.4 172.50000000000003 81.5Q175.10000000000002 84.6 179.90000000000003 84.6Q183.8 84.6 186.70000000000002 82.94999999999999Q189.60000000000002 81.3 192.70000000000002 77.9L204.00000000000003 89.3Q199.10000000000002 94.7 192.3 97.95Q185.50000000000003 101.2 178.00000000000003 101.2Q166.50000000000003 101.2 159.10000000000002 93.6Q151.70000000000002 86.0 151.70000000000002 74.3Q151.70000000000002 64.0 159.25 56.4Q166.8 48.8 177.10000000000002 48.8Q187.10000000000002 48.8 194.10000000000002 53.8Q201.10000000000002 58.8 204.00000000000003 68.2Z M265.40000000000003 80.0V100.0H245.20000000000005V74.8Q245.20000000000005 71.8 243.05000000000004 69.8Q240.90000000000003 67.8 237.80000000000004 67.8Q234.80000000000004 67.8 232.80000000000004 69.75Q230.80000000000004 71.7 230.80000000000004 75.0Q230.80000000000004 78.2 232.75000000000006 80.2Q234.70000000000005 82.2 237.30000000000004 82.2Q239.40000000000003 82.2 242.50000000000003 81.1V100.7Q238.40000000000003 101.2 235.60000000000002 101.2Q225.30000000000004 101.2 217.95000000000005 93.9Q210.60000000000002 86.6 210.60000000000002 76.5Q210.60000000000002 64.5 218.10000000000002 56.65Q225.60000000000002 48.8 236.60000000000002 48.8Q249.70000000000005 48.8 257.55000000000007 57.24999999999999Q265.40000000000003 65.69999999999999 265.40000000000003 80.0Z M287.40000000000003 50.0H308.20000000000005V66.0H296.5Q295.90000000000003 66.0 295.35 66.4Q294.8 66.8 294.8 67.4Q294.8 68.7 299.1 70.9Q304.1 73.5 307.0 77.0Q309.90000000000003 80.5 309.90000000000003 86.1Q309.90000000000003 92.8 305.30000000000007 96.4Q300.70000000000005 100.0 292.70000000000005 100.0H271.6V83.2H283.90000000000003Q287.5 83.2 287.5 81.3Q287.5 79.8 282.5 77.5Q277.3 75.1 274.55 71.8Q271.8 68.5 271.8 63.3Q271.8 57.5 276.5 53.699999999999996Q281.20000000000005 50.0 287.40000000000003 50.0Z M326.9 46.0Q322.1 46.0 318.6 42.5Q315.1 39.0 315.1 34.2Q315.1 29.5 318.6 25.949999999999996Q322.1 22.39999999999999 326.9 22.39999999999999Q331.7 22.39999999999999 335.2 25.89999999999999Q338.7 29.39999999999999 338.7 34.199999999999996Q338.7 39.0 335.15 42.5Q331.6 46.0 326.9 46.0ZM316.9 50.0H336.9V100.0H316.9Z M391.20000000000005 69.7V100.0H371.2V72.7Q371.2 67.19999999999999 367.6 67.19999999999999Q364.0 67.19999999999999 364.0 72.7V100.0H344.0V69.7Q344.0 60.599999999999994 350.35 54.699999999999996Q356.7 48.8 367.6 48.8Q378.7 48.8 384.95000000000005 54.75Q391.20000000000005 60.699999999999996 391.20000000000005 69.7Z M450.6 72.4V97.9Q450.6 108.6 443.45000000000005 115.0Q436.3 121.4 422.9 121.4Q413.7 121.4 402.8 118.8V101.9Q414.7 104.6 419.2 104.6Q424.2 104.6 427.29999999999995 102.65Q430.4 100.7 430.4 97.7V74.4Q430.4 71.8 428.54999999999995 70.0Q426.7 68.2 423.9 68.2Q421.3 68.2 419.4 69.85Q417.5 71.5 417.5 74.6Q417.5 77.7 419.4 79.35Q421.3 81.0 423.9 81.0Q426.0 81.0 427.7 80.3V98.6Q424.0 100.0 420.5 100.0Q410.9 100.0 404.29999999999995 92.55Q397.7 85.1 397.7 74.8Q397.7 64.0 405.4 56.4Q413.1 48.8 424.2 48.8Q434.4 48.8 442.5 56.05Q450.6 63.3 450.6 72.4Z" fill="currentColor"/></svg></span></span></div>
+      <div class="foot-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270.40 100.00" style="display:inline-block;height:1rem;width:auto;vertical-align:baseline"><path d="M30.8 30.0H45.5V49.599999999999994H31.900000000000002Q26.400000000000002 49.599999999999994 26.400000000000002 58.099999999999994H45.5V76.1H26.400000000000002V100.0H4.6000000000000005V57.099999999999994Q4.6000000000000005 39.599999999999994 13.600000000000001 33.8Q19.400000000000002 30.0 30.8 30.0Z M89.9 48.8V66.0H88.30000000000001Q79.0 66.0 75.3 69.35Q71.6 72.7 71.6 80.9V100.0H51.7V50.0H70.7V55.9H70.9Q73.7 51.699999999999996 76.75 50.25Q79.80000000000001 48.8 87.6 48.8Z M146.5 68.2 121.60000000000001 81.9 115.9 71.8 125.9 66.3Q123.7 64.19999999999999 120.5 64.19999999999999Q117.10000000000001 64.19999999999999 114.7 67.3Q112.4 70.3 112.4 73.4Q112.4 78.4 115.0 81.5Q117.60000000000001 84.6 122.4 84.6Q126.30000000000001 84.6 129.20000000000002 82.94999999999999Q132.10000000000002 81.3 135.2 77.9L146.5 89.3Q141.60000000000002 94.7 134.8 97.95Q128.0 101.2 120.5 101.2Q109.0 101.2 101.6 93.6Q94.2 86.0 94.2 74.3Q94.2 64.0 101.75 56.4Q109.30000000000001 48.8 119.60000000000001 48.8Q129.60000000000002 48.8 136.60000000000002 53.8Q143.60000000000002 58.8 146.5 68.2Z M205.8 68.2 180.9 81.9 175.2 71.8 185.2 66.3Q183.0 64.19999999999999 179.8 64.19999999999999Q176.4 64.19999999999999 174.0 67.3Q171.7 70.3 171.7 73.4Q171.7 78.4 174.3 81.5Q176.9 84.6 181.7 84.6Q185.6 84.6 188.5 82.94999999999999Q191.4 81.3 194.5 77.9L205.8 89.3Q200.9 94.7 194.10000000000002 97.95Q187.3 101.2 179.8 101.2Q168.3 101.2 160.9 93.6Q153.5 86.0 153.5 74.3Q153.5 64.0 161.05 56.4Q168.6 48.8 178.9 48.8Q188.9 48.8 195.9 53.8Q202.9 58.8 205.8 68.2Z M246.60000000000002 30.0H266.6V70.0Q266.6 84.3 259.3 92.75Q252.0 101.2 239.10000000000002 101.2Q228.0 101.2 220.60000000000002 93.55000000000001Q213.20000000000002 85.9 213.20000000000002 74.4Q213.20000000000002 63.3 220.05 56.05Q226.9 48.8 237.70000000000002 48.8Q241.3 48.8 244.4 49.199999999999996V68.9Q241.70000000000002 67.8 239.5 67.8Q236.60000000000002 67.8 234.40000000000003 69.85Q232.20000000000002 71.9 232.20000000000002 75.0Q232.20000000000002 78.2 234.20000000000002 80.2Q236.20000000000002 82.2 239.20000000000002 82.2Q242.60000000000002 82.2 244.60000000000002 79.95Q246.60000000000002 77.7 246.60000000000002 73.7Z" fill="currentColor"/></svg><span class="zh-name"><span class="zh">释放</span><span class="tw">釋放</span><span class="en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.80 100.00" style="display:inline-block;height:1rem;width:auto;vertical-align:baseline"><path d="M56.5 50.199999999999996Q56.5 54.3 54.75 58.2Q53.0 62.1 49.800000000000004 64.69999999999999Q57.5 67.6 57.5 78.6V100.0H35.7V82.1Q35.7 78.5 34.45 77.05Q33.2 75.6 29.5 75.6V58.8Q36.5 58.8 36.5 53.8Q36.5 48.599999999999994 31.5 48.599999999999994Q28.6 48.599999999999994 27.55 50.0Q26.5 51.4 26.5 54.8V100.0H4.7V55.3Q4.7 42.699999999999996 11.6 35.75Q18.5 28.799999999999997 31.3 28.799999999999997Q41.7 28.799999999999997 49.1 35.099999999999994Q56.5 41.4 56.5 50.199999999999996Z M116.9 68.2 92.0 81.9 86.30000000000001 71.8 96.30000000000001 66.3Q94.1 64.19999999999999 90.9 64.19999999999999Q87.5 64.19999999999999 85.1 67.3Q82.80000000000001 70.3 82.80000000000001 73.4Q82.80000000000001 78.4 85.4 81.5Q88.0 84.6 92.80000000000001 84.6Q96.7 84.6 99.6 82.94999999999999Q102.5 81.3 105.6 77.9L116.9 89.3Q112.0 94.7 105.2 97.95Q98.4 101.2 90.9 101.2Q79.4 101.2 72.0 93.6Q64.6 86.0 64.6 74.3Q64.6 64.0 72.15 56.4Q79.7 48.8 90.0 48.8Q100.0 48.8 107.0 53.8Q114.0 58.8 116.9 68.2Z M124.30000000000001 30.0H144.3V100.0H124.30000000000001Z M204.00000000000003 68.2 179.10000000000002 81.9 173.40000000000003 71.8 183.40000000000003 66.3Q181.20000000000002 64.19999999999999 178.00000000000003 64.19999999999999Q174.60000000000002 64.19999999999999 172.20000000000002 67.3Q169.90000000000003 70.3 169.90000000000003 73.4Q169.90000000000003 78.4 172.50000000000003 81.5Q175.10000000000002 84.6 179.90000000000003 84.6Q183.8 84.6 186.70000000000002 82.94999999999999Q189.60000000000002 81.3 192.70000000000002 77.9L204.00000000000003 89.3Q199.10000000000002 94.7 192.3 97.95Q185.50000000000003 101.2 178.00000000000003 101.2Q166.50000000000003 101.2 159.10000000000002 93.6Q151.70000000000002 86.0 151.70000000000002 74.3Q151.70000000000002 64.0 159.25 56.4Q166.8 48.8 177.10000000000002 48.8Q187.10000000000002 48.8 194.10000000000002 53.8Q201.10000000000002 58.8 204.00000000000003 68.2Z M265.40000000000003 80.0V100.0H245.20000000000005V74.8Q245.20000000000005 71.8 243.05000000000004 69.8Q240.90000000000003 67.8 237.80000000000004 67.8Q234.80000000000004 67.8 232.80000000000004 69.75Q230.80000000000004 71.7 230.80000000000004 75.0Q230.80000000000004 78.2 232.75000000000006 80.2Q234.70000000000005 82.2 237.30000000000004 82.2Q239.40000000000003 82.2 242.50000000000003 81.1V100.7Q238.40000000000003 101.2 235.60000000000002 101.2Q225.30000000000004 101.2 217.95000000000005 93.9Q210.60000000000002 86.6 210.60000000000002 76.5Q210.60000000000002 64.5 218.10000000000002 56.65Q225.60000000000002 48.8 236.60000000000002 48.8Q249.70000000000005 48.8 257.55000000000007 57.24999999999999Q265.40000000000003 65.69999999999999 265.40000000000003 80.0Z M287.40000000000003 50.0H308.20000000000005V66.0H296.5Q295.90000000000003 66.0 295.35 66.4Q294.8 66.8 294.8 67.4Q294.8 68.7 299.1 70.9Q304.1 73.5 307.0 77.0Q309.90000000000003 80.5 309.90000000000003 86.1Q309.90000000000003 92.8 305.30000000000007 96.4Q300.70000000000005 100.0 292.70000000000005 100.0H271.6V83.2H283.90000000000003Q287.5 83.2 287.5 81.3Q287.5 79.8 282.5 77.5Q277.3 75.1 274.55 71.8Q271.8 68.5 271.8 63.3Q271.8 57.5 276.5 53.699999999999996Q281.20000000000005 50.0 287.40000000000003 50.0Z M326.9 46.0Q322.1 46.0 318.6 42.5Q315.1 39.0 315.1 34.2Q315.1 29.5 318.6 25.949999999999996Q322.1 22.39999999999999 326.9 22.39999999999999Q331.7 22.39999999999999 335.2 25.89999999999999Q338.7 29.39999999999999 338.7 34.199999999999996Q338.7 39.0 335.15 42.5Q331.6 46.0 326.9 46.0ZM316.9 50.0H336.9V100.0H316.9Z M391.20000000000005 69.7V100.0H371.2V72.7Q371.2 67.19999999999999 367.6 67.19999999999999Q364.0 67.19999999999999 364.0 72.7V100.0H344.0V69.7Q344.0 60.599999999999994 350.35 54.699999999999996Q356.7 48.8 367.6 48.8Q378.7 48.8 384.95000000000005 54.75Q391.20000000000005 60.699999999999996 391.20000000000005 69.7Z M450.6 72.4V97.9Q450.6 108.6 443.45000000000005 115.0Q436.3 121.4 422.9 121.4Q413.7 121.4 402.8 118.8V101.9Q414.7 104.6 419.2 104.6Q424.2 104.6 427.29999999999995 102.65Q430.4 100.7 430.4 97.7V74.4Q430.4 71.8 428.54999999999995 70.0Q426.7 68.2 423.9 68.2Q421.3 68.2 419.4 69.85Q417.5 71.5 417.5 74.6Q417.5 77.7 419.4 79.35Q421.3 81.0 423.9 81.0Q426.0 81.0 427.7 80.3V98.6Q424.0 100.0 420.5 100.0Q410.9 100.0 404.29999999999995 92.55Q397.7 85.1 397.7 74.8Q397.7 64.0 405.4 56.4Q413.1 48.8 424.2 48.8Q434.4 48.8 442.5 56.05Q450.6 63.3 450.6 72.4Z" fill="currentColor"/></svg></span></span></div>
       <div class="foot-motto">Be not the doer, get everything only by releasing.</div>
     </div>
     <div class="foot-links">
-      <a href="#method"><span class="zh">释放法</span><span class="en">Method</span></a>
-      <a href="#pricing"><span class="zh">定价</span><span class="en">Pricing</span></a>
+      <a href="#method"><span class="zh">释放法</span><span class="tw">釋放法</span><span class="en">Method</span></a>
+      <a href="#pricing"><span class="zh">定价</span><span class="tw">定價</span><span class="en">Pricing</span></a>
       <a href="https://play.google.com/store/apps/details?id=com.freedreleasing.app" target="_blank" id="dl-gp-3">Google Play</a>
-      <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-3"><span class="zh">安卓 APK</span><span class="en">Android APK</span></a>
-      <a href="web.html"><span class="zh">线上版</span><span class="en">Web</span></a>
-      <a href="privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
-      <a href="terms.html"><span class="zh">用户协议</span><span class="en">Terms</span></a>
-      <a href="mailto:info@freedreleasing.com"><span class="zh">联系我们</span><span class="en">Contact</span></a>
+      <a href="https://pub-ce001186017c45788be676ee8d1533cc.r2.dev/app-release.apk" target="_blank" id="dl-apk-3"><span class="zh">安卓 APK</span><span class="tw">Android APK</span><span class="en">Android APK</span></a>
+      <a href="web.html"><span class="zh">线上版</span><span class="tw">網頁版</span><span class="en">Web</span></a>
+      <a href="privacy.html"><span class="zh">隐私政策</span><span class="tw">隱私政策</span><span class="en">Privacy</span></a>
+      <a href="terms.html"><span class="zh">用户协议</span><span class="tw">使用者協議</span><span class="en">Terms</span></a>
+      <a href="mailto:info@freedreleasing.com"><span class="zh">联系我们</span><span class="tw">聯絡我們</span><span class="en">Contact</span></a>
     </div>
-    <div class="foot-copy">© 2026 <span class="zh">Freed 释放</span><span class="en">Freed Releasing</span> · freedreleasing.com</div>
+    <div class="foot-copy">© 2026 <span class="zh">Freed 释放</span><span class="tw">Freed 釋放</span><span class="en">Freed Releasing</span> · freedreleasing.com</div>
   </div>
 </footer>
 
 <script>
 const langBtn = document.getElementById('langToggle');
-langBtn.addEventListener('click', () => {
-  document.body.classList.toggle('lang-en');
-  const en = document.body.classList.contains('lang-en');
-  langBtn.textContent = en ? '中' : 'EN';
-  document.documentElement.lang = en ? 'en' : 'zh-CN';
+const langWrap = langBtn.parentElement;
+const LANG_KEY = 'freed_lang';
+const LANG_LABEL = {'zh':'简','zh-TW':'繁','en':'EN'};
+const LANG_HTML = {'zh':'zh-CN','zh-TW':'zh-TW','en':'en'};
+function detectLang(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && LANG_LABEL[q]) return q;
+  try { const saved = localStorage.getItem(LANG_KEY); if (saved && LANG_LABEL[saved]) return saved; } catch(e){}
+  const sys = (navigator.language || '').toLowerCase();
+  if (/^zh-(tw|hk|mo)|^zh-hant/.test(sys)) return 'zh-TW';
+  if (sys.indexOf('zh') === 0) return 'zh';
+  return 'en';
+}
+function applyLang(l, save){
+  document.body.classList.toggle('lang-en', l === 'en');
+  document.body.classList.toggle('lang-tw', l === 'zh-TW');
+  document.documentElement.lang = LANG_HTML[l];
+  langBtn.textContent = LANG_LABEL[l] + ' ▾';
+  document.querySelectorAll('#langMenu button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  if (save) { try { localStorage.setItem(LANG_KEY, l); } catch(e){} }
+}
+applyLang(detectLang(), false);
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = langWrap.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', open);
 });
+document.querySelectorAll('#langMenu button').forEach(b => b.addEventListener('click', () => {
+  applyLang(b.dataset.lang, true);
+  langWrap.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+}));
+document.addEventListener('click', () => { langWrap.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); });
 
 const nav = document.querySelector('nav');
 const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
